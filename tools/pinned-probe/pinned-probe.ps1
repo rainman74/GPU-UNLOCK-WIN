@@ -351,7 +351,7 @@ function Invoke-StageUsb {
     }
     Write-Host 'This only wrote to the USB data volume. Windows boot entries, ESP and firmware boot order are untouched.'
     Write-Host 'Test procedure: full shutdown (not Restart), power on, choose the USB stick in the firmware boot menu, let it return to Windows.'
-    Write-Host 'Repeat from another full shutdown so two complete captures exist. Then run 04-list-captures.cmd -DriveLetter ' + $usb.letter
+    Write-Host ('Repeat from another full shutdown so two complete captures exist. Then run 04-list-captures.cmd -DriveLetter ' + $usb.letter)
     Write-Host 'If the probe hangs: power off, remove the stick, choose Windows Boot Manager normally. No boot change was made.'
 }
 
