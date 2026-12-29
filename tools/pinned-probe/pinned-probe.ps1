@@ -154,7 +154,7 @@ function Get-ProbePaths {
 
 function Get-UsbVolume([string]$Letter) {
     $normalized = $Letter.Trim().TrimEnd(':').ToUpperInvariant()
-    if ($normalized -notmatch '^[D-Z]$') { throw 'DriveLetter must be a single letter D-Z.' }
+    if ($normalized -notmatch '^[A-Z]$') { throw 'DriveLetter must be a single letter A-Z.' }
     $part = Get-Partition -DriveLetter $normalized -ErrorAction Stop
     $disk = Get-Disk -Number $part.DiskNumber -ErrorAction Stop
     $vol = Get-Volume -DriveLetter $normalized -ErrorAction Stop
@@ -317,7 +317,7 @@ function Invoke-StageUsb {
         throw 'The built probe was pinned for a different GPU identity or bus. Rebuild it on this machine.'
     }
     $letter = $DriveLetter
-    if ([string]::IsNullOrWhiteSpace($letter)) { $letter = Read-Host 'FAT32 USB data volume drive letter (D-Z)' }
+    if ([string]::IsNullOrWhiteSpace($letter)) { $letter = Read-Host 'FAT32 USB data volume drive letter (A-Z)' }
     $usb = Get-UsbVolume $letter
     $usbRoot = $usb.root
     $dir = Join-Path $usbRoot 'RTX3090-UNLOCK'
@@ -359,7 +359,7 @@ function Invoke-ListCaptures {
     Write-Section 'List read-only probe captures on USB'
     if (-not (Test-IsAdmin)) { throw 'Run this from an Administrator command prompt.' }
     $letter = $DriveLetter
-    if ([string]::IsNullOrWhiteSpace($letter)) { $letter = Read-Host 'FAT32 USB data volume drive letter (D-Z)' }
+    if ([string]::IsNullOrWhiteSpace($letter)) { $letter = Read-Host 'FAT32 USB data volume drive letter (A-Z)' }
     $usb = Get-UsbVolume $letter
     $dir = Join-Path $usb.root 'RTX3090-UNLOCK'
     if (-not (Test-Path -LiteralPath $dir -PathType Container)) {

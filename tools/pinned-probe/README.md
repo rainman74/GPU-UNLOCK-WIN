@@ -27,6 +27,8 @@ tools\pinned-probe\04-list-captures.cmd -DriveLetter X
 ```
 
 `X` is your FAT32 USB **data** volume (not the Windows ESP, not the installation medium).
+Drive letters `A`–`Z` are accepted by the helper; it still refuses every volume whose
+bus is not USB, whose filesystem is not FAT32, or which Windows marks as system/boot.
 
 The helper detects the one NVIDIA GPU through `nvidia-smi` and pins its exact device ID,
 subsystem ID and PCI bus. It refuses to continue with zero or multiple NVIDIA GPUs, a
