@@ -1,5 +1,31 @@
 # Changes
 
+## Unreleased — exact-pinned read-only 2216 probe and Windows CMD wrapper
+
+- The read-only generic probe now admits the reviewed RTX 3080 10 GB LHR
+  device ID `0x221610de` when built with the exact device, subsystem and bus
+  pins. The unpinned auto-discovery build still refuses 2216. This changes
+  capture admission only: no write profile, local-profile envelope
+  (`research/profile/proven.json`) or hardware-success claim is added.
+- Exact-pinned fixtures cover 2216/`48973842` and the new 2216/`403f1458`
+  target; an unreviewed 2206/`403f1458` identity remains refused. The older
+  EVGA-only bus-1 special case is removed because reviewed GA10x device IDs are
+  now handled by the same exact-pin rule. Pinned mismatch checks for bus,
+  device, subsystem and segment remain.
+- `tools/pinned-probe/` provides Windows CMD entry points for pinned LLVM
+  20.1.8 acquisition, status, exact-pinned probe build, verified FAT32-USB
+  staging and capture counting. The official LLVM archive (939541912 bytes,
+  SHA-256 `f229769f11d6a6edc8ada599c0cda964b7dee6ab1a08c6cf9dd7f513e85b107f`)
+  is fetched into the git-ignored `.cache` by `00-get-llvm.cmd`; it is not
+  committed because GitHub rejects files above 100 MB. They write only build
+  output, the cache or the USB data volume and never change BCD, the ESP or
+  firmware boot order.
+- English/Korean documentation updates describe the read-only-only scope.
+  Host mocks (including the exact-pin and refusal fixtures), the pinned-LLVM
+  probe fixture suite and the Windows status/build commands were run against
+  the real probe source; the read-only `BOOTX64.EFI` built with clang/lld-link
+  20.1.8. No GPU unlock, firmware write or boot configuration change was performed.
+
 ## Unreleased — refuse USB staging while BitLocker protection is active
 
 - `stage-usb.ps1` refuses before the first write while BitLocker protection on C:

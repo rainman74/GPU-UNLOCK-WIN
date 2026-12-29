@@ -156,6 +156,7 @@ Run the same command repeatedly; each run does the next step.
    capture files in `RTX3090-UNLOCK\old-*\`. Shut down fully, choose the stick in the firmware
    boot menu, and let it start Windows. Do this twice. The probe only reads: PCI config,
    loaded driver images, and for a single eligible RTX 3090 / 3090 Ti, RTX 3060 12GB, RTX 3060 Ti `24c9` or RTX 3070 `2484` identity,
+   or an exact-pinned reviewed RTX 3080 10GB LHR `2216` identity,
    16 BAR0 registers and the 1 MiB PROM window. The deep read requires MEM1/BME0,
    the reviewed class/revision, the selected captured segment/bus at device 0/function 0, a 32-bit aligned 16 MiB BAR resource
    and unchanged handle/interface/config after resource queries and allocation. The bus is
@@ -163,6 +164,8 @@ Run the same command repeatedly; each run does the next step.
    `-TargetBus 0x2b` on `new-machine.ps1` or `build-probe.ps1` constrains discovery to that
    exact bus, without fallback. On resume, `new-machine.ps1` rejects existing captures
    with a different or ambiguous target before copying them or generating a package.
+   The exact-pinned `2216` read-only admission does not add `2216` to
+   `research/profile/proven.json` or to automatic local-profile generation.
    The probe also records the PciIo
    attribute cache (Get only), which the generator compares with the PCI command register.
    Unknown devices and multiple NVIDIA displays receive inventory only; they cannot

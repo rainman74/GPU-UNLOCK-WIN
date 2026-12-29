@@ -267,8 +267,8 @@ Driver 617.14 was unchanged in the documented run. Host mock tests do not add ha
 support. New systems require [compatibility reporting](docs/CONTRIBUTING.en.md) and
 [portability validation](docs/PORTABILITY.en.md). A machine inside the hardware-proven envelope
 can build and test its own local profile with the [new-machine pipeline](docs/NEW-MACHINE.en.md).
-This experimental workflow inventories NVIDIA display devices, but deep capture is
-limited to one reviewed RTX 3090 / 3090 Ti, RTX 3060 12GB, RTX 3060 Ti `24c9` or RTX 3070 `2484` identity in the reviewed PCI/BAR state.
+This experimental workflow inventories NVIDIA display devices, but unpinned deep capture is
+limited to one reviewed RTX 3090 / 3090 Ti, RTX 3060 12GB, RTX 3060 Ti `24c9` or RTX 3070 `2484` identity in the reviewed PCI/BAR state. A separate exact-pinned read-only capture also admits the reviewed RTX 3080 10GB LHR `2216` identity; this adds no local-profile or write admission.
 The generic probe also records optional parent PCI information when its observation
 conditions match, helping investigate motherboard differences. This does not enable an unlock or correct PCI state. A generated local
 profile does not add another verified machine profile. USB write builds require all

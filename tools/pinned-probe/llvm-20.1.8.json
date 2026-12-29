@@ -1,0 +1,19 @@
+{
+  "version": "20.1.8",
+  "archive": {
+    "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-20.1.8/clang%2Bllvm-20.1.8-x86_64-pc-windows-msvc.tar.xz",
+    "fileName": "clang+llvm-20.1.8-x86_64-pc-windows-msvc.tar.xz",
+    "size": 939541912,
+    "sha256": "f229769f11d6a6edc8ada599c0cda964b7dee6ab1a08c6cf9dd7f513e85b107f"
+  },
+  "archiveRoot": "clang+llvm-20.1.8-x86_64-pc-windows-msvc",
+  "cacheSubdir": "llvm",
+  "toolchainSubdir": "toolchain-20.1.8",
+  "licenseMember": "include/llvm/Support/LICENSE.TXT",
+  "requiredMembers": [
+    "bin/clang.exe",
+    "bin/lld-link.exe",
+    "bin/LLVM-C.dll",
+    "lib/clang/20/include/stdint.h"
+  ]
+}

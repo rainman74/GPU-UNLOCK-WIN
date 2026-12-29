@@ -6,16 +6,19 @@ with Intel8086:A780/7D861462 retained. These pins come from the existing reporte
 graph, hash c1222d54c5487273fa6e9553e78ba8c57bfa5fe4100c14f27eeeedc738f2c242.
 Its NVIDIA command3/BAR081000000 are observations, not resource-map proof.
 
-The source explicitly admits this tuple only in an exact-pinned, explicit-bus1
-generic diagnostic build. An unpinned generic build, wrong bus or403F1458
-subsystem remains refused before MMIO. This does not copy PR118's other card's
-hardware qualification, add general2216 admission, or change profile/write gates.
-Graph configuration data alone cannot enable this boundary.
+The issue173 preparation remains pinned to this tuple in an exact-pinned,
+explicit-bus1 generic diagnostic build. The unpinned generic build still refuses
+2216. A later probe change reviews 2216 as an exact-pinned read-only identity, so
+an exact-pinned run can also capture 2216 with subsystem 403f1458; that widens
+read-only capture only. It does not add unpinned generic 2216 discovery, add
+general profile/write admission, copy PR118's other card's hardware qualification,
+or qualify another machine. Graph configuration data alone cannot enable this boundary.
 
-RAM mocks: generic269 checks; four exact-pin builds14 checks each (including
-this EVGA tuple); wrong-bus/other-board research builds2 refusal checks each.
-Missing pins, unlock/release/auto-bus build combinations and altered manifest
-pins refuse. Exact board/BIOS/target/companion preparation mocks pass. The sample
+RAM mocks cover generic, reviewed exact-pin and unreviewed-identity refusal
+builds, including the later exact-pinned 2216/403f1458 case; exact-pin
+mismatch and wrong-bus/device/subsystem/segment checks remain in the pinned
+fixture. Missing pins, unlock/release/auto-bus build combinations and altered
+manifest pins still refuse. Exact board/BIOS/target/companion preparation mocks pass. The sample
 Windows-GUID image is31744 bytes, AMD64, zero imports, NX/dynamic-base, SHA256
 32ad49b611ae6d7e1a67ac2e288e5bee785fc003cd79e33d595ef246972c797b.
 That sample image must never be staged or booted. It is not the owner's image.

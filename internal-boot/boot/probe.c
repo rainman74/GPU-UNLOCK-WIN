@@ -177,17 +177,22 @@ static VOID DumpProm(CAPTURE *c,EFI_FILE_PROTOCOL *root,UINT8 *page) {
  * All allocation/protocol calls finish before the final identity/config recheck. */
 static BOOLEAN ProbeEnvelope(CAPTURE *c,EFI_PCI_IO_PROTOCOL *io,const UINT32 *cfg) {
 #ifdef GU_PROBE_GENERIC
+#ifdef GU_PROBE_EXPECTED_ID
+  /* Exact-pinned read-only research. Reviewed GA10x device identities may be
+   * captured through an explicit compile-time target, including the RTX 3080
+   * 10GB LHR 0x221610de already proven by the B760M profile. This expands
+   * read-only capture only: it is not profile, write or local-envelope admission,
+   * and the runtime bus/resource/ownership guards below still precede MMIO. */
+  BOOLEAN identity=cfg[0]==0x220410deU || cfg[0]==0x220310deU ||
+    cfg[0]==0x248710deU || cfg[0]==0x250410deU || cfg[0]==0x248410deU ||
+    cfg[0]==0x24c910deU || cfg[0]==0x220a10deU || cfg[0]==0x221610deU;
+  /* Additional restriction only: the exact device/subsystem pins still apply. */
+  identity=identity && cfg[0]==GU_PROBE_EXPECTED_ID && cfg[11]==GU_PROBE_EXPECTED_SUBSYSTEM;
+#else
+  /* Unpinned generic builds retain the original auto-discovery identity list;
+   * 0x221610de is deliberately available only to exact-pinned captures. */
   BOOLEAN identity=cfg[0]==0x220410deU || cfg[0]==0x220310deU ||
     cfg[0]==0x248710deU || cfg[0]==0x250410deU || cfg[0]==0x248410deU || cfg[0]==0x24c910deU || cfg[0]==0x220a10deU;
-#ifdef GU_PROBE_EXPECTED_ID
-  /* Separately scoped capture research: EVGA 3080 / MEG Z790 ACE case.
-   * This is not generic 2216 admission or write/profile qualification. The
-   * existing MEM1/BME0/resource/callback guards below still precede MMIO. */
-#if GU_PROBE_EXPECTED_ID == 0x221610deU && GU_PROBE_EXPECTED_SUBSYSTEM == 0x48973842U && GU_PROBE_BUS == 1
-  identity=identity || (cfg[0]==0x221610deU && cfg[11]==0x48973842U);
-#endif
-  /* Additional restriction only: never expands the reviewed register maps. */
-  identity=identity && cfg[0]==GU_PROBE_EXPECTED_ID && cfg[11]==GU_PROBE_EXPECTED_SUBSYSTEM;
 #endif
 #else
   BOOLEAN identity=cfg[0]==GU_BOARD_ID && cfg[11]==GU_BOARD_SUBSYSTEM;

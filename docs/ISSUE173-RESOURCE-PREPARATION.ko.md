@@ -5,14 +5,17 @@ EVGA2216/48973842와 Intel8086:A780/7D861462를 고정합니다. 기존 보고 g
 hash c1222d54c5487273fa6e9553e78ba8c57bfa5fe4100c14f27eeeedc738f2c242에서
 얻은 pin입니다. NVIDIA command3/BAR081000000은 관찰이며 resource-map 증거가 아닙니다.
 
-소스는 정확한 pin/명시적 bus1 generic diagnostic build에서만 이 tuple을 허용합니다.
-unpinned generic, 다른 bus,403F1458은 MMIO 전에 거부합니다. PR118의 다른 카드
-하드웨어 증거를 차용하거나 일반2216/profile/write 승인을 추가하지 않습니다.
-graph 구성 데이터만으로 이 경계를 활성화할 수 없습니다.
+issue173 준비는 이 tuple을 정확한 pin/명시적 bus1 generic diagnostic build에 계속 고정합니다.
+unpinned generic build는 여전히 2216을 거부합니다. 이후의 probe 변경은 2216을 정확한 pin이
+있는 read-only identity로 검토하여, 정확한 pin의 실행에서 subsystem 403f1458을 포함한 2216
+캡처도 가능하게 합니다. 이는 읽기 전용 캡처만 확장합니다. unpinned generic 2216 자동 탐색,
+일반 profile/write 승인 추가, PR118의 다른 카드 하드웨어 증거 차용 또는 다른 장비의 자격 부여는
+하지 않습니다. graph 구성 데이터만으로 이 경계를 활성화할 수 없습니다.
 
-RAM mock: generic269개, exact-pin4개 build 각14개, 다른 bus/board build 각2개
-거부 검사 통과. pin 누락, unlock/release/auto-bus 조합, 변조 manifest를 거부합니다.
-정확한 board/BIOS/target/companion 준비 mock도 통과합니다. sample Windows GUID
+RAM mock은 generic, 검토된 exact-pin, 미검토 identity 거부 빌드(이후의 exact-pinned
+2216/403f1458 포함)를 다룹니다. exact pin 불일치와 잘못된 bus/device/subsystem/segment
+검사는 pinned fixture에 남아 있습니다. pin 누락, unlock/release/auto-bus 조합, 변조 manifest는
+계속 거부합니다. 정확한 board/BIOS/target/companion 준비 mock도 통과합니다. sample Windows GUID
 이미지는31744 bytes, AMD64, imports0, NX/dynamic-base이며 SHA256은
 32ad49b611ae6d7e1a67ac2e288e5bee785fc003cd79e33d595ef246972c797b입니다.
 사용자 이미지가 아니므로 staging/부팅하면 안 됩니다.
