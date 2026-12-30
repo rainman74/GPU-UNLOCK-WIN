@@ -42,6 +42,21 @@ or local-profile entry. The table above and `research/profile/proven.json`
 remain the write envelope; newly capturable cards stay read-only until their
 exact evidence is reviewed.
 
+## Diagnostic family selector
+
+`internal-boot/unlock/ga10x-family.c` is the read-only family-selection spike.
+It keeps immutable GPU policies, card records and platform records separate, and
+`GuGa10xFamilySelect` accepts exactly one matching explicit binding. The table
+currently describes the B760M/Z590 RTX 3080 10 GB LHR pair, B660M RTX 3070 Ti
+and RTX 3090 Ti, B660-PLUS RTX 3060 12 GB (GA104) and H610M RTX 3060 12 GB
+(GA106). Platform records include board/BIOS, BAR range, location, display path,
+console architecture and firmware fingerprints; a successful match has only
+the diagnostic tier and never authorizes a write.
+
+The selector has no UEFI calls and is not yet linked into the build or runtime.
+It is the source-level data model for later dynamic platform/display handling,
+not evidence that the current fixed-profile transaction is family-generic.
+
 ## Firmware is independent
 
 GA102 machines already use different console firmware and nvgop builds. A family
