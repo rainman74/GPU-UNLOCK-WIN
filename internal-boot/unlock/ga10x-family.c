@@ -103,8 +103,11 @@ static BOOLEAN BindingValid(const GU_GA10X_BINDING *B) {
   if (!FlagsValid(B->Platform->ConsoleAggregate) ||
       !FlagsValid(B->Platform->NoEdidDriver)) return FALSE;
   if (B->Platform->ConsoleAggregate && B->Platform->NoEdidDriver) return FALSE;
-  if (B->Platform->NvidiaDisplayChildren == 0U ||
-      B->Platform->NvidiaDisplayChildren > GU_GA10X_MAX_DISPLAY_CHILDREN) return FALSE;
+  if (B->Platform->DisplayChildrenMask != 0U) {
+    if (B->Platform->NvidiaDisplayChildren != 0U ||
+        (B->Platform->DisplayChildrenMask & ~0x1EU) != 0U) return FALSE;
+  } else if (B->Platform->NvidiaDisplayChildren == 0U ||
+             B->Platform->NvidiaDisplayChildren > GU_GA10X_MAX_DISPLAY_CHILDREN) return FALSE;
   if (B->Platform->TargetBus == 0U || B->Platform->TargetDevice != 0U ||
       B->Platform->TargetFunction != 0U) return FALSE;
   if (!PrintRecordValid(&B->Platform->ConsoleText) ||
@@ -154,7 +157,9 @@ static BOOLEAN PlatformMatches(const GU_GA10X_PLATFORM *Expected,
     if (Expected->DisplayPath[i] != Observed->DisplayPath[i]) return FALSE;
   }
   if (Expected->ConsoleAggregate != Observed->ConsoleAggregate ||
-      Expected->NvidiaDisplayChildren != Observed->NvidiaDisplayChildren ||
+      (Expected->DisplayChildrenMask != 0U
+         ? (Expected->DisplayChildrenMask & (1U << Observed->NvidiaDisplayChildren)) == 0U
+         : Expected->NvidiaDisplayChildren != Observed->NvidiaDisplayChildren) ||
       Expected->NoEdidDriver != Observed->NoEdidDriver) return FALSE;
   return PrintMatches(&Expected->ConsoleText, &Observed->ConsoleText) &&
          PrintMatches(&Expected->ConsoleGfx, &Observed->ConsoleGfx) &&

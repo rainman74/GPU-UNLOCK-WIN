@@ -16,6 +16,7 @@ extern const GU_GA10X_GPU_POLICY GuGa10xPolicyGa107Rtx3050_8GB;
 extern const GU_GA10X_GPU_POLICY GuGa10xPolicyGa107Rtx3050_6GB;
 
 extern const GU_GA10X_CARD GuGa10xCardB650M3090Fe;
+extern const GU_GA10X_CARD GuGa10xCardX8703090Ti;
 extern const GU_GA10X_CARD GuGa10xCardB760M3080Lhr;
 extern const GU_GA10X_CARD GuGa10xCardZ5903080Lhr;
 extern const GU_GA10X_CARD GuGa10xCardB660M3070Ti;
@@ -24,6 +25,7 @@ extern const GU_GA10X_CARD GuGa10xCardB660Plus3060;
 extern const GU_GA10X_CARD GuGa10xCardH610M3060;
 
 extern const GU_GA10X_PLATFORM GuGa10xPlatformB650M3057;
+extern const GU_GA10X_PLATFORM GuGa10xPlatformX870F13D;
 extern const GU_GA10X_PLATFORM GuGa10xPlatformB760MH78G;
 extern const GU_GA10X_PLATFORM GuGa10xPlatformZ590F11B;
 extern const GU_GA10X_PLATFORM GuGa10xPlatformB660M4003;

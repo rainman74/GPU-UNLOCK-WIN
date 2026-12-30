@@ -132,6 +132,9 @@ typedef struct {
   GU_GA10X_DRIVER_PRINT Edid;
   GU_GA10X_DRIVER_PRINT Nvgop;
   GU_GA10X_DRIVER_PRINT OptionalAmiDevicePathConsumer;
+  /* When nonzero, bit N permits N display children and NvidiaDisplayChildren
+   * must be zero. X870 uses the profile's explicit 1..4 non-aggregate range. */
+  UINT8 DisplayChildrenMask;
 } GU_GA10X_PLATFORM;
 
 typedef struct {

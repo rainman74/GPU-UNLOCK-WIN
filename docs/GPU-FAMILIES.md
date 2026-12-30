@@ -48,9 +48,11 @@ exact evidence is reviewed.
 It keeps immutable GPU policies, card records and platform records separate, and
 `GuGa10xFamilySelect` accepts exactly one matching explicit binding. The table
 currently describes the B760M/Z590 RTX 3080 10 GB LHR pair, B660M RTX 3070 Ti
-and RTX 3090 Ti, B650M RTX 3090 FE, B660-PLUS RTX 3060 12 GB (GA104) and H610M
-RTX 3060 12 GB (GA106). The B650M record carries the documented three NVIDIA
-display children. X870 remains unbound until its exact child count is pinned.
+and RTX 3090 Ti, B650M RTX 3090 FE, B660-PLUS RTX 3060 12 GB (GA104), H610M
+RTX 3060 12 GB (GA106) and X870 RTX 3090 Ti. The B650M record carries the
+documented three NVIDIA display children. X870 has no published exact child
+count, so its record carries the profile's explicit validated 1..4 child mask
+instead of guessing one number.
 Platform records include board/BIOS, BAR range, location, display path, console
 architecture and firmware fingerprints; a successful match has only the
 diagnostic tier and never authorizes a write.
