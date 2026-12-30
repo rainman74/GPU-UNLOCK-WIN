@@ -50,8 +50,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 26627,
-      "sha256": "d9170234c9034d6dccc485b2dcb696973c403de995d24f87abc371d2bddf1c87"
+      "bytes": 31396,
+      "sha256": "b47635251fd6591f030382114c89abedc51b3eb5ba655567cde200ef61aaaf72"
     },
     {
       "path": "RELEASE-NOTES.md",
@@ -3600,8 +3600,8 @@
     },
     {
       "path": "docs/HEADLESS-USB.md",
-      "bytes": 8647,
-      "sha256": "c3a9f754bd44a6e9e5bede2085a0c9402a745ad33ca9fa6745505de207e960fe"
+      "bytes": 8890,
+      "sha256": "0606e0a0702e838db3d50432dd3d2cc4dffbf3d0e3a6ec605b8729da9be07efd"
     },
     {
       "path": "docs/HEADLESS.md",
@@ -3640,8 +3640,8 @@
     },
     {
       "path": "docs/NEW-MACHINE.md",
-      "bytes": 20300,
-      "sha256": "45506c2b86bd81155d8c0d36c3dd4ce9df228c787561aa942b6eba4b0d7a6f26"
+      "bytes": 20296,
+      "sha256": "3cbb4762065a030a619ed882a4b16fd033cb8b18ccd51441c878f9e755919c5b"
     },
     {
       "path": "docs/PCI-STATUS-REVIEW.md",
@@ -5695,8 +5695,8 @@
     },
     {
       "path": "tools/pinned-probe/README.md",
-      "bytes": 4869,
-      "sha256": "dd11b071b686f87fade16f5b39acb9747698c81451cb17bb0323892d3712bb60"
+      "bytes": 5038,
+      "sha256": "10899aa1de0a1b6aa0e87c6975732807cf5d7c733de1b28a3fbfce26442cd024"
     },
     {
       "path": "tools/pinned-probe/llvm-20.1.8.json",

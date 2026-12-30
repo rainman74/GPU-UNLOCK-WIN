@@ -367,9 +367,9 @@ installed package also passed (`HLS000004`/`AUTO000004`).
 | `internal-boot\Headless.ps1 -RestoreWindowsFirst` | Recovery back to Windows-first priority. |
 | `internal-boot\unlock\tests\test_hardware_profiles.py` | Profile/macro wiring and mutual-exclusion checks. |
 | `internal-boot\unlock\test-all.ps1` | Main host mock and PE validation entry point; see [Build and validation](docs/BUILD.md). |
-| `tools\pinned-probe\` | Numbered read-only probe launcher for other machines: LLVM fetch, status, probe build, USB staging and captures. |
+| `tools\pinned-probe\` | Optional manual read-only capture front-end for Section 4: LLVM fetch, status, probe build, USB staging and capture listing. |
 | `tools\pinned-probe\00-get-llvm.cmd` | Downloads/verifies LLVM 20.1.8 into `.cache\llvm\toolchain-20.1.8`; the cache is not committed. |
-| `research\profile\new-machine.ps1` | Repeating read-only capture → local profile → host-test → USB package workflow for a new machine. |
+| `research\profile\new-machine.ps1` | Resumable profile workflow for a new machine: read-only probe, local profile + host tests + USB package, then explicit staging with `-StageUnlock`. |
 | `research\headless\build-usb.ps1` | Builds the headless USB package, including the `local` profile path after tests pass. |
 | `benchmark\` and `benchmark\rtx3080\` | CUDA/cuBLAS measurement tools; each has explicit supported-card and protocol limits. |
 
@@ -378,57 +378,148 @@ the local config, captures and build outputs are intentionally git-ignored.
 Do not copy another machine's state, local config or partition-specific EFI
 files.
 
-## 4. Applying the method to other RTX cards
+## 4. Different mainboard or graphics card: own local profile
 
-The workflow is reusable, but every machine needs its **own exact profile**.
-The existing validated routes do not make an arbitrary RTX card supported.
+The Z590 / RTX 3080 build is pinned to that exact machine and must not be used
+on another board or card. For different hardware, the locally executable route
+is a **generated LOCAL profile** on a USB stick. It is USB-only: `Configure.ps1`,
+the internal-ESP installer and automatic firmware boot do not accept it. A
+local profile is not a published hardware-support claim until a supervised
+physical run succeeds.
 
-Two paths are available:
+> [!IMPORTANT]
+> **Check GPU admission first.** The generator accepts only the reviewed
+> envelope in [proven.json](research/profile/proven.json); there is no override.
+> Currently admitted GPU families are RTX 3090 / RTX 3090 Ti (`2204` / `2203`),
+> RTX 3080 12 GB (`220a`), RTX 3060 12 GB (`2487` GA104 / `2504` GA106),
+> RTX 3060 Ti 8 GB (`24c9`) and RTX 3070 8 GB (`2484`).
+>
+> **RTX 3080 10 GB LHR (`2216`) is not admitted for local-profile generation.**
+> The read-only probe can capture it, but `new-machine.ps1` refuses to create a
+> write profile. A machine with `2216`, an RTX 3070 Ti, or any other non-admitted
+> device ID needs its own reviewed fixed profile instead. Chip, VRAM,
+> nvgop, BIOS/console, iGPU and capture conditions still apply; the exact
+> coupled tuples are in [what the generator accepts](docs/NEW-MACHINE.md#what-it-accepts).
 
-1. **Generated LOCAL profile (currently USB-only for writes).** Use the
-   read-only probe for your own machine, capture twice from full shutdowns,
-   generate a local profile from those captures, run the machine-specific host
-   tests, then build/stage the headless USB package. This path is for
-   investigation and supervised testing; it does not add a supported public
-   machine profile and it is not validated for arbitrary cards or GPU IDs.
-2. **Reviewed fixed profile (for the internal ESP route).** The Z590 profile is
-   an example: exact identity and firmware fingerprints, build/Configure wiring,
-   host fixtures, PE checks and physical validation are added in code. A new
-   fixed profile needs its own review, tests and hardware evidence.
+### 4.1 Prepare
 
-Read-only capture and local profile generation:
+Use an elevated PowerShell in the repository root and these requirements:
 
-```bat
-tools\pinned-probe\00-get-llvm.cmd
-tools\pinned-probe\01-status.cmd
-tools\pinned-probe\02-build-probe.cmd
-tools\pinned-probe\03-stage-usb.cmd -DriveLetter X
+- a FAT32 USB **data** volume (for example `D:`), not the Windows ESP or an
+  installation medium;
+- the five local firmware assets and the Windows ESP GUID;
+- Python 3.10+, MSVC Build Tools and LLVM 20.1.8. Put `clang.exe` and
+  `lld-link.exe` on `PATH`, or set `$clang` and `$lld` as in Section 2.2 and add
+  `-Clang $clang -LldLink $lld` to the commands below. The helper
+  `.\tools\pinned-probe\00-get-llvm.cmd` fetches the pinned LLVM into the
+  git-ignored cache;
+- read [NEW-MACHINE](docs/NEW-MACHINE.md) for the full capture and evidence
+  requirements and the [headless USB guide](docs/HEADLESS-USB.md#use) for the
+  boot procedure. Secure Boot must be off. For the USB route, BitLocker must be
+  off, or suspended with the recovery key at hand as described in its
+  [BitLocker section](docs/HEADLESS-USB.md#bitlocker).
+
+```powershell
+$usbDrive = 'D'
+$windowsEspGuid = 'YOUR-WINDOWS-ESP-GUID'   # Get-Partition | Where-Object IsSystem | Select-Object Guid
+$assetsPath = 'C:\LOCAL-FIRMWARE\assets'
 ```
 
-After two full-shutdown captures:
-
-```bat
-tools\pinned-probe\04-list-captures.cmd -DriveLetter X
-```
-
-Then follow [Bringing up a new machine](docs/NEW-MACHINE.md) and the
-[headless USB guide](docs/HEADLESS-USB.md). The repeated entry point is:
+### 4.2 Invocation 1 — stage the read-only probe
 
 ```powershell
 .\research\profile\new-machine.ps1 `
-  -Drive D `
-  -WindowsEspGuid 'YOUR-WINDOWS-ESP-GUID' `
-  -Assets 'C:\LOCAL-FIRMWARE\assets'
+  -Drive $usbDrive `
+  -WindowsEspGuid $windowsEspGuid `
+  -Assets $assetsPath
 ```
 
-The generic probe and local-profile generator accept only the reviewed hardware
-envelope in `research/profile/proven.json`; the exact tuples and display/driver
-requirements are listed in [new-machine](docs/NEW-MACHINE.md). This branch
-extends the **read-only** probe to the RTX 3080 10 GB LHR `2216` identity, but
-does not add `2216` to generic write admission. A different board, BIOS,
-subsystem, VBIOS/PROM, console topology or card needs a new profile and its own
-hardware validation. Never copy the Z590 EFI, local state or partition IDs to
-another PC.
+With fewer than two complete captures on the stick, this run builds the generic
+read-only probe and copies it to `EFI\BOOT\BOOTX64.EFI`. It then stops. It does
+not create a profile, stage an unlock, or change boot settings.
+
+Fully shut down, power on, choose the USB stick in the firmware boot menu and
+let the probe finish and start Windows. Repeat this from a second full shutdown;
+`Restart` is not the required capture path. The stick receives two complete
+`DIAGnn.TXT` / `IMGnn.BIN` captures with the matching `PROM.BIN`. The probe
+only reads.
+
+The numbered commands in [tools/pinned-probe](tools/pinned-probe/README.md) are
+an optional manual front-end for this same read-only phase. If you used them,
+skip Invocation 1 and continue with Invocation 2 once two complete captures are
+on the stick.
+
+### 4.3 Invocation 2 — generate profile, run host tests, build
+
+After the two captures, run the **same command again**:
+
+```powershell
+.\research\profile\new-machine.ps1 `
+  -Drive $usbDrive `
+  -WindowsEspGuid $windowsEspGuid `
+  -Assets $assetsPath
+```
+
+With two complete captures, this run copies them to
+`research/profile/local/capture`, builds `fwsec-locate`, generates
+`internal-boot/unlock/profile-local.h` and `research/profile/local/profile.json`,
+runs the required `test-profile.ps1` host suite and builds the headless USB
+package. Only a complete host-test pass writes
+`research/profile/local/test-results.json` and allows that build. A refusal
+outside the reviewed envelope or a failed test stops the workflow; there is no
+override. The generated local captures, profile and evidence are git-ignored and
+must not be committed.
+
+This is host validation only. It has not written the GPU and is not hardware
+evidence. The run stops with the package built but **not staged**.
+
+### 4.4 Invocation 3 — stage the tested package
+
+Read the [USB guide's use section](docs/HEADLESS-USB.md#use), then run the same
+command with the explicit stage switch:
+
+```powershell
+.\research\profile\new-machine.ps1 `
+  -Drive $usbDrive `
+  -WindowsEspGuid $windowsEspGuid `
+  -Assets $assetsPath `
+  -StageUnlock
+```
+
+This copies the tested wrapper, child and five assets to the stick. Staging
+itself does not boot or write the GPU; the next supervised USB boot is the first
+hardware write. No internal ESP or firmware boot entry is created. Use
+`-StageUnlock` only after the host tests have passed and you are ready to
+supervise the test.
+
+### 4.5 Supervised hardware validation
+
+1. Fully shut down. Power on, open the firmware boot menu and select the USB
+   stick. On the headless route there is no Esc or timeout window; do not press
+   keys. If the process stops or Windows does not return, fully power off and
+   select **Windows Boot Manager** in the firmware boot menu. Never retry the
+   unlock in the same boot.
+2. Confirm that Windows and the display return. The unlock applies only to the
+   current boot. Before rebooting, inspect the new `HLSnnnnnn.TXT` and
+   `AUTOnnnnnn\REPORT.TXT` logs in `RTX3090-UNLOCK\` on the USB stick against
+   the markers in [Check the run](#28-check-the-run). A black screen alone is
+   not proof of success.
+3. In the same unlocked session, measure stock versus unlocked performance with
+   the same model, driver, clocks, power limit and workload, following the
+   [measurement guide](#5-measurement-guide). Record all runs; do not claim a
+   gain from host tests alone.
+4. The successful supervised boot, display recovery, logs and before/after
+   measurements are the hardware evidence for your local profile. Report them
+   through the [contributing guide](docs/CONTRIBUTING.md) with
+   `profile.json`, the boot log and measurements. Never upload the PROM, firmware
+   assets, raw captures or private partition/configuration data.
+
+A local profile remains local. It is not added to `machine-profile.h`,
+`proven.json` or the compatibility table without a separate review. The
+internal-ESP/automatic route for a new board is a **reviewed fixed profile**, not
+something `new-machine.ps1` creates. See [portability](docs/PORTABILITY.md) and
+the [Z590 record](docs/Z590-UD-AC-3080LHR.md) as an example. Never copy the Z590
+EFI, local state, captures, firmware assets or partition IDs to another PC.
 
 ## 5. Measurement guide
 

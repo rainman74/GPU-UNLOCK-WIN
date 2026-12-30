@@ -16,8 +16,8 @@ ESP GUID is still pinned, and the Windows Boot Manager is chain-loaded from it.
 
 Two behaviours limit failures before driver release:
 
-- **Read-only cold pre-check before any release.** After the 5-second Esc window,
-  the wrapper first requires memory decoding, disabled bus mastering, an exact
+- **Read-only cold pre-check before any release.** The wrapper first requires
+  memory decoding, disabled bus mastering, an exact
   raw BAR0 and the existing resource descriptor/end-tag/checksum checks. It binds
   these checks to one target handle/PciIo and rechecks its BDF and complete PCI
   snapshot after resource allocation/free, before reading the nine cold-state
@@ -43,6 +43,11 @@ Existing successful hardware reports concern earlier builds and do not validate
 this hardening. No new physical boot or recovery result is claimed here.
 
 ## Build and stage
+
+For a generated LOCAL profile, use the resumable
+[new-machine workflow](NEW-MACHINE.md#steps); it builds and stages the local
+package only after the profile-specific host tests pass. The direct build and
+stage commands below are for the named fixed USB profiles.
 
 Select `-HardwareProfile b660plus-3060` for the exact ASUS PRIME B660-PLUS D4 /
 GA104 RTX 3060 12GB profile. It requires BIOS 3010, CSM disabled and the reported
@@ -129,13 +134,13 @@ Stick layout:
 ## Use
 
 Shut down fully, power on and choose the stick from the firmware boot menu. Do
-not press keys. Expected sequence: 5 s Esc window (Esc boots Windows unchanged) →
-read-only cold check → display goes black during driver release → 3 s Esc window
-(Esc stops) → one unlock → Windows Boot Manager without reset. A Windows
-**restart** may leave the GPU initialized or may reset it, depending on the
-platform. A non-cold or otherwise unverifiable state takes the skip path; do not
-assume a restart preserves or re-applies unlock. Follow the tested route for the
-exact profile and use a full shutdown for a controlled cold-boot experiment.
+not press keys. Expected sequence: short headless status block → read-only cold
+check → display goes black during driver release → one guarded unlock → Windows
+Boot Manager without reset. This headless route has no Esc or timeout window. A
+Windows **restart** may leave the GPU initialized or may reset it, depending on
+the platform. A non-cold or otherwise unverifiable state takes the skip path; do
+not assume a restart preserves or re-applies unlock. Follow the tested route for
+the exact profile and use a full shutdown for a controlled cold-boot experiment.
 
 Only after one supervised success should the stick become a default boot device.
 If a run stops after the display went black, power off and boot Windows Boot

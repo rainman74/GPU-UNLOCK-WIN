@@ -93,6 +93,9 @@ machine; a different RTX 3060 device ID needs a reviewed addition first (run
   menu, let the probe finish and start Windows. Repeat from another full shutdown so two
   complete captures exist. Captures are written under `RTX3090-UNLOCK\DIAGnn.TXT`,
   `PROM.BIN` and `IMGnn.BIN` on the stick.
-- Do not commit or upload raw captures, PROM or driver dumps. The next phase is offline
-  capture analysis and a separately reviewed profile; no Windows boot change is made
-  until all validation gates are passed and explicitly confirmed.
+- Do not commit or upload raw captures, PROM or driver dumps. The next phase is
+  offline capture analysis with `research/profile/new-machine.ps1`: it generates
+  a machine-local LOCAL profile, runs the required host tests, builds the
+  headless USB package and stages it only after the gates pass with explicit
+  `-StageUnlock`. A local profile remains machine-local and is not a reviewed
+  public profile.

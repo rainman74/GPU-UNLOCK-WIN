@@ -2,7 +2,7 @@
 
 **English** | [README](../README.md) | [Headless USB guide](HEADLESS-USB.md) | [Portability](PORTABILITY.md)
 
-The six fixed profiles in `internal-boot/unlock/machine-profile.h` cover their
+The fixed profiles in `internal-boot/unlock/machine-profile.h` cover their
 recorded machines; other successful setups may use generated LOCAL profiles.
 For any other motherboard/BIOS/card, this pipeline builds a
 **local profile** for your machine only: the same compile-time constants as a reviewed
