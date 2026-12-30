@@ -17,7 +17,7 @@ function Order([string]$text){
 function SetOrder([string[]]$ids){[void](Bcd (@('/set','{fwbootmgr}','displayorder')+$ids))}
 function Ids([string]$text){
  $zh=[string]::Join('',@([char]0x6807,[char]0x8bc6,[char]0x7b26))
- return @([regex]::Matches($text,'(?mi)^(?:identifier|'+$zh+')\s+(\{[0-9a-f-]{36}\})') | ForEach-Object {$_.Groups[1].Value})
+ return @([regex]::Matches($text,'(?mi)^(?:identifier|Bezeichner|'+$zh+')\s+(\{[0-9a-f-]{36}\})') | ForEach-Object {$_.Groups[1].Value})
 }
 function ExistsBcd([string]$id){$null=& bcdedit /enum $id;return $LASTEXITCODE -eq 0}
 function ReadHiber {

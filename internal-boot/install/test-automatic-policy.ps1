@@ -26,8 +26,11 @@ $source="Windows Boot Manager`r`n--------------------`r`nidentifier             
 $new='{11111111-2222-3333-4444-555555555555}'
 $copy=$source.Replace('{bootmgr}',$new).Replace('description             Windows Boot Manager','description             Windows GPU UNLOCK Manual')
 if((Resolve-NewBootCopy -BeforeIds @() -AfterEntries @{$new=$copy} -Source $source -Name 'Windows GPU UNLOCK Manual') -ne $new){throw 'Boot copy attribution failed'}
+$sourceDe=$source -replace '(?m)^identifier','Bezeichner'
+$copyDe=$copy -replace '(?m)^identifier','Bezeichner'
+if((Resolve-NewBootCopy -BeforeIds @() -AfterEntries @{$new=$copyDe} -Source $sourceDe -Name 'Windows GPU UNLOCK Manual') -ne $new){throw 'Localized boot copy attribution failed'}
 foreach($entries in @(@{},@{$new=$copy;'{aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee}'=$copy},@{$new=$copy.Replace('partition=C:','partition=D:')},@{$new=$copy.Replace('description             Windows GPU UNLOCK Manual','description             Other')})){
  $caught=$false;try{[void](Resolve-NewBootCopy -BeforeIds @() -AfterEntries $entries -Source $source -Name 'Windows GPU UNLOCK Manual')}catch{$caught=$true}
  if(!$caught){throw 'Ambiguous or changed copy was attributed for deletion'}
 }
-Write-Output 'PASS boot-copy attribution: exact clone accepted; none, multiple, different device and wrong label refused. No firmware access.'
+Write-Output 'PASS boot-copy attribution: exact clone and German Bezeichner label accepted; none, multiple, different device and wrong label refused. No firmware access.'

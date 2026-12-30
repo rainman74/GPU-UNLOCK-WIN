@@ -1,5 +1,18 @@
 # Changes
 
+## Unreleased — German BCD identifier support for headless registration
+
+- `internal-boot/Headless.ps1::Ids` and
+  `internal-boot/install/automatic-policy.ps1::Resolve-NewBootCopy` now accept
+  the German `Bezeichner` label in addition to `identifier` and the existing
+  Chinese label when parsing `bcdedit /enum firmware`. Previously registration
+  failed on German Windows because the new boot copy could not be attributed,
+  and the rollback left the copy behind. The regression is covered by
+  `internal-boot/install/test-automatic-policy.ps1`.
+- No change to Windows Boot Manager priority, promotion policy or hardware
+  validation state. The rebuilt headless package and the F8 test entry are
+  registered only as a test entry; automatic boot remains disabled.
+
 ## Unreleased — code-supported Gigabyte Z590 / RTX 3080 LHR candidate profile
 
 - Added the headless-only candidate build profile `z590-ud-ac-3080lhr`
