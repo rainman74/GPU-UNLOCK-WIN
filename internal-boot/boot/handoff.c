@@ -296,6 +296,10 @@ static EFI_STATUS FullChoice(VOID *Context,BOOLEAN *Skip) {
 #endif
   {
 #ifdef GU_HEADLESS_RESEARCH
+  /* Start on a fresh line: UEFI firmware can leave the cursor in the last
+   * column of the previous line. Without this, the first '=' overwrites that
+   * cell and the visible border is one character short. */
+  Say(L"\r\n");
   Say(L"========================================================================\r\n");
   Say(L" SINGLE RTX HEADLESS UNLOCK (1 protected attempt, then Windows)\r\n");
   Say(L"========================================================================\r\n");
