@@ -66,7 +66,7 @@ identities are excluded.
 | GA103 | `2414` |
 | GA104 | `2482`, `2484`, `2486`, `2487`, `2488`, `2489`, `248c`, `248d`, `248e`, `24c7`, `24c8`, `24c9` |
 | GA106 | `2501`, `2503`, `2504`, `2507`, `2508`, `2509`, `2544` |
-| GA107 | `2582`, `2583`, `2584` |
+| GA107 | `2582`, `2584` |
 
 Each full ID ends in `10de`; for example, RTX 3050 8 GB GA106 is `250710de`.
 All listed identities, including the RTX 3080 10 GB LHR `221610de` (for example

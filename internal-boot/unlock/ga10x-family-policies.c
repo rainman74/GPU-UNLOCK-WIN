@@ -131,8 +131,12 @@ const GU_GA10X_GPU_POLICY *const GuGa10xPolicyCatalog[] = {
 };
 
 const GU_GA10X_GPU_POLICY *GuGa10xGpuPolicyForDevice(UINT32 DeviceId) {
+  const GU_GA10X_GPU_POLICY *Match = NULL;
   for (UINTN i = 0; i < sizeof(GuGa10xPolicyCatalog) / sizeof(GuGa10xPolicyCatalog[0]); i++) {
-    if (GuGa10xPolicyCatalog[i]->DeviceId == DeviceId) return GuGa10xPolicyCatalog[i];
+    if (!GuGa10xPolicyCatalog[i]) return NULL;
+    if (GuGa10xPolicyCatalog[i]->DeviceId != DeviceId) continue;
+    if (Match) return NULL;
+    Match = GuGa10xPolicyCatalog[i];
   }
-  return NULL;
+  return Match;
 }

@@ -52,6 +52,18 @@ static BOOLEAN FlagsValid(UINT8 Value) {
   return Value == 0U || Value == 1U;
 }
 
+static BOOLEAN PrintRecordValid(const GU_GA10X_DRIVER_PRINT *Print) {
+  if (!Print || !FlagsValid((UINT8)Print->Present)) return FALSE;
+  if (!Print->Present) {
+    return Print->Version == 0U && Print->ImageSize == 0U && Print->Stop == 0U &&
+      Print->TextBytes == 0U && Print->TextSha256Hex == NULL && !Print->CheckStop;
+  }
+  if (Print->Version == 0U || Print->ImageSize == 0U ||
+      !FlagsValid((UINT8)Print->CheckStop)) return FALSE;
+  if (Print->TextSha256Hex && !ValidSha256Hex(Print->TextSha256Hex)) return FALSE;
+  return TRUE;
+}
+
 static BOOLEAN ObservationValid(const GU_GA10X_OBSERVATION *O) {
   const GU_GA10X_DRIVER_PRINT *Prints[6];
   UINTN i;
@@ -65,6 +77,7 @@ static BOOLEAN ObservationValid(const GU_GA10X_OBSERVATION *O) {
   if (O->ConsoleAggregate && O->NoEdidDriver) return FALSE;
   if (O->NvidiaDisplayChildren == 0U ||
       O->NvidiaDisplayChildren > GU_GA10X_MAX_DISPLAY_CHILDREN) return FALSE;
+  if (O->TargetBus == 0U || O->TargetDevice != 0U || O->TargetFunction != 0U) return FALSE;
   Prints[0] = &O->ConsoleText;
   Prints[1] = &O->ConsoleGfx;
   Prints[2] = &O->Combo;
@@ -72,9 +85,7 @@ static BOOLEAN ObservationValid(const GU_GA10X_OBSERVATION *O) {
   Prints[4] = &O->Nvgop;
   Prints[5] = &O->OptionalAmiDevicePathConsumer;
   for (i = 0; i < 6U; i++) {
-    if (!FlagsValid((UINT8)Prints[i]->Present) ||
-        (Prints[i]->Present && Prints[i]->TextSha256Hex &&
-         !ValidSha256Hex(Prints[i]->TextSha256Hex))) return FALSE;
+    if (!PrintRecordValid(Prints[i])) return FALSE;
   }
   return TRUE;
 }
@@ -94,6 +105,14 @@ static BOOLEAN BindingValid(const GU_GA10X_BINDING *B) {
   if (B->Platform->ConsoleAggregate && B->Platform->NoEdidDriver) return FALSE;
   if (B->Platform->NvidiaDisplayChildren == 0U ||
       B->Platform->NvidiaDisplayChildren > GU_GA10X_MAX_DISPLAY_CHILDREN) return FALSE;
+  if (B->Platform->TargetBus == 0U || B->Platform->TargetDevice != 0U ||
+      B->Platform->TargetFunction != 0U) return FALSE;
+  if (!PrintRecordValid(&B->Platform->ConsoleText) ||
+      !PrintRecordValid(&B->Platform->ConsoleGfx) ||
+      !PrintRecordValid(&B->Platform->Combo) ||
+      !PrintRecordValid(&B->Platform->Edid) ||
+      !PrintRecordValid(&B->Platform->Nvgop) ||
+      !PrintRecordValid(&B->Platform->OptionalAmiDevicePathConsumer)) return FALSE;
   if (B->Tier != GU_GA10X_TIER_DIAGNOSTIC_ONLY) return FALSE;
   return TRUE;
 }

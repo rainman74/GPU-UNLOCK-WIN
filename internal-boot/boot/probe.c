@@ -95,12 +95,13 @@ static BOOLEAN SmbiosTable(const VOID *entry,BOOLEAN v3,const UINT8 **table,UINT
   const UINT8 *e=entry;UINTN length;
   if(!e)return FALSE;
   if(v3) {
-    length=e[6];if(!SmbiosAnchor(e,"_SM3_",5)||length<0x18||length>0x20||!SmbiosChecksum(e,length))return FALSE;
+    length=e[6];if(!SmbiosAnchor(e,"_SM3_",5)||length!=0x18||!SmbiosChecksum(e,length))return FALSE;
     UINT32 max=SmbiosRead32(e+12);UINT64 address=SmbiosRead64(e+16);
     if(!address||max<4||max>GU_SMBIOS_MAX_TABLE)return FALSE;
     *table=(const UINT8 *)(UINTN)address;*bytes=max;return TRUE;
   }
-  length=e[5];if(!SmbiosAnchor(e,"_SM_",4)||length<0x1f||length>0x40||!SmbiosAnchor(e+16,"_DMI_",5)||!SmbiosChecksum(e,length))return FALSE;
+  length=e[5];if(!SmbiosAnchor(e,"_SM_",4)||length!=0x1f||!SmbiosAnchor(e+16,"_DMI_",5)||
+     !SmbiosChecksum(e,length)||!SmbiosChecksum(e+0x10,0x0f))return FALSE;
   UINT32 address=SmbiosRead32(e+24);UINTN tableLength=SmbiosRead16(e+22);
   if(!address||tableLength<4||tableLength>GU_SMBIOS_MAX_TABLE)return FALSE;
   *table=(const UINT8 *)(UINTN)address;*bytes=tableLength;return TRUE;
@@ -149,22 +150,32 @@ static VOID ProbeSmbios(CAPTURE *c,EFI_SYSTEM_TABLE *t) {
     if(e->VendorTable&&SmbiosGuidEqual(&e->VendorGuid,&SmbiosGuid))SmbiosTable(e->VendorTable,FALSE,&table,&bytes);
   }
   if(!table)return;
-  UINTN at=0;
+  const UINT8 *biosValue=NULL;UINTN biosLength=0;
+  const UINT8 *boardValue[4]={0};UINTN boardLength[4]={0};UINTN boardCount=0;
+  UINTN at=0;BOOLEAN complete=FALSE;
   while(at+4<=bytes) {
     const UINT8 *r=table+at;UINT8 type=r[0],formatted=r[1];
-    if(type==127)break;
+    if(type==127) { if(formatted==4)complete=TRUE;break; }
     if(formatted<4||formatted>bytes-at)break;
-    if(type==0&&formatted>5) {
+    UINTN next=SmbiosNext(r,bytes-at);if(!next)break;
+    if(type==0&&!biosValue&&formatted>5) {
       const UINT8 *value=NULL;UINTN length=0;
-      if(SmbiosString(r,bytes-at,r[5],&value,&length)&&length<GU_GA10X_MAX_BIOS_VERSION)
-        SmbiosQuoted(c,"smbios-bios version",value,length);
-    } else if(type==2&&formatted>5) {
+      if(SmbiosString(r,bytes-at,r[5],&value,&length)&&length<GU_GA10X_MAX_BIOS_VERSION) {
+        biosValue=value;biosLength=length;
+      }
+    } else if(type==2&&boardCount<sizeof(boardValue)/sizeof(boardValue[0])&&formatted>5) {
       const UINT8 *value=NULL;UINTN length=0;
-      if(SmbiosString(r,bytes-at,r[5],&value,&length)&&length<GU_GA10X_MAX_BOARD_PRODUCT)
-        SmbiosQuoted(c,"smbios-board product",value,length);
+      if(SmbiosString(r,bytes-at,r[5],&value,&length)&&length<GU_GA10X_MAX_BOARD_PRODUCT) {
+        boardValue[boardCount]=value;boardLength[boardCount]=length;boardCount++;
+      }
     }
-    UINTN next=SmbiosNext(r,bytes-at);if(!next)break;at+=next;
+    at+=next;
   }
+  if(!complete) {
+    Text(c,"smbios status=malformed");End(c);return;
+  }
+  if(biosValue)SmbiosQuoted(c,"smbios-bios version",biosValue,biosLength);
+  for(UINTN i=0;i<boardCount;i++)SmbiosQuoted(c,"smbios-board product",boardValue[i],boardLength[i]);
 }
 static BOOLEAN ProbeTarget(EFI_PCI_IO_PROTOCOL *io,UINT32 id) {
   UINT32 cls=0;

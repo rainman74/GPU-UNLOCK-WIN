@@ -9,7 +9,7 @@
  *   GA103: 2414
  *   GA104: 2482, 2484, 2486, 2487, 2488, 2489, 248c, 248d, 248e, 24c7, 24c8, 24c9
  *   GA106: 2501, 2503, 2504, 2507, 2508, 2509, 2544
- *   GA107: 2582, 2583, 2584
+ *   GA107: 2582, 2584
  *
  * Usage: X(id) must expand to part of a boolean OR expression, for example:
  *   BOOLEAN allow = FALSE LIST(MATCH);
@@ -25,4 +25,4 @@
   X(0x248e10deU) X(0x24c710deU) X(0x24c810deU) X(0x24c910deU) \
   X(0x250110deU) X(0x250310deU) X(0x250410deU) X(0x250710deU) \
   X(0x250810deU) X(0x250910deU) X(0x254410deU) \
-  X(0x258210deU) X(0x258310deU) X(0x258410deU)
+  X(0x258210deU) X(0x258410deU)

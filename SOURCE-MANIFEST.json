@@ -3640,8 +3640,8 @@
     },
     {
       "path": "docs/NEW-MACHINE.md",
-      "bytes": 20438,
-      "sha256": "294535abad3b23a57a48c31f248453b66e489d25685a4d97db41ba4e1cd67a7f"
+      "bytes": 20487,
+      "sha256": "dacf88db7ff4c8e46e0ab16747e884a837974934d31c7c6c8410b6209e6510d9"
     },
     {
       "path": "docs/PCI-STATUS-REVIEW.md",
@@ -4095,13 +4095,13 @@
     },
     {
       "path": "internal-boot/boot/probe-readonly-identities.h",
-      "bytes": 1277,
-      "sha256": "5be944d573ee29ad76ea73080447115e5708707a0b253b996e9fbeab446ab866"
+      "bytes": 1256,
+      "sha256": "c695789cb2308dd0cef05192efdf72d5b07fb5f939e47f8aea764c58e013a08e"
     },
     {
       "path": "internal-boot/boot/probe.c",
-      "bytes": 29208,
-      "sha256": "eb16d476138a56968839643758657717978697e27103563d0966f53a121e65e9"
+      "bytes": 29752,
+      "sha256": "51d0dd4ef899a6da030c084b2dd61f79c1f96c7c5cc8eb29798d3e79d9cc7a63"
     },
     {
       "path": "internal-boot/boot/probe.h",
@@ -4480,13 +4480,13 @@
     },
     {
       "path": "internal-boot/unlock/ga10x-family-policies.c",
-      "bytes": 4554,
-      "sha256": "5089f2a142f6a83419e759f1742bec2c95f617ffeaa0c48371e3c850697ccbe9"
+      "bytes": 4688,
+      "sha256": "3e9c14c3130c9c3966938946028b1c020163f1fde4d00ff2294eca4b5fba4a0b"
     },
     {
       "path": "internal-boot/unlock/ga10x-family-profile.h",
-      "bytes": 1737,
-      "sha256": "dd2f369b05d33624f3464db0731c56787c26ea2bd8b478f6c3b11c1e0818a3ee"
+      "bytes": 1852,
+      "sha256": "e6ae9054db3e647d9bd6d119f6a74d90ecf4211603d87e4c05f7164bd451a78a"
     },
     {
       "path": "internal-boot/unlock/ga10x-family-table.h",
@@ -4500,8 +4500,8 @@
     },
     {
       "path": "internal-boot/unlock/ga10x-family.c",
-      "bytes": 7938,
-      "sha256": "36468a8aa49490e47970ce1a6555481e7c843b390c35332f4fcaf9b0a38a9e86"
+      "bytes": 8913,
+      "sha256": "3e10b7a2d178dac50d1a3a6921a863af5fac91b7a4c54eeb174fe079c8c4997f"
     },
     {
       "path": "internal-boot/unlock/ga10x-family.h",
@@ -5775,8 +5775,8 @@
     },
     {
       "path": "tools/pinned-probe/README.md",
-      "bytes": 5901,
-      "sha256": "81c55ea88803cc14d55cad6ebddadb60887f8971b096c7e577334b285c4aef85"
+      "bytes": 5893,
+      "sha256": "a19eb1b36620714fe58935262e76cc9170d17c6239858a320e1792fc888989c6"
     },
     {
       "path": "tools/pinned-probe/llvm-20.1.8.json",

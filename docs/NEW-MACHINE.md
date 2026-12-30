@@ -202,10 +202,11 @@ The generic read-only probe now attempts an optional parent PCI baseline. It log
 `parent-baseline` status/availability and distinct `parent-baseline-device` /
 `parent-baseline-config` records, without adding another target config snapshot.
 This captures up to 15 parent bridges through exact controller prefixes. Current
-observation scope is command `2` and the research 2204/2203/2484/2487/2504 IDs;
-command `3`, 24c9 and unsupported paths can remain `available=0` while the ordinary
-diagnostic still completes. Parent availability never grants profile or correction
-approval. Target/capability drift instead stops before further GPU deep reads.
+observation scope is command `2` and the shared desktop RTX 30 capture allowlist
+(including 2216, RTX 3050 and all RTX 3060 variants); command `3` and unsupported
+paths can remain `available=0` while the ordinary diagnostic still completes.
+Parent availability never grants profile or correction approval. Target/capability
+drift instead stops before further GPU deep reads.
 Named diagnostic profiles do not request this extra collection.
 
 Generic build/staging validates the exact diagnostic flags, bus constraint, EFI hash
