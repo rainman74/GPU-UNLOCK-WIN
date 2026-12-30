@@ -80,8 +80,8 @@ string was intentionally left unchanged.
 - Enabled the automatic headless-first order on the validation machine and
   recorded the final automatic cold-boot check as the remaining gate.
 - Consolidated the project entry README and removed the obsolete root
-  `README.ko.md` and `RELEASE-v0.2.0.md`; the complete change history is in
-  [CHANGES.md](CHANGES.md).
+  `README.ko.md`, `RELEASE-v0.2.0.md` and `CHANGES.md`; detailed history remains
+  in the Git commit log.
 
 ## 1. What you need
 
@@ -540,7 +540,7 @@ Known boundaries:
 - [Selected run results and limits](docs/RESULTS.en.md)
 - [GPU families and shared firmware templates](docs/GPU-FAMILIES.en.md)
 - [Repository entry-point inventory](docs/ENTRYPOINT-PLAN.en.md)
-- [Change history](CHANGES.md)
+- [Historical v0.1.0 USB release notes](RELEASE-NOTES.md)
 
 The Windows management utility in `tools\` is optional tooling for hardware
 audit, preflight checks, asset download, USB preparation and emergency boot
@@ -572,6 +572,6 @@ The port and reused core are **GPL-2.0-only**; EDK2 and separately attributed
 components retain their licenses. Based on
 [rough2515-hub/rtx3080-unlock-public](https://github.com/rough2515-hub/rtx3080-unlock-public/tree/a08254d269af30ace9e57237abd3d8e6c261e8f5)
 and [Zagitta/gpu-unlock](https://github.com/Zagitta/gpu-unlock/tree/0ebdb1c6308b6a2072be5bf04513472942541956).
-Preserve [LICENSE](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md) and
-[change history](CHANGES.md). NVIDIA firmware, PROM/BIOS images, drivers and
-CUDA DLLs are not redistributed in this source release.
+Preserve [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
+Detailed history remains in the Git commit log. NVIDIA firmware, PROM/BIOS
+images, drivers and CUDA DLLs are not redistributed in this source release.
