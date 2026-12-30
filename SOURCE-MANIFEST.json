@@ -50,8 +50,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 14810,
-      "sha256": "92c5e6675d2f98380ebf791a89c16e4d9842ba8d2d1664338876ced0057eca40"
+      "bytes": 15091,
+      "sha256": "f93a2e4dc9e53758ac9dd0bfcf93f3f8fd4b558a03301b51a51ed7c24eb6d3e3"
     },
     {
       "path": "RELEASE-NOTES.md",
@@ -3590,8 +3590,8 @@
     },
     {
       "path": "docs/GPU-FAMILIES.md",
-      "bytes": 7846,
-      "sha256": "ce13c306f9877481fd51ed359b9ea92eedba4e035adc31051083c399e1967212"
+      "bytes": 8091,
+      "sha256": "a70a4d8dfc20c3935d4e8abde4526a4de72a20ea5c0eae525fad382f80d27fbc"
     },
     {
       "path": "docs/GUIDE.md",
@@ -3640,8 +3640,8 @@
     },
     {
       "path": "docs/NEW-MACHINE.md",
-      "bytes": 20487,
-      "sha256": "dacf88db7ff4c8e46e0ab16747e884a837974934d31c7c6c8410b6209e6510d9"
+      "bytes": 20799,
+      "sha256": "08b0cff89cbdd4deb85581557a71126836380618b9073d85ce92cf6d139c934a"
     },
     {
       "path": "docs/PCI-STATUS-REVIEW.md",
@@ -5310,8 +5310,8 @@
     },
     {
       "path": "research/profile/proven.json",
-      "bytes": 4753,
-      "sha256": "25d1e3476406e597f6b7c210483f6b9af2f3d461e1189386a20a4f2fe1f5b203"
+      "bytes": 5001,
+      "sha256": "7958f69ead2b0f4aa5722e304effe205bb316451bebc59296d8c9b11c3bd7330"
     },
     {
       "path": "research/profile/report-evidence.py",
@@ -5555,8 +5555,8 @@
     },
     {
       "path": "research/profile/test_family_admission.py",
-      "bytes": 5217,
-      "sha256": "f25effe75c86239ef69394862ce95dbc7c43407b82e461c1bb3278d0fde3ad38"
+      "bytes": 5332,
+      "sha256": "2c020ef6095fa388cdd631cf7a1aea8438714920c635dca4c38d493344bccbe8"
     },
     {
       "path": "research/profile/test_gop_records.py",
@@ -5586,7 +5586,7 @@
     {
       "path": "research/profile/test_make_profile.py",
       "bytes": 13493,
-      "sha256": "4e6bc9cd69eb0ca667fae7618d4783a528a7f4e965478d720a0dd69dc7fa3739"
+      "sha256": "c10b4839324c2ff7563c2847986d8a12c9d74a1d3f765d18e6b86770e20015c4"
     },
     {
       "path": "research/profile/test_parent_baseline.py",
@@ -5820,8 +5820,8 @@
     },
     {
       "path": "tools/usb-stick/README.md",
-      "bytes": 16674,
-      "sha256": "925b9dc79ec6a0acbf02760d4251e362ef10f40e10bad9f0d10804b712c7ef60"
+      "bytes": 16702,
+      "sha256": "6403704c559a63b374d34bc382b8981a9583bb85c5106de93ebdbdf6f9384699"
     },
     {
       "path": "tools/usb-stick/build-menu.ps1",

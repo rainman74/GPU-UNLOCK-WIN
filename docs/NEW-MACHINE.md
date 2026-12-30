@@ -19,8 +19,8 @@ reviewed profiles have proven on hardware. There is no override flag. Today that
 
 | Requirement | Why |
 |---|---|
-| RTX 3090 / 3090 Ti `220410de` / `220310de`, RTX 3060 12GB `248710de` / `250410de`, RTX 3060 Ti 8GB `24c910de`, RTX 3070 8GB `248410de`, or RTX 3080 12GB `220a10de` | exact reviewed PCI-ID/chip/VRAM combinations are required |
-| GA102 `b72000a1` with `220410de` / `220310de` + `6000` / `5ff4` MiB or `220a10de` + `3000` MiB; GA104 `b74000a1` with `248710de` + `3000` MiB or `248410de` / `24c910de` + `2000` MiB; GA106 `b76000a1` with `250410de` + `3000` MiB | these are coupled tuples, not independent choices; class/revision remains `030000a1` |
+| RTX 3090 / 3090 Ti `220410de` / `220310de`, RTX 3060 12GB `248710de` / `250410de`, RTX 3060 Ti 8GB `24c910de`, RTX 3070 8GB `248410de`, RTX 3080 12GB `220a10de`, or RTX 3080 10GB LHR `221610de` | exact reviewed PCI-ID/chip/VRAM combinations are required |
+| GA102 `b72000a1` with `220410de` / `220310de` + `6000` / `5ff4` MiB, `220a10de` + `3000` MiB or `221610de` + `2800` MiB; GA104 `b74000a1` with `248710de` + `3000` MiB or `248410de` / `24c910de` + `2000` MiB; GA106 `b76000a1` with `250410de` + `3000` MiB | these are coupled tuples, not independent choices; class/revision remains `030000a1` |
 | exactly one NVIDIA display controller, at a captured 16-bit PCI segment, device 0, function 0 on a nonzero PCI bus (reviewed profiles: segment `0000`, bus `01`) | PCI identity and the captured segment/bus remain independently verified; other segments are experimental |
 | ACPI PNP0A03 or PNP0A08 root, a captured root UID, 1–16 legal PCI path nodes ending at `Pci(0,0)`, one ADR and an end node | LOCAL pins the complete ancestry; display paths are bounded to 120 bytes and the PCI parent must consume exactly the controller prefix |
 | at most one integrated (non-NVIDIA) display controller; the RTX owns the only physical GOP | a recognized pathless, zero-framebuffer AMI aggregate GOP is allowed; a second physical GOP is refused |
@@ -41,6 +41,9 @@ and physical validation; generation is not another success report. The GA106
 evidence is one non-aggregate H610M success. Other boards and current builds still
 need their own host replay and physical validation. RTX 3070 `2484` / `2000` MiB uses
 the existing `60009` code hash, based on the [contributor's exact build and success report](https://github.com/impacifist/Windows-GPU-UNLOCK/issues/113).
+RTX 3080 10GB LHR `2216` / `2800` MiB requires the existing `6000a` code hash;
+the Z590 and B760M fixed-profile evidence is recorded in [proven.json](../research/profile/proven.json)
+and the [Z590 machine record](Z590-UD-AC-3080LHR.md).
 GA104 requires a complete `pci_nvgop` map: 3060 `2487` remains `60010`-only and 3070
 `2484` is `60009`-only. RTX 3060 Ti `24c9` / `2000` MiB is `60015`-only,
 with `.text` SHA-256 `645a2f416940211e09023838ac03f4b45453f95f457eab2de49628d57e9deb95`,
@@ -166,8 +169,8 @@ Run the same command repeatedly; each run does the next step.
    exact bus, without fallback. On resume, `new-machine.ps1` rejects existing captures
    with a different or ambiguous target before copying them or generating a package.
    All listed desktop identities, including `2216`, are discoverable without an
-   exact pin. This read-only admission does not add `2216` to
-   `research/profile/proven.json` or to automatic local-profile generation.
+   exact pin. The separate LOCAL envelope now admits the `2216` / `0x2800` /
+   nvgop `6000a` tuple as well; read-only discovery itself never grants a write.
    Exact-pinned probe mode remains available as an optional additional
    restriction.
    The probe also records the PciIo

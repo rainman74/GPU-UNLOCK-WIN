@@ -54,11 +54,14 @@ This branch develops the family layer:
   variants;
 - the probe records SMBIOS Baseboard Product and System BIOS Version, links the
   profile-independent GPU-policy catalog and writes a diagnostic `gpu-policy`
-  line for known catalog entries.
+  line for known catalog entries;
+- the LOCAL envelope also admits the RTX 3080 10 GB LHR `2216` tuple with
+  `0x2800` MiB and nvgop `6000a` (this LOCAL admission is branch work, not part
+  of v0.4.1).
 
 The family selector and policy catalog are currently **diagnostic only**. They
-are not linked into the write runtime. This branch does not change the fixed
-profiles, `gpu-family.h` or `proven.json` write envelopes.
+are not linked into the write runtime. Fixed profiles and `gpu-family.h` remain
+unchanged; the LOCAL write envelope now includes the separate `2216` tuple.
 
 ## How the family layer works
 
@@ -87,9 +90,9 @@ the current model and tests.
 | Read-only family capture | all 30 known desktop RTX 30 device IDs | Never writes; produces evidence for review |
 
 **Current LOCAL write envelope** (see [proven.json](research/profile/proven.json)):
-RTX 3090 / RTX 3090 Ti (`2204` / `2203`), RTX 3080 12 GB (`220a`), RTX 3060
-12 GB (`2487` GA104 / `2504` GA106), RTX 3060 Ti 8 GB (`24c9`) and RTX 3070
-8 GB (`2484`).
+RTX 3090 / RTX 3090 Ti (`2204` / `2203`), RTX 3080 10 GB LHR (`2216`), RTX 3080
+12 GB (`220a`), RTX 3060 12 GB (`2487` GA104 / `2504` GA106), RTX 3060 Ti 8 GB
+(`24c9`) and RTX 3070 8 GB (`2484`).
 
 **Read-only capture is wider than write admission.** It includes RTX 3050,
 RTX 3060 variants, RTX 3060 Ti, RTX 3070/3070 Ti, RTX 3080/3080 Ti, RTX 3090 and
@@ -177,8 +180,9 @@ machine:
 All current desktop RTX 30 capture IDs are defined in
 `internal-boot/boot/probe-readonly-identities.h`. Mobile and engineering-sample
 IDs are excluded. The RTX 3080 10 GB LHR identity `2216` is discoverable without
-an exact pin, but remains outside LOCAL write admission; fixed B760M/Z590
-profiles are still required for it.
+an exact pin and is also admitted to LOCAL generation on this branch with
+`0x2800` MiB and nvgop `6000a`. The fixed B760M/Z590 profiles remain separate
+exact-machine routes.
 
 If your card is not in the write envelope, the correct action is to produce
 read-only captures and keep the report private until it is reviewed. Do not

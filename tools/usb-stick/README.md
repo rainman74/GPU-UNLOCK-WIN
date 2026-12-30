@@ -48,7 +48,7 @@ another: the checks refuse it and Windows just boots without the unlock.
 You need **all** of these:
 
 - One NVIDIA card from the [proven envelope](../../docs/NEW-MACHINE.md#what-it-accepts): RTX 3090 / 3090 Ti,
-  RTX 3080 12GB (`220a`), RTX 3070 8GB (`2484`), RTX 3060 Ti 8GB (`24c9`), RTX 3060 12GB (`2487` / `2504`).
+  RTX 3080 10GB LHR (`2216`), RTX 3080 12GB (`220a`), RTX 3070 8GB (`2484`), RTX 3060 Ti 8GB (`24c9`), RTX 3060 12GB (`2487` / `2504`).
   Exact chip, VRAM and firmware-driver versions are checked later from the dumps. The board
   brand does not matter. Only one NVIDIA GPU may be installed.
 - A UEFI motherboard with **AMI** firmware (most ASUS, MSI, Gigabyte and ASRock boards), CSM off.
