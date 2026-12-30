@@ -22,7 +22,7 @@ main에는 기여자가 내부 부팅을 보고한 B660M/3070 Ti·3090 Ti 프로
 - 기록된 정확한 GPU/PROM·메인보드·BIOS·PCI 프로필. Windows 11 x64 UEFI,
   Secure Boot 꺼짐, Windows C: 완전 복호화·BitLocker 보호 꺼짐.
   도구는 암호화 설정을 해제하지 않습니다.
-- RTX에 연결한 모니터와 Esc/F8 복구용 키보드. 시험 전에 firmware Boot Override와
+- RTX에 연결한 모니터와 펌웨어 복구용 키보드. 시험 전에 firmware Boot Override와
   Windows Boot Manager에 접근할 수 있는지 확인하세요.
 - U: 같은 문자가 있는 별도 GPT FAT32 **EFI 시스템 파티션(ESP) 1 GiB 이상**.
   원래 Windows ESP와 복구 파티션은 보존합니다. 공간을 만들려고 기존 Windows
@@ -94,13 +94,13 @@ Headless 설치는 별도 ESP에 `HEADLESS.EFI`와 `UNLOCK-HEADLESS.EFI`를 배�
 
 작업을 저장하고 완전히 종료한 뒤 전원을 켭니다. 시험한 ASUS에서는
 **F8 → GPU Headless UNLOCK**을 선택합니다.
-**T·U·Enter 없이 기다리세요.** 언락과 Windows 사이에 리셋하지 않습니다.
+**T·U·Enter 없이 기다릴 필요가 없습니다.** Wrapper는 상태 문구를 표시한 뒤
+자동으로 진행하며 Esc나 시간 제한은 없습니다. 언락과 Windows 사이에 리셋하지 않습니다.
 
-| 구간 | 예상 동작·Esc |
+| 구간 | 예상 동작 |
 |---|---|
-| 최초 wrapper 5초 | Esc는 드라이버 해제·언락을 생략하고 Windows로 이동 |
+| Wrapper | 상태 문구 표시 후 자동 진행. 키 입력·Esc·시간 제한 없음 |
 | 드라이버 해제 | RTX 화면이 꺼지므로 검은 화면 예상 |
-| 이후 자동 child 3초 | Esc는 이미 해제한 뒤의 취소·정지. 화면 복구·Windows 진입 없음 |
 | Child 성공·정리 완료 | 리셋 없이 Windows Boot Manager 시작, NVIDIA 화면 복귀 예상 |
 
 Wrapper는 해제 전에 Windows와 검증한 child를 미리 로드합니다. 실패하면 재시도하거나

@@ -17,7 +17,11 @@ EFI_STATUS GuFullFlow(const GU_FULL_FLOW_OPS *o) {
   if(captured!=EFI_SUCCESS)return captured;
   if(s!=EFI_SUCCESS)return s;
 #ifdef GU_AUTOMATIC_BOOT
+#ifdef GU_HEADLESS_RESEARCH
+  s=o->Record(o->Context,"automatic-unlock-start-no-cancel",EFI_SUCCESS);if(s!=EFI_SUCCESS)return s;
+#else
   s=o->Record(o->Context,"automatic-unlock-start-Esc-cancels",EFI_SUCCESS);if(s!=EFI_SUCCESS)return s;
+#endif
 #else
   s=o->Record(o->Context,"original-unlock-start-manual-U-required",EFI_SUCCESS);if(s!=EFI_SUCCESS)return s;
 #endif

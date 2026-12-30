@@ -297,12 +297,15 @@ static EFI_STATUS FullChoice(VOID *Context,BOOLEAN *Skip) {
   {
 #ifdef GU_HEADLESS_RESEARCH
   Say(L"========================================================================\r\n");
-  Say(L" SINGLE RTX HEADLESS UNLOCK: One guarded attempt, then Windows.\r\n");
-  Say(L" No key required. Esc within 5 seconds skips all changes.\r\n");
+  Say(L" SINGLE RTX HEADLESS UNLOCK (1 protected attempt, then Windows)\r\n");
   Say(L"========================================================================\r\n");
-  Say(L" PLEASE WAIT: The screen will stop updating at 'pre-release-cold-ss0'\r\n");
-  Say(L" while the GPU resets and unlocks. Windows will boot shortly (~15-30s).\r\n");
-  Say(L" Errors stop without reset/retry; power off and F8 Windows Boot Manager.\r\n\r\n");
+  Say(L"\r\n");
+  Say(L" Please wait: The screen will freeze at 'pre-release-cold-ss0' while\r\n");
+  Say(L" the GPU resets and unlocks. This is normal.\r\n");
+  Say(L" Windows should start in about 15-30 seconds.\r\n");
+  Say(L"\r\n");
+  Say(L" If an error occurs, the process stops without auto-reset or retry.\r\n");
+  Say(L" To recover: power off, turn back on, press F8 for Windows Boot Manager.\r\n\r\n");
 #elif defined(GU_AUTOMATIC_BOOT)
 #ifdef GU_AMD_RETAINED_MULTI_DISPLAY
   Say(L"AMD DISPLAY RETAINED / RTX 1-2 DISPLAYS: automatic guarded unlock.\r\nEsc within 5 seconds boots Windows only. Keep AMD display/keyboard connected.\r\n");
@@ -312,12 +315,14 @@ static EFI_STATUS FullChoice(VOID *Context,BOOLEAN *Skip) {
 #else
   Say(L"GPU UNLOCK TEST: driver release + original IO/MEM restore.\r\nFirmware mouse/cursor may pause. AMD display/keyboard must remain connected.\r\nEsc within 5 seconds skips all changes. Otherwise press U later in the original unlock app.\r\n");
 #endif
+#ifndef GU_HEADLESS_RESEARCH
   for(UINTN i=0;i<50;i++) {
     EFI_INPUT_KEY key;EFI_STATUS s=Table->ConIn->ReadKeyStroke(Table->ConIn,&key);
     if(s==EFI_SUCCESS && (key.ScanCode==0x17 || key.UnicodeChar==27)){*Skip=TRUE;return EFI_SUCCESS;}
     if(s!=EFI_SUCCESS && s!=EFI_NOT_READY)return s;
     s=Table->BootServices->Stall(100000);if(s!=EFI_SUCCESS)return s;
   }
+#endif
   }
   /* Before any release: a GPU that is not in its power-on state (warm restart,
    * already unlocked) would only fail VerifyCold after the display is gone.
@@ -328,7 +333,7 @@ static EFI_STATUS FullChoice(VOID *Context,BOOLEAN *Skip) {
   if(r==EFI_SUCCESS)r=Record(NULL,"pre-release-cold-ss0",cold[6]);
   if(r!=EFI_SUCCESS)return r;
 #ifdef GU_HEADLESS_RESEARCH
-  Say(L"\r\n[!] Starting unlock transaction now. Screen will pause here. Please wait for Windows...\r\n");
+  Say(L"[!] Starting unlock now. Pause is normal - waiting for Windows...\r\n");
 #endif
   if(c!=EFI_SUCCESS) {
 #ifdef GU_BOOT_SPLASH

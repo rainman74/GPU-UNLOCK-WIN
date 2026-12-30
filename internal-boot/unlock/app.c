@@ -369,14 +369,17 @@ static EFI_STATUS Arm(VOID) {
 #error Automatic boot requires the exact internal full profile
 #endif
   if(!Gu.owned || !Gu.prom_verified || PendingOwner.agent)return EFI_ACCESS_DENIED;
+#ifdef GU_HEADLESS_RESEARCH
+  GuLogText("AUTOMATIC INTERNAL UNLOCK: no cancel window. No U required. One guarded attempt only.\n");
+  if(!GuLogReady())return EFI_DEVICE_ERROR;
+  if(!GuHeadlessCheck())return EFI_NOT_READY;
+  return GuLogReady() && Gu.profile_verified && Gu.owned && Gu.prom_verified && Gu.display_ok && !Gu.fault && !PendingOwner.agent?EFI_SUCCESS:EFI_ACCESS_DENIED;
+#else
   if(!Table->ConIn || !Table->ConIn->Reset || !Table->ConIn->ReadKeyStroke || !Gu.bs->Stall)return EFI_UNSUPPORTED;
   EFI_STATUS status=Table->ConIn->Reset(Table->ConIn,FALSE);if(status!=EFI_SUCCESS)return status;
   GuLogText("AUTOMATIC INTERNAL UNLOCK: Esc within 3 seconds cancels. No U required. One guarded attempt only.\n");
   if(!GuLogReady())return EFI_DEVICE_ERROR;
   for(UINTN i=0;i<30;i++) {
-#ifdef GU_HEADLESS_RESEARCH
-    if(!GuHeadlessCheck())return EFI_NOT_READY;
-#endif
     EFI_INPUT_KEY key;status=Table->ConIn->ReadKeyStroke(Table->ConIn,&key);
     if(status==EFI_SUCCESS) {
       if(key.ScanCode==0x17 || key.UnicodeChar==27)return EFI_ABORTED;
@@ -385,6 +388,7 @@ static EFI_STATUS Arm(VOID) {
     Gu.ticks+=100000;
   }
   return GuLogReady() && Gu.profile_verified && Gu.owned && Gu.prom_verified && Gu.display_ok && !Gu.fault && !PendingOwner.agent?EFI_SUCCESS:EFI_ACCESS_DENIED;
+#endif
 #else
   if(!Table->ConIn || !Table->ConIn->Reset || !Table->ConIn->ReadKeyStroke)return EFI_UNSUPPORTED;
   EFI_STATUS status=Table->ConIn->Reset(Table->ConIn,FALSE);if(EFI_ERROR(status))return status;
@@ -455,7 +459,11 @@ EFI_STATUS EFIAPI efi_main(EFI_HANDLE Image,EFI_SYSTEM_TABLE *St) {
   Stage="usb-log";EFI_STATUS status=GuIoOpen(Image,St);BOOLEAN attempted=FALSE,release_attempted=FALSE;
   if(EFI_ERROR(status))goto finish;
 #if defined(GU_AUTOMATIC_BOOT)
+#ifdef GU_HEADLESS_RESEARCH
+  GuLog("BUILD MODE: AUTOMATIC INTERNAL UNLOCK; profile=%s; no Esc cancellation window; all hardware gates retained.\n",GU_STOCK_PROFILE_NAME);
+#else
   GuLog("BUILD MODE: AUTOMATIC INTERNAL UNLOCK; profile=%s; Esc cancellation; all hardware gates retained.\n",GU_STOCK_PROFILE_NAME);
+#endif
 #elif defined(GU_EXPERIMENTAL_3090)
   GuLog("BUILD MODE: EXPERIMENTAL MANUAL UNLOCK; compile-time profile=%s. The shared I/O preflight banner above is superseded: exact-card checks and manual U can authorize one stock transaction.\n",GU_STOCK_PROFILE_NAME);
 #endif

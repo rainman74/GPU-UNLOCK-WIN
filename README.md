@@ -167,8 +167,8 @@ Configuration and build do not register a boot entry.
 
 1. Save work and fully power off. On the tested ASUS firmware, select
    **F8 → GPU Headless UNLOCK**.
-2. **Wait without T, U or Enter.** Initial Esc within five seconds skips release
-   and unlock and boots Windows directly.
+2. **No key press is needed.** The wrapper shows its status text and proceeds
+   automatically; there is no Esc or timeout window.
 3. The screen becomes black while the RTX GOP is removed. The child attempts
    once and the wrapper starts Windows directly. Do not reset between unlock and
    Windows. Confirm display recovery and [measure](docs/BENCHMARK.en.md).
@@ -182,10 +182,9 @@ That explicit action places headless first and Windows Boot Manager second and
 disables Windows Fast Startup. Test registration alone does not. Publishing this
 release does not change the research PC's current default boot selection.
 
-**The two Esc windows differ:** initial wrapper Esc boots Windows without release;
-the later three-second child Esc window is after release and cancels into a stop.
-It does not restore the display or continue to Windows. On failure or if Windows
-does not return, fully power off and choose **F8 → Windows Boot Manager**.
+**There is no Esc cancel window in this headless route.** The wrapper shows its
+status text and proceeds automatically. On failure or if Windows does not return,
+fully power off and choose **F8 → Windows Boot Manager**.
 
 ```powershell
 .\internal-boot\Headless.ps1 -RestoreWindowsFirst

@@ -125,8 +125,8 @@ MSVC/Windows SDK와 개인 fixture가 필요합니다.
 
 1. 작업을 저장하고 완전히 전원을 끕니다. 시험한 ASUS에서는
    **F8 → GPU Headless UNLOCK**을 선택합니다.
-2. **T·U·Enter를 누르지 말고 기다립니다.** 최초 5초 안의 Esc는 해제·언락을 생략하고
-   Windows로 직접 들어갑니다.
+2. **아무 키도 누르지 않아도 됩니다.** Wrapper는 상태 문구를 표시한 뒤 자동으로
+   진행하며 Esc 취소 구간은 없습니다.
 3. RTX GOP를 제거하면 화면이 검게 변합니다. Child가 한 번 시도하고 wrapper가
    Windows를 직접 시작합니다. 언락과 Windows 사이에 리셋하지 마세요.
    화면 복귀를 확인하고 [성능을 측정](docs/BENCHMARK.ko.md)합니다.
@@ -140,10 +140,9 @@ MSVC/Windows SDK와 개인 fixture가 필요합니다.
 빠른 시작을 끕니다. 시험 항목 등록만으로는 바뀌지 않습니다. 릴리스 공개 작업 자체는
 연구 PC의 현재 기본 부팅 선택을 변경하지 않습니다.
 
-**Esc 구간은 두 개이며 효과가 다릅니다.** 최초 wrapper Esc는 해제 없이 Windows로
-갑니다. 나중에 나오는 child의 3초 Esc 구간은 이미 해제한 뒤이므로 취소하고 정지합니다.
-화면을 복구하거나 Windows로 계속 진행하지 않습니다. 실패하거나 Windows가 돌아오지
-않으면 완전히 전원을 끈 다음 **F8 → Windows Boot Manager**를 선택하세요.
+**이 headless 경로에는 Esc 취소 구간이 없습니다.** Wrapper는 상태 문구를 표시한 뒤
+자동으로 진행합니다. 실패하거나 Windows가 돌아오지 않으면 완전히 전원을 끈 다음
+**F8 → Windows Boot Manager**를 선택하세요.
 
 ```powershell
 .\internal-boot\Headless.ps1 -RestoreWindowsFirst

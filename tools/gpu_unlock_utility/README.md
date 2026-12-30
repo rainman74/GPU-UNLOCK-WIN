@@ -557,7 +557,7 @@ The drive must be formatted with the **FAT32** filesystem to be recognized by UE
 
 ### Q: The screen stopped updating at `pre-release-cold-ss0 status=0x...` when booting the unlock USB. Is it stuck?
 **No, this is completely normal for single-GPU systems.** Because the system has no integrated GPU and a single discrete RTX card, the bootloader explicitly prints:
-> *"SINGLE RTX HEADLESS UNLOCK RESEARCH: one guarded attempt, then Windows. Screen may stop updating."*
+> *"SINGLE RTX HEADLESS UNLOCK (1 protected attempt, then Windows)"*
 
 At `pre-release-cold-ss0`, the bootloader safely detaches the UEFI GOP display console so the GPU's display controller can be reset and unlocked without crashing the motherboard firmware. The display output is designed to freeze on that last frame while the unlock transaction completes in memory and immediately chain-loads `bootmgfw.efi` (Windows).
 

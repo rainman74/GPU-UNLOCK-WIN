@@ -1,5 +1,20 @@
 # Changes
 
+## Unreleased — headless route without Esc or timeout windows
+
+- Remove the five-second keyboard window from the headless wrapper and the
+  three-second keyboard window from the automatic headless child. The wrapper
+  shows one status text and proceeds automatically; no key press, Esc window or
+  timeout is required. The child keeps its final headless console/integrity
+  checks but no longer polls the keyboard.
+- The visible headless text is now the short status block with the single final
+  `[!] Starting unlock now` line. Manual U and non-headless automatic Esc routes
+  are unchanged.
+- The headless wrapper records `automatic-unlock-start-no-cancel`; the child
+  report states that there is no cancel window. The headless host test checks
+  that a successful run performs zero keyboard reads and that an available Esc
+  key no longer cancels.
+
 ## Unreleased — shorter headless boot-entry name
 
 - Rename the headless boot entry from `GPU Headless UNLOCK - EXPERIMENTAL` to

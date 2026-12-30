@@ -270,16 +270,16 @@ Windows LastBootUpTime은 같은 날 02:43:40 KST였고 사용자가 재부팅 �
 동작 순서는 다음과 같다.
 
 1. F8에서 새 **GPU Headless UNLOCK**을 선택한다.
-2. 초기 5초 동안 Esc를 누르면 아무 GPU 변경 없이 Windows로 간다. 아무 키도 누르지
-   않으면 정확한 RTX 신원·GOP·driver binding·경로·입력·보호 graph를 검사한다.
+2. Wrapper는 상태 문구를 표시한 뒤 자동으로 진행하며, 키 입력이나 Esc 취소를
+   기다리지 않는다. 정확한 RTX 신원·GOP·driver binding·경로·입력·보호 graph를 검사한다.
 3. 콘솔 소비자 세 관계, 같은 AMI 드라이버가 관리하는 출력용/EDID 전용 두 child의
    EDID 관계 두 개, NVIDIA root의 정확한 세 관계를 각각 검증하며 순서대로 해제한다.
    추가 child/owner 또는 경로·코드·보호 graph 변화는 거부한다.
 4. 물리 GOP 0개와 원래 콘솔/입력 protocol 보존을 확인한 뒤 독점 소유 아래 원래의
    IO/MEM decode만 복원한다. BME를 복원하지 않으며 config·PROM·cold 상태를 재검증한다.
 5. 별도 headless child가 파일 전용 로그로 기존 exact-card 언락 transaction 한 번을
-   실행한다. U/Enter는 필요 없다. child의 3초 Esc 취소 창은 해제 후이므로 취소 시
-   Windows를 강행하지 않고 정지한다.
+   실행한다. U/Enter는 필요 없고 Esc 취소 구간도 없다. 실패하면 Windows를 강행하지
+   않고 정지한다.
 6. selector 결과, containment, BME=0과 mapping/할당 정리를 통과한 경우에만 반환한다.
    wrapper는 파일을 닫은 뒤 마지막 zero-GOP/입력/config/전체 graph 검증을 하고
    리셋 없이 Windows Boot Manager를 시작한다.

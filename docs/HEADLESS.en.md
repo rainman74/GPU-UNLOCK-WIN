@@ -23,7 +23,7 @@ and pass the exact `-HardwareProfile` to both Configure and build-unlock. See th
 - Exact documented GPU/PROM, board, BIOS and PCI profile; Windows 11 x64 UEFI,
   Secure Boot disabled, Windows C: fully decrypted and BitLocker protection off.
   The tools do not change encryption.
-- Monitor(s) connected to RTX and a connected keyboard for Esc/F8 recovery.
+- Monitor(s) connected to RTX and a connected keyboard for firmware recovery.
   Check access to firmware Boot Override and Windows Boot Manager before testing.
 - Separate existing GPT FAT32 EFI System Partition (ESP), at least **1 GiB**,
   with a drive letter such as U:. Keep the original Windows ESP and recovery
@@ -108,14 +108,14 @@ dedicated ESP, preserving existing Windows EFI files and the original manual EFI
 Keep local state/backups; they are recovery inputs, not public release files.
 
 Save work, fully shut down, power on and select **F8 → GPU Headless UNLOCK** on
-the tested ASUS firmware. **Do not press T, U or Enter.**
-Wait for the automatic path. Do not reset between unlock and Windows.
+the tested ASUS firmware. **Do not press T, U or Enter.** The wrapper shows its
+status text and proceeds automatically; there is no Esc or timeout window.
+Do not reset between unlock and Windows.
 
-| Stage | Expected behavior / Esc |
+| Stage | Expected behavior |
 |---|---|
-| Initial wrapper, five seconds | Esc skips all driver release/unlock and boots Windows |
+| Wrapper | Status text is shown; no key press, Esc window or timeout; proceeds automatically |
 | Driver release | RTX output disappears; black screen is expected |
-| Automatic child, later three seconds | Esc cancels into a stop after release; it does not restore display or boot Windows |
 | Successful child + cleanup | Direct Windows Boot Manager start without reset; NVIDIA display recovery expected |
 
 The wrapper preloads Windows and the verified child before release. Failures stop
