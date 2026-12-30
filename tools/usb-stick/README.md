@@ -1,6 +1,6 @@
 # GPU-UNLOCK USB stick: full guide
 
-**English** | [Русский](README.ru.md)
+**English**
 
 *Vibecoded with love by Claude.*
 

@@ -5745,13 +5745,8 @@
     },
     {
       "path": "tools/usb-stick/README.md",
-      "bytes": 16707,
-      "sha256": "ee63efafb1b15e0a3be204ea508bb51de6b2ab3ec415fcee19d7449f35939625"
-    },
-    {
-      "path": "tools/usb-stick/README.ru.md",
-      "bytes": 21597,
-      "sha256": "2e2ca558cf8cf82e82cead0425bc93d73f1456ed1e0e57994367a0dc0462562a"
+      "bytes": 16674,
+      "sha256": "925b9dc79ec6a0acbf02760d4251e362ef10f40e10bad9f0d10804b712c7ef60"
     },
     {
       "path": "tools/usb-stick/build-menu.ps1",
