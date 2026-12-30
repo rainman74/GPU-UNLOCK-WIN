@@ -176,6 +176,7 @@ CPUs/cards/BIOSes and headless USB remain unverified. The successful F8-selected
 automatic child is distinct from proving repeated firmware-default operation.
 Source guards are retained; host mocks are not hardware evidence.
 
-The Z590 target separately passed two automatic cold boots. Longer repeatability,
+The Z590 target separately passed two consecutive automatic cold boots and a
+later automatic cold boot with the final installed package. Longer repeatability,
 long-term stability, sleep/hibernate and game/ComfyUI gains remain unverified
 for that target as well; see the [machine record](Z590-UD-AC-3080LHR.md).

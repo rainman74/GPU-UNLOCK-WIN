@@ -251,7 +251,7 @@ and `internal-boot/Configure.ps1 -HardwareProfile b760m-3080lhr`.
 
 ## Profile 8: Gigabyte Z590 UD AC / BIOS F11b / RTX 3080 10 GB LHR (1458:403f)
 
-**Owner-confirmed manual and automatic hardware validation on 2026-12-30. Two consecutive automatic cold boots passed.**
+**Owner-confirmed manual and automatic hardware validation on 2026-12-30. Two consecutive automatic cold boots and a later automatic cold boot with the final installed package passed.**
 
 The profile was derived from two complete, agreeing read-only captures from separate full shutdowns on 2026-12-30. Captured values:
 
@@ -270,7 +270,7 @@ The profile was derived from two complete, agreeing read-only captures from sepa
 
 The source selects the non-aggregate headless path (`GU_CONSOLE_AGGREGATE=0`) and does not use the B760M aggregate-console allowances. Console text/GFX and EDID fingerprints are new Z590 F11b values; nvgop is the already-reviewed `0x6000a` code (`8924ba48…`).
 
-Select it for build/configuration with `-HardwareProfile z590-ud-ac-3080lhr` (`research/headless/build-unlock.ps1`, `internal-boot/Configure.ps1`). The profile is headless-only. Manual headless boots, Windows/display recovery and the owner's DSpark end-to-end benchmark passed; the exact z590 build metadata is `HardwareTested=true`. The automatic order is enabled, and two consecutive automatic cold boots passed on 2026-12-30. It is not added to `research/profile/proven.json`.
+Select it for build/configuration with `-HardwareProfile z590-ud-ac-3080lhr` (`research/headless/build-unlock.ps1`, `internal-boot/Configure.ps1`). The profile is headless-only. Manual headless boots, Windows/display recovery and the owner's DSpark end-to-end benchmark passed; the exact z590 build metadata is `HardwareTested=true`. The automatic order is enabled. Two consecutive automatic cold boots passed on 2026-12-30, followed by another automatic cold boot with the final installed package (`HLS000004`/`AUTO000004`). It is not added to `research/profile/proven.json`.
 
 The exact hardware configuration, package hashes, validation logs, measurement
 results and recovery notes are recorded in the

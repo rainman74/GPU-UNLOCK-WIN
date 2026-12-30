@@ -42,7 +42,7 @@ systems. This fork's active target is the **Gigabyte Z590 UD AC / RTX 3080
 | Unlock result | `FINAL status=0 ... clean=1`, `transaction result=0 ... FLR=1`, selectors SS0 `0x88888888` and SS1 `0x8` |
 | End-to-end benchmark | Owner-reported DSpark decode **56 -> 68.84 Tok/s** (mean of four warm runs; **+22.9 %**), prefill highly variable, drafter hits unchanged at 88/261 |
 | Build metadata | `HardwareTested=true` in the Z590 child/wrapper manifests and state; only this exact profile carries that flag |
-| Automatic boot | Order configured as `GPU Headless UNLOCK` first, Windows Boot Manager second; Fast Startup off. Two consecutive automatic cold boots passed on 2026-12-30 (logs `HLS000002`/`AUTO000002` and `HLS000003`/`AUTO000003`) |
+| Automatic boot | Order configured as `GPU Headless UNLOCK` first, Windows Boot Manager second; Fast Startup off. Three automatic cold boots passed: `HLS000002`/`AUTO000002` and `HLS000003`/`AUTO000003` consecutively, then `HLS000004`/`AUTO000004` with the final installed package |
 
 The visible headless text is intentionally short. It has **no Esc window, no
 keyboard timeout and no confirmation prompt**. A successful run looks like this:
@@ -335,8 +335,9 @@ resume, not the clean cold-path this route is validated for.
 Then do one final full shutdown and power-on. The loader must run automatically
 without selecting it manually. Confirm the new log pair, status markers,
 Windows return and display recovery. This final automatic cold-boot check is
-the release gate for any build. The tested Z590 machine completed it twice on
-2026-12-30.
+the release gate for any build. The tested Z590 machine completed it twice
+consecutively on 2026-12-30, and a later automatic cold boot with the final
+installed package also passed (`HLS000004`/`AUTO000004`).
 
 ### 2.11 Recovery
 
@@ -508,9 +509,8 @@ Known boundaries:
 - The automatic metadata text means the exact Z590 profile has owner-confirmed
   validation; it does not widen the hardware support envelope.
 - Firmware assets, raw PROM/BIOS images and private partition-specific EFI
-  files are not generally redistributed in this source tree. The `RTX-3080/`
-  folder, where present, is a machine-specific rollback archive and must not be
-  used on another computer.
+  files are not generally redistributed in this source tree. Machine-specific
+  rollback archives must not be used on another computer.
 - Long-term stability, games/ComfyUI gains, more than the two recorded
   automatic cold boots, and sleep/hibernate are not established by the
   measurements above.

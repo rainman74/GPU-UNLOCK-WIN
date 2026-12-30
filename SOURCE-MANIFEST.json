@@ -50,13 +50,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 26509,
-      "sha256": "cd8f0d074dc7378ed88c9f74486fcd6bc3cb5c8e78f7c54b520cf8432fdd4e83"
+      "bytes": 26627,
+      "sha256": "d9170234c9034d6dccc485b2dcb696973c403de995d24f87abc371d2bddf1c87"
     },
     {
       "path": "RELEASE-NOTES.md",
-      "bytes": 3393,
-      "sha256": "d8a1a80ef452d0c7357c6ad0d61da6a662d44a95869f35edd1415be82527dc22"
+      "bytes": 3457,
+      "sha256": "24963ccf8eef7c95ceb8c0ebcb199c7a0d03882f7602e64b6c10f2eb063af0d6"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -3535,8 +3535,8 @@
     },
     {
       "path": "docs/COMPATIBILITY.md",
-      "bytes": 22100,
-      "sha256": "63bd262af8c0417ee98dc278161eb879988517dea2a0e40379bba2a438e0ee1f"
+      "bytes": 22262,
+      "sha256": "74a73bef46808ac37eaa2de1d90f3007aadbc45559cabe77e135eb4a49c9de1f"
     },
     {
       "path": "docs/CONFIRMED-SETUPS.md",
@@ -3605,8 +3605,8 @@
     },
     {
       "path": "docs/HEADLESS.md",
-      "bytes": 8717,
-      "sha256": "90431f79788591257619c00b5dec8a3c5368b3a25913b7af8d1f47edff4b0bbc"
+      "bytes": 8794,
+      "sha256": "3c3133a655cf609b1a6983c1f386be2c5a0803584ba16860cdd7b9f0f60f2d95"
     },
     {
       "path": "docs/INTERNAL-BOOT.md",
@@ -3705,8 +3705,8 @@
     },
     {
       "path": "docs/Z590-UD-AC-3080LHR.md",
-      "bytes": 9945,
-      "sha256": "bde8cb9f609b45cc1277bf968efa87ea2cb95dbc5f257b54c8641ce9f6b14dc8"
+      "bytes": 10241,
+      "sha256": "b26a5054dcf5b8a52a92a98f02c90464ae127cfc3718715225c5346cce91c0ed"
     },
     {
       "path": "docs/ZOTAC-GA106-CAPTURE.md",

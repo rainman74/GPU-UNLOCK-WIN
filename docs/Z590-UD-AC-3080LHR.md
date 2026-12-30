@@ -14,7 +14,7 @@ machine described below.
 | Profile | `z590-ud-ac-3080lhr` (internal headless, non-aggregate console) |
 | Build metadata | `HardwareTested=true` in the Z590 wrapper/child manifests and local state; only this exact profile carries that flag |
 | Boot mode | `automatic` — `GPU Headless UNLOCK` first, `Windows Boot Manager` second |
-| Automatic result | Two consecutive automatic cold boots passed (`HLS000002`/`AUTO000002` and `HLS000003`/`AUTO000003`) |
+| Automatic result | Three automatic cold boots passed: two consecutive (`HLS000002`/`AUTO000002`, `HLS000003`/`AUTO000003`) and a later boot with the final installed package (`HLS000004`/`AUTO000004`) |
 | Hardware scope | One physical Gigabyte RTX 3080 10 GB LHR in this one Z590 system; not added to `research/profile/proven.json` |
 
 ## 1. Hardware and system configuration
@@ -90,7 +90,8 @@ passed, enable the automatic order (the script does not reboot):
 ## 3. Current package on the validated machine
 
 These are the files produced by the final Z590 source state. The installed
-copies on the dedicated ESP match the build manifest and local state.
+copies on the dedicated ESP match the build manifest and local state. Run 4
+booted these installed files.
 
 | Payload | Size | SHA-256 |
 |---|---:|---|
@@ -115,8 +116,9 @@ the wrapper log and `AUTOnnnnnn\REPORT.TXT` is the child report.
 | 1 | 2026-12-30 17:47 | Manual no-timeout cold boot | `HLS000001.TXT`, `AUTO000001\REPORT.TXT` | Windows and display returned; status 0 |
 | 2 | 2026-12-30 18:18 | Automatic cold boot, no key pressed | `HLS000002.TXT`, `AUTO000002\REPORT.TXT` | Windows and display returned; status 0 |
 | 3 | 2026-12-30 18:19 | Automatic cold boot, no key pressed | `HLS000003.TXT`, `AUTO000003\REPORT.TXT` | Windows and display returned; status 0 |
+| 4 | 2026-12-30 22:37 | Automatic cold boot with the final installed package, no key pressed | `HLS000004.TXT`, `AUTO000004\REPORT.TXT` | Windows and display returned; status 0 |
 
-All three runs contain these wrapper markers:
+All four runs contain these wrapper markers:
 
 ```text
 full-preparation-result status=0x0000000000000000

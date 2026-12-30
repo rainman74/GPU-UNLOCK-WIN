@@ -10,8 +10,9 @@ notes are in the [Z590 / RTX 3080 machine record](docs/Z590-UD-AC-3080LHR.md).
 - Added the reviewed `z590-ud-ac-3080lhr` profile for the Gigabyte Z590 UD AC
   (BIOS F11b) with the Gigabyte RTX 3080 10 GB LHR, using the non-aggregate
   headless console path.
-- Validated manual headless boots, Windows/display recovery and two consecutive
-  automatic cold boots on the owner's machine. The exact Z590 package is marked
+- Validated manual headless boots, Windows/display recovery, two consecutive
+  automatic cold boots and a later automatic cold boot with the final installed
+  package on the owner's machine. The exact Z590 package is marked
   `HardwareTested=true`; other profiles do not inherit that claim.
 - Removed the Esc/timeout windows in favor of the short no-timeout status block
   and promoted `GPU Headless UNLOCK` ahead of Windows Boot Manager with Fast
