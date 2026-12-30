@@ -3590,8 +3590,8 @@
     },
     {
       "path": "docs/GPU-FAMILIES.md",
-      "bytes": 7416,
-      "sha256": "bc53590295b3693e10a3f2e902351fb9ab1c643f6e5d64e86a079fa87ae9679e"
+      "bytes": 7595,
+      "sha256": "f0aa60fd9c9dea942796da5ffb81fe7b4fbb77bdfd5942e56df737ae1a0e0816"
     },
     {
       "path": "docs/GUIDE.md",
@@ -4100,8 +4100,8 @@
     },
     {
       "path": "internal-boot/boot/probe.c",
-      "bytes": 24488,
-      "sha256": "23d96e7d376b4a267ce6ced07eff76999b06774a8b9fa245cac66f26e9e77fc9"
+      "bytes": 24737,
+      "sha256": "bef5fb1724b82f90f55d20bdbdd1c0a424641ec7da2b98ac2e5742cba2a0f62a"
     },
     {
       "path": "internal-boot/boot/probe.h",
@@ -4145,8 +4145,8 @@
     },
     {
       "path": "internal-boot/boot/test-diagnostic.ps1",
-      "bytes": 7790,
-      "sha256": "fcfdab7e4c54edbc19b92bbdbc32638aee0c050ae53d75390a0303869f02d71d"
+      "bytes": 7893,
+      "sha256": "2a763b6c12eb2fa4a007a95b857bc29d269ca2d8a9de6600ff3199446a6657b9"
     },
     {
       "path": "internal-boot/boot/test-full.ps1",
@@ -5205,8 +5205,8 @@
     },
     {
       "path": "research/profile/build-probe.ps1",
-      "bytes": 5402,
-      "sha256": "14ad3445939f89bfeafe25e8d0b2c5dd87e3bcb20b78d34b7541f660e78218d3"
+      "bytes": 5438,
+      "sha256": "b8238169aa8be462890af281c42bf423a4352976a0aa291403807c88db52551a"
     },
     {
       "path": "research/profile/capture_graph.py",
@@ -5300,8 +5300,8 @@
     },
     {
       "path": "research/profile/probe-manifest.ps1",
-      "bytes": 4110,
-      "sha256": "172306379c4028a7738a7bc732a8765465c1eb0ddf318c1a1b290cee902099e3"
+      "bytes": 4247,
+      "sha256": "879ca3a05fbc0eba044f5b84014ec070ffca2e7f02832d8e29fcb6c22c889c6f"
     },
     {
       "path": "research/profile/proven.json",
@@ -5480,8 +5480,8 @@
     },
     {
       "path": "research/profile/test-zotac-probe.ps1",
-      "bytes": 5019,
-      "sha256": "2625e2d891dd0c5bc3df7433c65bf61d91a87af11aae8880626ca715055a913d"
+      "bytes": 5053,
+      "sha256": "ebf041b94af27c32d2229620c21b413f613085e7501ab8626ea20a3514aa57d2"
     },
     {
       "path": "research/profile/test_aggregate_efi.py",
@@ -5590,8 +5590,8 @@
     },
     {
       "path": "research/profile/test_parent_probe.py",
-      "bytes": 8963,
-      "sha256": "88141ea1d552cf8ab14186294b33c53dae06f6b2f4a20b400fc0069cfe0c8fd5"
+      "bytes": 9119,
+      "sha256": "8bb9969368ba75f3b3ba3fc620f7dd5673190336351150173dfc9900f3bf4da5"
     },
     {
       "path": "research/profile/test_pe_bounds.py",
@@ -5775,8 +5775,8 @@
     },
     {
       "path": "tools/pinned-probe/README.md",
-      "bytes": 5487,
-      "sha256": "1ec7a0b974f842bd0e780ee35e262d19076991bf076f539f15413d2faa2884e7"
+      "bytes": 5627,
+      "sha256": "1f6ac0c98d54ef5e8ea1f30093c90c5daa11c16108e24bdec82b4ed1afb2833f"
     },
     {
       "path": "tools/pinned-probe/llvm-20.1.8.json",

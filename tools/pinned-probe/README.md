@@ -77,6 +77,8 @@ optional additional restriction: they add a compile-time subsystem pin and an
 explicit PCI bus.
 The optional parent-baseline observation uses the same desktop allowlist in the
 read-only probe build and does not widen the separate decode-correction path.
+For a known catalog identity the probe additionally records a `gpu-policy`
+diagnostic line; it does not select a machine profile or unlock.
 
 This read-only admission does **not** add a write profile, change
 `research/profile/proven.json`, or make local-profile generation accept a new

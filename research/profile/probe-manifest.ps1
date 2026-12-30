@@ -12,6 +12,8 @@ function Get-GuGenericProbeFiles {
    'internal-boot/boot/probe-readonly-identities.h',
    'internal-boot/unlock/machine-profile.h','internal-boot/unlock/gpu-family.h',
    'internal-boot/unlock/firmware-profile.h','internal-boot/unlock/gpu-path.h',
+   'internal-boot/unlock/ga10x-family.h','internal-boot/unlock/ga10x-family-table.h',
+   'internal-boot/unlock/ga10x-family-policies.c',
    'research/profile/build-probe.ps1','research/profile/probe-manifest.ps1',
    'research/profile/new-machine.ps1','internal-boot/unlock/local-profile.ps1')+@(Get-GuReadonlyCaptureFiles)
 }

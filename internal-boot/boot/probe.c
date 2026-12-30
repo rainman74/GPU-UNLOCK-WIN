@@ -13,6 +13,7 @@
 #include "probe-pin.h"
 #ifdef GU_PROBE_GENERIC
 #include "probe-readonly-identities.h"
+#include "../unlock/ga10x-family.h"
 #endif
 #ifdef GU_PROBE_PARENT_BASELINE
 #include "probe-parent.h"
@@ -454,6 +455,11 @@ EFI_STATUS GuProbeGpu(EFI_SYSTEM_TABLE *t,CAPTURE *c) {
     expectedBus=targetBus;
     expectedSegment=targetSegment;
     targetValidated=TRUE;
+    const GU_GA10X_GPU_POLICY *policy=GuGa10xGpuPolicyForDevice(cfg[0]);
+    if(policy) {
+      Text(c,"gpu-policy name=");Text(c,policy->Name);
+      Text(c," family=0x");Hex(c,policy->GpuFamily,2);End(c);
+    }
 #endif
 #ifdef GU_CHECKED_PROBE
     GU_PROBE_PIN original;

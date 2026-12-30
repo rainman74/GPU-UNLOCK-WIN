@@ -69,6 +69,9 @@ These are not card/platform bindings and do not establish Windows write support.
 The selector has no UEFI calls and is not yet linked into the build or runtime.
 It is the source-level data model for later dynamic platform/display handling,
 not evidence that the current fixed-profile transaction is family-generic.
+The generic read-only probe does link the policy lookup for a `gpu-policy`
+diagnostic line; that line only names a catalog policy and never selects or
+authorizes a write binding.
 
 ## Firmware is independent
 

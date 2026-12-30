@@ -96,7 +96,8 @@ def main():
     if out.exists():parser.error('Output must be a new directory')
     out.mkdir(parents=True)
     sources=['internal-boot/boot/test_probe_parent.c','internal-boot/boot/probe.c','internal-boot/boot/probe-parent.c',
-             'research/pci-decode/efi-capture.c','research/pci-decode/snapshot.c','internal-boot/unlock/sha256.c']
+             'research/pci-decode/efi-capture.c','research/pci-decode/snapshot.c','internal-boot/unlock/sha256.c',
+             'internal-boot/unlock/ga10x-family-policies.c']
     flags=[args.clang,'-std=c11','-O1','-Wall','-Wextra','-Werror','-D_CRT_SECURE_NO_WARNINGS',
            '-DGU_DIAGNOSTIC_ONLY','-DGU_DIAGNOSTIC_PROBE','-DGU_PROBE_GENERIC','-DGU_PROBE_AUTO_BUS',
            '-DGU_PROBE_PARENT_BASELINE','-DGU_DS_GENERIC_PARENT_CAPTURE','-I',str(ROOT/'deps/edk2/MdePkg/Include'),'-I',str(ROOT/'deps/edk2/MdePkg/Include/X64')]
@@ -125,7 +126,8 @@ def main():
     cases += [('generic-old','test_probe_generic.c',['-DGU_DIAGNOSTIC_ONLY','-DGU_DIAGNOSTIC_PROBE','-DGU_PROBE_GENERIC','-DGU_PROBE_AUTO_BUS'])]
     for name,source,defines in cases:
         exe=out/(name+'.exe');inputs=[ROOT/'internal-boot/boot'/source]
-        if name!='diagnostic':inputs += [ROOT/'internal-boot/boot/probe.c',ROOT/'internal-boot/unlock/sha256.c']
+        if name!='diagnostic':inputs += [ROOT/'internal-boot/boot/probe.c',ROOT/'internal-boot/unlock/sha256.c',
+                                          ROOT/'internal-boot/unlock/ga10x-family-policies.c']
         for stage,command in (('compile',[*common,*defines,*map(str,inputs),'-o',str(exe)]),('run',[str(exe)])):
             r=subprocess.run(command,cwd=ROOT,capture_output=True,text=True,timeout=30)
             (out/(name+'-'+stage+'.log')).write_text(r.stdout+r.stderr)

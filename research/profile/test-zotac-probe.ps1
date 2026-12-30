@@ -27,7 +27,7 @@ try {
   if($test -eq 'unreviewed-gpu'){$extra=@('-DGU_PROBE_EXPECTED_ID=0x268410deU','-DGU_PROBE_EXPECTED_SUBSYSTEM=0x403f1458U','-DGU_PROBE_BUS=1U')}
   $source=if($test -ne 'generic'){'test_probe_pinned.c'}else{'test_probe_generic.c'}
   if($test -eq 'unreviewed-gpu'){$source='test_probe_research_refusal.c'}
-  & $Clang -std=c11 -O1 -Wall -Wextra -Werror -D_CRT_SECURE_NO_WARNINGS @flags @extra @includes $source probe.c ../unlock/sha256.c -o "build/probe-pinned-tests/$test.exe"
+  & $Clang -std=c11 -O1 -Wall -Wextra -Werror -D_CRT_SECURE_NO_WARNINGS @flags @extra @includes $source probe.c ../unlock/sha256.c ../unlock/ga10x-family-policies.c -o "build/probe-pinned-tests/$test.exe"
   if($LASTEXITCODE -ne 0){throw "Mock compile failed: $test"}
   & "./build/probe-pinned-tests/$test.exe"
   if($LASTEXITCODE -ne 0){throw "Mock test failed: $test"}
