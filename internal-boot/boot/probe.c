@@ -188,13 +188,12 @@ static BOOLEAN ProbeEnvelope(CAPTURE *c,EFI_PCI_IO_PROTOCOL *io,const UINT32 *cf
    * read-only capture only: it is not profile, write or local-envelope admission,
    * and the runtime bus/resource/ownership guards below still precede MMIO. */
   BOOLEAN identity=FALSE
-    GU_GA10X_DESKTOP_READONLY_IDS(GU_PROBE_MATCH_DEVICE)
-    GU_GA10X_DESKTOP_PINNED_ONLY_IDS(GU_PROBE_MATCH_DEVICE);
+    GU_GA10X_DESKTOP_READONLY_IDS(GU_PROBE_MATCH_DEVICE);
   /* Additional restriction only: the exact device/subsystem pins still apply. */
   identity=identity && cfg[0]==GU_PROBE_EXPECTED_ID && cfg[11]==GU_PROBE_EXPECTED_SUBSYSTEM;
 #else
-  /* Unpinned generic builds auto-discover the shared allowlist; 0x221610de is
-   * deliberately available only to exact-pinned captures. */
+  /* Unpinned generic builds auto-discover the same shared desktop allowlist,
+   * including the RTX 3080 10GB LHR identity. */
   BOOLEAN identity=FALSE GU_GA10X_DESKTOP_READONLY_IDS(GU_PROBE_MATCH_DEVICE);
 #endif
 #undef GU_PROBE_MATCH_DEVICE

@@ -35,8 +35,8 @@ are compile errors in this catalog.
 The generic read-only probe separately admits every known desktop GeForce RTX 30
 device ID across GA102, GA103, GA104, GA106 and GA107, including RTX 3050,
 RTX 3060 8 GB, the LHR/GDDR6X variants and alternate device IDs. The single
-source is `internal-boot/boot/probe-readonly-identities.h`; the modes and
-exceptions are documented in the [probe guide](../tools/pinned-probe/README.md).
+source is `internal-boot/boot/probe-readonly-identities.h`; the capture modes
+are documented in the [probe guide](../tools/pinned-probe/README.md).
 This capture admission grants no write transaction, VRAM layout, firmware pin
 or local-profile entry. The table above and `research/profile/proven.json`
 remain the write envelope; newly capturable cards stay read-only until their

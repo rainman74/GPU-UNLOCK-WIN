@@ -7,15 +7,14 @@ graph, hash c1222d54c5487273fa6e9553e78ba8c57bfa5fe4100c14f27eeeedc738f2c242.
 Its NVIDIA command3/BAR081000000 are observations, not resource-map proof.
 
 The issue173 preparation remains pinned to this tuple in an exact-pinned,
-explicit-bus1 generic diagnostic build. The unpinned generic build still refuses
-2216. A later probe change reviews 2216 as an exact-pinned read-only identity, so
-an exact-pinned run can also capture 2216 with subsystem 403f1458; that widens
-read-only capture only. It does not add unpinned generic 2216 discovery, add
+explicit-bus1 generic diagnostic build. The source initially restricted 2216 to
+exact-pinned capture; the current shared desktop allowlist also admits 2216 to
+unpinned automatic discovery. That widens read-only capture only. It does not add
 general profile/write admission, copy PR118's other card's hardware qualification,
 or qualify another machine. Graph configuration data alone cannot enable this boundary.
 
 RAM mocks cover generic, reviewed exact-pin and unreviewed-identity refusal
-builds, including the later exact-pinned 2216/403f1458 case; exact-pin
+builds, including exact-pinned 2216/403f1458 capture; exact-pin
 mismatch and wrong-bus/device/subsystem/segment checks remain in the pinned
 fixture. Missing pins, unlock/release/auto-bus build combinations and altered
 manifest pins still refuse. Exact board/BIOS/target/companion preparation mocks pass. The sample

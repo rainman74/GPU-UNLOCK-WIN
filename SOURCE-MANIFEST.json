@@ -3590,8 +3590,8 @@
     },
     {
       "path": "docs/GPU-FAMILIES.md",
-      "bytes": 6554,
-      "sha256": "28dbd5a76b03a18a2ebce876556574043d4d2307dbda741eb56a82a27f8dae8e"
+      "bytes": 6547,
+      "sha256": "ade713504deb5658be7cb529b9754650579a047e95fa47499964b1f271fa3d47"
     },
     {
       "path": "docs/GUIDE.md",
@@ -3620,8 +3620,8 @@
     },
     {
       "path": "docs/ISSUE173-RESOURCE-PREPARATION.md",
-      "bytes": 4327,
-      "sha256": "0aaf8646c0ac055e7cd395bd3dbbce6d9c9e69bac7824ba49308329d41f31d17"
+      "bytes": 4242,
+      "sha256": "4ff18f3f86af1c327141dd90ac75a818f43e9dc84e2038fdf075b3564586389d"
     },
     {
       "path": "docs/ISSUE38-SOURCE-PROVENANCE.md",
@@ -3640,8 +3640,8 @@
     },
     {
       "path": "docs/NEW-MACHINE.md",
-      "bytes": 20296,
-      "sha256": "3cbb4762065a030a619ed882a4b16fd033cb8b18ccd51441c878f9e755919c5b"
+      "bytes": 20438,
+      "sha256": "294535abad3b23a57a48c31f248453b66e489d25685a4d97db41ba4e1cd67a7f"
     },
     {
       "path": "docs/PCI-STATUS-REVIEW.md",
@@ -4095,13 +4095,13 @@
     },
     {
       "path": "internal-boot/boot/probe-readonly-identities.h",
-      "bytes": 1464,
-      "sha256": "f800f72219107b91c53bff7fb550357104e23cd2fa854bba94b60a7f9958787f"
+      "bytes": 1277,
+      "sha256": "5be944d573ee29ad76ea73080447115e5708707a0b253b996e9fbeab446ab866"
     },
     {
       "path": "internal-boot/boot/probe.c",
-      "bytes": 24561,
-      "sha256": "380331ec03a4c0f00ad8ac0f16f6276fdd16a045b77de0f4be8a2db83fd27d4e"
+      "bytes": 24488,
+      "sha256": "23d96e7d376b4a267ce6ced07eff76999b06774a8b9fa245cac66f26e9e77fc9"
     },
     {
       "path": "internal-boot/boot/probe.h",
@@ -4235,8 +4235,8 @@
     },
     {
       "path": "internal-boot/boot/test_probe_generic.c",
-      "bytes": 18575,
-      "sha256": "10c4fc9783e6a934edd088543a230ef5761f43cdbbf27369b85803e3a0278272"
+      "bytes": 17969,
+      "sha256": "f28e05fa6645c1c686b9a1e1d5c2c1e86fe9a8fcee5c982bbe6b6d62b300413b"
     },
     {
       "path": "internal-boot/boot/test_probe_parent.c",
@@ -5765,8 +5765,8 @@
     },
     {
       "path": "tools/pinned-probe/README.md",
-      "bytes": 5312,
-      "sha256": "ed130612d4eb0c6154f514fa6ca4a042ced54f3e1e45f2b126dcf3a113efb4f6"
+      "bytes": 5329,
+      "sha256": "825727bc93586bf1504e1de7369b63e13d533612db40eff1db3ecfc318ca2c04"
     },
     {
       "path": "tools/pinned-probe/llvm-20.1.8.json",

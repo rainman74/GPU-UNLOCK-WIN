@@ -69,11 +69,12 @@ identities are excluded.
 | GA107 | `2582`, `2583`, `2584` |
 
 Each full ID ends in `10de`; for example, RTX 3050 8 GB GA106 is `250710de`.
-The RTX 3080 10 GB LHR identity `221610de` (for example the Gigabyte card with
-subsystem `1458:403f`) remains **exact-pinned only**: it requires a compile-time
-subsystem pin and an explicit PCI bus and is never available to unpinned
-automatic discovery. The other listed IDs are available to both modes under the
-same bounded PCI-config/BAR/PROM/driver-image read guards.
+All listed identities, including the RTX 3080 10 GB LHR `221610de` (for example
+the Gigabyte card with subsystem `1458:403f`), are available to both automatic
+discovery and exact-pinned capture under the same bounded
+PCI-config/BAR/PROM/driver-image read guards. Exact-pinned builds remain an
+optional additional restriction: they add a compile-time subsystem pin and an
+explicit PCI bus.
 
 This read-only admission does **not** add a write profile, change
 `research/profile/proven.json`, or make local-profile generation accept a new
