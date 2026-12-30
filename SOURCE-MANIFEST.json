@@ -55,8 +55,8 @@
     },
     {
       "path": "RELEASE-NOTES.md",
-      "bytes": 4523,
-      "sha256": "70fca61884f23b310e82f4d1cc0fc37545ebed5c9d4c0dd3580ead84192a7560"
+      "bytes": 4404,
+      "sha256": "f2d8778a7a664966c703a387185d261058df6587d06aa816821e3b908a6b409e"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",

@@ -37,9 +37,6 @@ notes are in the [Z590 / RTX 3080 machine record](docs/Z590-UD-AC-3080LHR.md).
 - [release/v0.4.1-artifacts.json](release/v0.4.1-artifacts.json): machine-readable
   asset list with sizes, hashes and provenance.
 
-The release is published at
-[GitHub release v0.4.1](https://github.com/rainman74/GPU-UNLOCK-WIN/releases/tag/v0.4.1).
-
 The machine-specific EFI, configuration and identifiers are published for this
 exact validated system by explicit owner decision. They are not transferable to
 another card or motherboard. This is a normal full release, but the software
