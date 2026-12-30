@@ -18,10 +18,10 @@
 #error GPU family and firmware must be derived from the selected machine profile
 #endif
 
-#if (defined(GU_PROFILE_B650M_3090FE) + defined(GU_PROFILE_B660M_3070TI) + defined(GU_PROFILE_B660M_3090TI) + defined(GU_PROFILE_B760M_3080LHR) + defined(GU_PROFILE_X870_3090TI) + defined(GU_PROFILE_B660PLUS_3060) + defined(GU_PROFILE_LOCAL) + defined(GU_PROFILE_H610M_3060) + defined(GU_PROFILE_PROBE_H610M_3060)) > 1
+#if (defined(GU_PROFILE_B650M_3090FE) + defined(GU_PROFILE_B660M_3070TI) + defined(GU_PROFILE_B660M_3090TI) + defined(GU_PROFILE_B760M_3080LHR) + defined(GU_PROFILE_Z590_UD_AC_3080LHR) + defined(GU_PROFILE_X870_3090TI) + defined(GU_PROFILE_B660PLUS_3060) + defined(GU_PROFILE_LOCAL) + defined(GU_PROFILE_H610M_3060) + defined(GU_PROFILE_PROBE_H610M_3060)) > 1
 #error Select exactly one machine profile
 #endif
-#if !defined(GU_PROFILE_B650M_3090FE) && !defined(GU_PROFILE_B660M_3070TI) && !defined(GU_PROFILE_B660M_3090TI) && !defined(GU_PROFILE_B760M_3080LHR) && !defined(GU_PROFILE_X870_3090TI) && !defined(GU_PROFILE_B660PLUS_3060) && !defined(GU_PROFILE_LOCAL) && !defined(GU_PROFILE_H610M_3060) && !defined(GU_PROFILE_PROBE_H610M_3060)
+#if !defined(GU_PROFILE_B650M_3090FE) && !defined(GU_PROFILE_B660M_3070TI) && !defined(GU_PROFILE_B660M_3090TI) && !defined(GU_PROFILE_B760M_3080LHR) && !defined(GU_PROFILE_Z590_UD_AC_3080LHR) && !defined(GU_PROFILE_X870_3090TI) && !defined(GU_PROFILE_B660PLUS_3060) && !defined(GU_PROFILE_LOCAL) && !defined(GU_PROFILE_H610M_3060) && !defined(GU_PROFILE_PROBE_H610M_3060)
 #define GU_PROFILE_B650M_3090FE 1
 #endif
 
@@ -172,6 +172,32 @@
   2,1,12,0,0xd0,0x41,3,10,0,0,0,0,1,1,6,0,0,1,1,1,6,0,0,0,2,3,8,0,0x40,3,1,128,127,255,4,0
 /* Driver fingerprints (console/combo/EDID/nvgop) live in firmware-profile.h
  * under GU_FIRMWARE_AMI_MAXSUN_H78G. */
+
+#elif defined(GU_PROFILE_Z590_UD_AC_3080LHR)
+
+/* Gigabyte Z590 UD AC BIOS F11b, Intel Core i9-11900K (iGPU disabled/no GOP),
+ * RTX 3080 10 GB LHR (GA102, 10de:2216 / 1458:403f). Candidate exact-machine
+ * headless profile derived from two complete full-shutdown read-only captures
+ * on 2026-12-30; it still needs the supervised hardware validation before it
+ * may be treated as a hardware-verified profile. The capture topology is the
+ * non-aggregate RTX console with its EDID driver and two NVIDIA display
+ * children; no B760M aggregate allowance is used. */
+#define GU_PROFILE_NAME "GIGABYTE-Z590-UD-AC-F11B-RTX3080LHR-1458-403F"
+#define GU_BOARD_ID 0x221610deU
+#define GU_BOARD_SUBSYSTEM 0x403f1458U
+#define GU_BAR0_BASE 0x40000000ULL
+#define GU_BAR0_END 0x40ffffffULL
+#define GU_DEVICE_MEMORY_SIZE 0x2800U
+#define GU_GPU_FAMILY GU_GPU_FAMILY_GA102
+#define GU_FIRMWARE_PROFILE GU_FIRMWARE_AMI_Z590_F11B
+#define GU_PROM_SHA256 "6e28441e80b3ab2560b4f7cacffb228194a0af44b2a8ed3f2450ed0302c13cc8"
+#define GU_ROOT_PORT_DEVICE 1U
+#define GU_ROOT_PORT_FUNCTION 0U
+/* 36-byte display device path: ACPI root, PciRoot(0), Pci(1,0), endpoint. */
+#define GU_RTX_PATH_BYTES \
+  2,1,12,0,208,65,3,10,0,0,0,0,1,1,6,0,0,1,1,1,6,0,0,0,2,3,8,0,0,3,1,128,127,255,4,0
+/* Driver fingerprints (console/EDID/nvgop) live in firmware-profile.h under
+ * GU_FIRMWARE_AMI_Z590_F11B. */
 
 #elif defined(GU_PROFILE_B660M_3070TI)
 

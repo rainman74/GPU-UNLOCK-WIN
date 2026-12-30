@@ -1,5 +1,5 @@
 # GPL-2.0-only. Read-only disk inspection; writes only ignored local build config.
-param([Parameter(Mandatory)][ValidatePattern('^[D-Zd-z]$')][string]$UnlockDriveLetter,[Parameter(Mandatory)][guid]$WindowsEspGuid,[ValidateSet('b650m-3090fe','b660m-3070ti','b660m-3090ti','b760m-3080lhr')][string]$HardwareProfile='b650m-3090fe')
+param([Parameter(Mandatory)][ValidatePattern('^[D-Zd-z]$')][string]$UnlockDriveLetter,[Parameter(Mandatory)][guid]$WindowsEspGuid,[ValidateSet('b650m-3090fe','b660m-3070ti','b660m-3090ti','b760m-3080lhr','z590-ud-ac-3080lhr')][string]$HardwareProfile='b650m-3090fe')
 $ErrorActionPreference='Stop'
 $unlock=Get-Partition -DriveLetter $UnlockDriveLetter
 $windows=@(Get-Partition | Where-Object {$_.Guid -and [guid]$_.Guid -eq $WindowsEspGuid})
@@ -13,6 +13,7 @@ $hwName=switch($HardwareProfile){
  'b660m-3070ti'{'ASUS-TUF-GAMING-B660M-E-D4-4003-RTX3070TI'}
  'b660m-3090ti'{'ASUS-TUF-GAMING-B660M-E-D4-4003-RTX3090TI'}
  'b760m-3080lhr'{'MAXSUN-MS-TERMINATOR-B760M-D4-H7.8G-RTX3080LHR'}
+ 'z590-ud-ac-3080lhr'{'GIGABYTE-Z590-UD-AC-F11B-RTX3080LHR-1458-403F'}
  default{'ASUS-TUF-B650M-PLUS-WIFI-3057-RTX3090-FE'}}
 $identity=Get-HeadlessProfileIdentity $hwName
 $board=Get-CimInstance Win32_BaseBoard;$bios=Get-CimInstance Win32_BIOS

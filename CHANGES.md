@@ -1,5 +1,29 @@
 # Changes
 
+## Unreleased — code-supported Gigabyte Z590 / RTX 3080 LHR candidate profile
+
+- Added the headless-only candidate build profile `z590-ud-ac-3080lhr`
+  (`GU_PROFILE_Z590_UD_AC_3080LHR`) with the captured exact-machine identity:
+  Gigabyte Z590 UD AC / BIOS F11b, RTX 3080 10 GB LHR `10de:2216` / `403f1458`,
+  BAR0 `0x40000000`, VRAM `0x2800`, PROM SHA-256 `6e28441e…13cc8`, root port
+  1/0 and the captured 36-byte RTX display path. The topology is the
+  non-aggregate RTX console with EDID runtime and two NVIDIA display children;
+  it does not use the B760M aggregate allowances.
+- Added firmware template `GU_FIRMWARE_AMI_Z590_F11B` with the new Z590 F11b
+  console-text/GFX/EDID fingerprints and the already-reviewed `0x6000a` nvgop
+  code. Derived from two complete, agreeing full-shutdown read-only captures
+  (2026-12-30); `research/profile/proven.json` and the automatic LOCAL envelope
+  are unchanged.
+- Wired the profile into `internal-boot/unlock/build.ps1`,
+  `internal-boot/Configure.ps1`, `research/headless/build-unlock.ps1`,
+  `internal-boot/install/headless-package.ps1` (board identity `Z590 UD AC`,
+  BIOS `F11b`), diagnostic/test profile lists and the hardware-profile wiring
+  test. The child EFI builds for the profile.
+- Documented as a code-supported candidate in `docs/COMPATIBILITY.en.md` and
+  `.ko.md`; no hardware validation, Windows handoff, ESP or boot change was
+  performed, and the README support table is not promoted yet. Full host/suite
+  validation and supervised hardware testing remain required before use.
+
 ## Unreleased — exact-pinned read-only 2216 probe and Windows CMD wrapper
 
 - The read-only generic probe now admits the reviewed RTX 3080 10 GB LHR

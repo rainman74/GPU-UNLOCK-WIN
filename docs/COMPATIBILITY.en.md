@@ -26,6 +26,7 @@ generation and its separate contributor reports are described below.
 | `h610m-3060` | Gigabyte H610M H BIOS FC / i5-14400 (iGPU enabled, no GOP) / Gigabyte GA106 RTX 3060 12GB | USB only, two display children; contributor report |
 | `b660m-3090ti` | ASUS TUF GAMING B660M-E D4 BIOS 4003 / i7-12700F (no iGPU) / Colorful RTX 3090 Ti | Internal; one contributor-reported cold boot |
 | `b760m-3080lhr` | Maxsun MS-Terminator B760M D4 BIOS H7.8G / i5-12490F (no iGPU) / Maxsun RTX 3080 10 GB LHR | Internal; contributor report (issue #28) |
+| `z590-ud-ac-3080lhr` | Gigabyte Z590 UD AC BIOS F11b / i9-11900K (no iGPU GOP in capture) / Gigabyte RTX 3080 10 GB LHR (1458:403f) | Internal headless; code-supported candidate only, no hardware run yet |
 
 The latest tag is the source-only pre-release v0.3.1; this source tree includes
 later work, including the USB route and X870 profile. Hardware reports describe
@@ -246,6 +247,29 @@ games/ComfyUI, long-term stability and other RTX 3080 cards remain unverified.
 
 Select this profile with `research/headless/build-unlock.ps1 -HardwareProfile b760m-3080lhr`
 and `internal-boot/Configure.ps1 -HardwareProfile b760m-3080lhr`.
+
+## Candidate profile 8: Gigabyte Z590 UD AC / BIOS F11b / RTX 3080 10 GB LHR (1458:403f)
+
+**Code-supported candidate; no hardware unlock, Windows handoff or recovery run is recorded yet.**
+
+The profile was derived from two complete, agreeing read-only captures from separate full shutdowns on 2026-12-30. Captured values:
+
+| Common GPU/platform item | Captured value |
+|---|---|
+| Card | Gigabyte RTX 3080 10 GB LHR (GA102), `10de:2216`, subsystem `1458:403f` |
+| GPU BDF | `0000:01:00.0` |
+| Chip / VRAM register | `0xb72000a1` / `0x2800` MiB |
+| BAR0 | `0x40000000`, 16 MiB |
+| PROM SHA256 | `6e28441e80b3ab2560b4f7cacffb228194a0af44b2a8ed3f2450ed0302c13cc8` |
+| Motherboard / BIOS | Gigabyte Z590 UD AC / F11b |
+| CPU | Intel Core i9-11900K; no iGPU GOP in the capture graph |
+| Recorded Windows / driver | Windows 11 Pro 28000 / NVIDIA 621.47, VBIOS 94.02.71.40.c4 |
+| Console topology | Non-aggregate RTX console, EDID runtime present, two NVIDIA display children; no iGPU GOP |
+| Captured cold selectors | SS0 `0x64435031` / `0x64435030` across the two boots, SS1 `0x6` (normal power-on state) |
+
+The source selects the non-aggregate headless path (`GU_CONSOLE_AGGREGATE=0`) and does not use the B760M aggregate-console allowances. Console text/GFX and EDID fingerprints are new Z590 F11b values; nvgop is the already-reviewed `0x6000a` code (`8924ba48…`).
+
+Select it for build/configuration with `-HardwareProfile z590-ud-ac-3080lhr` (`research/headless/build-unlock.ps1`, `internal-boot/Configure.ps1`). The profile is headless-only and remains a **candidate** until its own host-test and supervised hardware evidence exists; neither this source nor compiling it adds a hardware-support claim or enables automatic boot. It is not added to `research/profile/proven.json`.
 
 ## Reported local-profile success
 

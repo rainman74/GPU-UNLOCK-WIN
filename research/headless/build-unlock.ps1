@@ -1,14 +1,16 @@
 # GPL-2.0-only. Isolated exact-platform headless unlock wrapper/child package.
-param([string]$Clang='clang',[string]$LldLink='lld-link',[string]$Python='python',[ValidateSet('b650m-3090fe','b660m-3070ti','b660m-3090ti','b760m-3080lhr')][string]$HardwareProfile='b650m-3090fe',[string]$SplashAsset)
+param([string]$Clang='clang',[string]$LldLink='lld-link',[string]$Python='python',[ValidateSet('b650m-3090fe','b660m-3070ti','b660m-3090ti','b760m-3080lhr','z590-ud-ac-3080lhr')][string]$HardwareProfile='b650m-3090fe',[string]$SplashAsset)
 $hwDefine=switch($HardwareProfile){
  'b660m-3070ti'{'-DGU_PROFILE_B660M_3070TI'}
  'b660m-3090ti'{'-DGU_PROFILE_B660M_3090TI'}
  'b760m-3080lhr'{'-DGU_PROFILE_B760M_3080LHR'}
+ 'z590-ud-ac-3080lhr'{'-DGU_PROFILE_Z590_UD_AC_3080LHR'}
  default{'-DGU_PROFILE_B650M_3090FE'}}
 $hwName=switch($HardwareProfile){
  'b660m-3070ti'{'ASUS-TUF-GAMING-B660M-E-D4-4003-RTX3070TI'}
  'b660m-3090ti'{'ASUS-TUF-GAMING-B660M-E-D4-4003-RTX3090TI'}
  'b760m-3080lhr'{'MAXSUN-MS-TERMINATOR-B760M-D4-H7.8G-RTX3080LHR'}
+ 'z590-ud-ac-3080lhr'{'GIGABYTE-Z590-UD-AC-F11B-RTX3080LHR-1458-403F'}
  default{'ASUS-TUF-B650M-PLUS-WIFI-3057-RTX3090-FE'}}
 $ErrorActionPreference='Stop'
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))

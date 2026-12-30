@@ -26,6 +26,7 @@ B760M / RTX 3080 LHR 결과는
 | `h610m-3060` | Gigabyte H610M H BIOS FC / i5-14400(iGPU 켜짐, GOP 없음) / Gigabyte GA106 RTX 3060 12GB | USB 전용, 디스플레이 child 두 개; 기여자 보고 |
 | `b660m-3090ti` | ASUS TUF GAMING B660M-E D4 BIOS 4003 / iGPU 없는 i7-12700F / Colorful RTX 3090 Ti | 내부; 기여자가 cold boot 1회 보고 |
 | `b760m-3080lhr` | Maxsun MS-Terminator B760M D4 BIOS H7.8G / iGPU 없는 i5-12490F / Maxsun RTX 3080 10GB LHR | 내부; 기여자 보고(issue #28) |
+| `z590-ud-ac-3080lhr` | Gigabyte Z590 UD AC BIOS F11b / i9-11900K(캡처에 iGPU GOP 없음) / Gigabyte RTX 3080 10GB LHR(1458:403f) | 내부 headless; 코드 지원 후보만, 실기기 실행 없음 |
 
 최신 태그 v0.3.1은 소스 전용 사전 릴리스이며, 현재 소스에는 그 이후의 USB 경로와
 X870 프로필 등이 포함됩니다. 실기기 보고는 각 기록의 빌드에 해당합니다. 현재 cold
@@ -267,6 +268,29 @@ TFLOPS(locked 56.4/59.9)이고 FP32는 변화가 없었습니다. 각 실행은 
 
 `research/headless/build-unlock.ps1 -HardwareProfile b760m-3080lhr`과
 `internal-boot/Configure.ps1 -HardwareProfile b760m-3080lhr`로 선택합니다.
+
+## 후보 프로필 8: Gigabyte Z590 UD AC / BIOS F11b / RTX 3080 10 GB LHR(1458:403f)
+
+**코드 지원 후보이며, 아직 실기기 언락·Windows 인계·복구 실행은 기록되지 않았습니다.**
+
+2026-12-30에 서로 다른 전체 종료(full shutdown) 후 얻은 두 개의 완전한 read-only 캡처가 일치했습니다.
+
+| 항목 | 캡처 값 |
+|---|---|
+| 카드 | Gigabyte RTX 3080 10GB LHR(GA102), `10de:2216`, subsystem `1458:403f` |
+| GPU BDF | `0000:01:00.0` |
+| Chip / VRAM 레지스터 | `0xb72000a1` / `0x2800` MiB |
+| BAR0 | `0x40000000`, 16 MiB |
+| PROM SHA256 | `6e28441e80b3ab2560b4f7cacffb228194a0af44b2a8ed3f2450ed0302c13cc8` |
+| 메인보드 / BIOS | Gigabyte Z590 UD AC / F11b |
+| CPU | Intel Core i9-11900K; 캡처 그래프에 iGPU GOP 없음 |
+| 기록한 Windows / 드라이버 | Windows 11 Pro 28000 / NVIDIA 621.47, VBIOS 94.02.71.40.c4 |
+| 콘솔 토폴로지 | non-aggregate RTX 콘솔, EDID 런타임 존재, NVIDIA 디스플레이 child 2개, iGPU GOP 없음 |
+| 캡처된 cold selector | 두 부팅에서 SS0 `0x64435031` / `0x64435030`, SS1 `0x6` (정상 power-on 상태) |
+
+소스는 non-aggregate headless 경로(`GU_CONSOLE_AGGREGATE=0`)를 선택하며 B760M aggregate 콘솔 허용 범위를 사용하지 않습니다. Console text/GFX와 EDID fingerprint는 새로운 Z590 F11b 값이고, nvgop는 이미 검토된 `0x6000a` 코드(`8924ba48…`)입니다.
+
+`-HardwareProfile z590-ud-ac-3080lhr`(`research/headless/build-unlock.ps1`, `internal-boot/Configure.ps1`)로 선택합니다. 이 프로필은 headless 전용이며 자체 host-test와 감독된 실기기 근거가 생기기 전까지 **후보**입니다. 이 소스나 빌드는 하드웨어 지원 주장을 추가하지 않으며 자동 부팅을 활성화하지 않습니다. `research/profile/proven.json`에는 추가되지 않았습니다.
 
 ## 기록된 구성 밖의 범위
 
