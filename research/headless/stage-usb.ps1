@@ -26,8 +26,8 @@ function Get-BitLockerProtection {
  return $null
 }
 $bitLocker=Get-BitLockerProtection
-if($bitLocker -eq 'On'){throw 'BitLocker protection on C: is active. Keep the recovery key at hand, then suspend it in an elevated PowerShell: Suspend-BitLocker -MountPoint C: -RebootCount 0 (see docs/HEADLESS-USB.en.md)'}
-if($bitLocker -ne 'Off'){throw 'BitLocker protection state of C: could not be verified, so nothing was written. Rerun from an elevated PowerShell; if it still stops, check manage-bde -status C: (see docs/HEADLESS-USB.en.md)'}
+if($bitLocker -eq 'On'){throw 'BitLocker protection on C: is active. Keep the recovery key at hand, then suspend it in an elevated PowerShell: Suspend-BitLocker -MountPoint C: -RebootCount 0 (see docs/HEADLESS-USB.md)'}
+if($bitLocker -ne 'Off'){throw 'BitLocker protection state of C: could not be verified, so nothing was written. Rerun from an elevated PowerShell; if it still stops, check manage-bde -status C: (see docs/HEADLESS-USB.md)'}
 function Sha([string]$p){(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant()}
 function Put([string]$src,[string]$rel,[string]$hash) {
  if((Sha $src) -ne $hash){throw "Source does not match its manifest: $src"}

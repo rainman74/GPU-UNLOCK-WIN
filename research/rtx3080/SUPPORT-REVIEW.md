@@ -8,7 +8,7 @@ The public upstream main revision was checked again at 2026-10-26T14:41:32Z:
 It is unchanged from the initial research. The
 [pinned README](https://github.com/impacifist/Windows-GPU-UNLOCK/blob/5c98f11eaafdcb7a2a06fb14fcdcde7297eb409e/README.md)
 still lists no dedicated RTX 3080 profile. The
-[compatibility guide](https://github.com/impacifist/Windows-GPU-UNLOCK/blob/5c98f11eaafdcb7a2a06fb14fcdcde7297eb409e/docs/COMPATIBILITY.en.md)
+[compatibility guide](https://github.com/impacifist/Windows-GPU-UNLOCK/blob/5c98f11eaafdcb7a2a06fb14fcdcde7297eb409e/docs/COMPATIBILITY.md)
 does not document this complete GPU, motherboard, BIOS, CPU and driver
 combination.
 

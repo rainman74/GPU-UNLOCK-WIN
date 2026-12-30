@@ -1,7 +1,6 @@
 # Internal boot implementation
 
-Read the [Korean walkthrough](../docs/INTERNAL-BOOT.ko.md) or
-[English walkthrough](../docs/INTERNAL-BOOT.en.md) before building or installing.
+Read the [walkthrough](../docs/INTERNAL-BOOT.md) before building or installing.
 
 This tree is separate from the legacy USB source. Scope: reviewed
 single-machine profiles only (internal-boot/unlock/machine-profile.h): the

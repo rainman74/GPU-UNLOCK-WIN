@@ -4,11 +4,11 @@ UEFI-based GPU unlock with a direct Windows handoff for exact, validated RTX
 systems. This fork's active target is the **Gigabyte Z590 UD AC / RTX 3080
 10 GB LHR** configuration documented below.
 
-[Compatibility and existing profiles](docs/COMPATIBILITY.en.md) ·
-[Internal headless guide](docs/HEADLESS.en.md) ·
-[Build and validation](docs/BUILD.en.md) ·
-[Measurement](docs/BENCHMARK.en.md) ·
-[New-machine pipeline](docs/NEW-MACHINE.en.md) ·
+[Compatibility and existing profiles](docs/COMPATIBILITY.md) ·
+[Internal headless guide](docs/HEADLESS.md) ·
+[Build and validation](docs/BUILD.md) ·
+[Measurement](docs/BENCHMARK.md) ·
+[New-machine pipeline](docs/NEW-MACHINE.md) ·
 [Discord community](https://discord.gg/WjKsjEqxF)
 
 > [!WARNING]
@@ -79,14 +79,15 @@ string was intentionally left unchanged.
   probe allowlist. This does not add generic write admission.
 - Enabled the automatic headless-first order on the validation machine; two
   consecutive automatic cold boots passed on 2026-12-30.
-- Consolidated the project entry README and removed the obsolete root
-  `README.ko.md`, `RELEASE-v0.2.0.md` and `CHANGES.md`; detailed history remains
+- Consolidated the project entry README and the English documentation. Removed
+  all Korean `*.ko.md` translations, `RELEASE-v0.2.0.md` and `CHANGES.md`, and
+  renamed every English `*.en.md` document to `*.md`; detailed history remains
   in the Git commit log.
 
 ## 1. What you need
 
 - Exact matching hardware. Start with the
-  [compatibility table](docs/COMPATIBILITY.en.md) and the exact profile pins in
+  [compatibility table](docs/COMPATIBILITY.md) and the exact profile pins in
   `internal-boot/unlock/machine-profile.h`.
 - A Windows 11 x64 UEFI installation on a fully decrypted `C:` with BitLocker
   protection off. The tools do not change encryption or security settings.
@@ -104,7 +105,7 @@ string was intentionally left unchanged.
   cache, not a repository artifact.
 - Five locally obtained NVIDIA GA102 firmware assets. They are **not** bundled
   in this repository. Their exact names, sizes and SHA-256 values are in
-  `unlock/assets.json`; see [Prepare the firmware assets](docs/ASSETS.en.md).
+  `unlock/assets.json`; see [Prepare the firmware assets](docs/ASSETS.md).
   - `booter_load_ga102.bin`
   - `v67-ga102-610.43.03.bin`
   - `gsp_ga10x.bin`
@@ -235,7 +236,7 @@ python -I .\internal-boot\unlock\tests\test_hardware_profiles.py $clang
 
 The full fixture-based host suite, including the internal headless tests with
 your own PROM, cold capture and five assets, is described in
-[Build and validation](docs/BUILD.en.md). Host mocks are necessary but are not
+[Build and validation](docs/BUILD.md). Host mocks are necessary but are not
 physical hardware evidence.
 
 ### 2.6 Stage and register the test entry
@@ -322,7 +323,7 @@ count shows the workload's acceptance path stayed consistent. Full details and
 the reproducible protocol are in [Measurement guide](#5-measurement-guide).
 
 The repository also has CUDA/cuBLAS benchmark code. See
-[Measurement](docs/BENCHMARK.en.md) and
+[Measurement](docs/BENCHMARK.md) and
 [the ordinary RTX 3080 baseline](benchmark/rtx3080/README.md). The RTX 3080
 baseline there is pinned to a different inventoried machine (PCI
 `0000:07:00.0`); do not present it as this Z590 card's measurement.
@@ -380,7 +381,7 @@ the release gate for any build. The tested Z590 machine completed it twice on
 | `internal-boot\Headless.ps1 -EnableAutomatic -ConfirmedSuccess` | Promotes the tested route to headless-first, Windows-second and disables Fast Startup. Requires explicit success confirmation. |
 | `internal-boot\Headless.ps1 -RestoreWindowsFirst` | Recovery back to Windows-first priority. |
 | `internal-boot\unlock\tests\test_hardware_profiles.py` | Profile/macro wiring and mutual-exclusion checks. |
-| `internal-boot\unlock\test-all.ps1` | Main host mock and PE validation entry point; see [Build and validation](docs/BUILD.en.md). |
+| `internal-boot\unlock\test-all.ps1` | Main host mock and PE validation entry point; see [Build and validation](docs/BUILD.md). |
 | `tools\pinned-probe\` | Numbered read-only probe launcher for other machines: LLVM fetch, status, probe build, USB staging and captures. |
 | `tools\pinned-probe\00-get-llvm.cmd` | Downloads/verifies LLVM 20.1.8 into `.cache\llvm\toolchain-20.1.8`; the cache is not committed. |
 | `research\profile\new-machine.ps1` | Repeating read-only capture → local profile → host-test → USB package workflow for a new machine. |
@@ -425,8 +426,8 @@ After two full-shutdown captures:
 tools\pinned-probe\04-list-captures.cmd -DriveLetter X
 ```
 
-Then follow [Bringing up a new machine](docs/NEW-MACHINE.en.md) and the
-[headless USB guide](docs/HEADLESS-USB.en.md). The repeated entry point is:
+Then follow [Bringing up a new machine](docs/NEW-MACHINE.md) and the
+[headless USB guide](docs/HEADLESS-USB.md). The repeated entry point is:
 
 ```powershell
 .\research\profile\new-machine.ps1 `
@@ -437,7 +438,7 @@ Then follow [Bringing up a new machine](docs/NEW-MACHINE.en.md) and the
 
 The generic probe and local-profile generator accept only the reviewed hardware
 envelope in `research/profile/proven.json`; the exact tuples and display/driver
-requirements are listed in [new-machine](docs/NEW-MACHINE.en.md). This branch
+requirements are listed in [new-machine](docs/NEW-MACHINE.md). This branch
 extends the **read-only** probe to the RTX 3080 10 GB LHR `2216` identity, but
 does not add `2216` to generic write admission. A different board, BIOS,
 subsystem, VBIOS/PROM, console topology or card needs a new profile and its own
@@ -476,7 +477,7 @@ card. Do not compare different protocols, clocks, power limits or drivers.
 The repository's CUDA benchmark measures four modes: FP32 control, FP16
 Tensor with FP32 accumulation, BF16 Tensor with FP32 accumulation and TF32
 Tensor. The setup, build and run commands are in
-[Measurement](docs/BENCHMARK.en.md). The main runner currently supports the
+[Measurement](docs/BENCHMARK.md). The main runner currently supports the
 documented RTX 3090, RTX 3090 Ti and RTX 3070 Ti profiles; the separate
 [RTX 3080 baseline](benchmark/rtx3080/README.md) is pinned to a different
 inventoried RTX 3080 machine (PCI `0000:07:00.0`) and must not be applied
@@ -486,8 +487,8 @@ protocol; it does not replace the exact-profile unlock evidence.
 ## 6. Existing hardware, routes and limits
 
 The following is a summary; exact motherboard/BIOS/card requirements and the
-evidence limits are in [Compatibility](docs/COMPATIBILITY.en.md) and
-[Reported setups](docs/CONFIRMED-SETUPS.en.md).
+evidence limits are in [Compatibility](docs/COMPATIBILITY.md) and
+[Reported setups](docs/CONFIRMED-SETUPS.md).
 
 | GPU | Route / status |
 |---|---|
@@ -503,9 +504,9 @@ evidence limits are in [Compatibility](docs/COMPATIBILITY.en.md) and
 Other boot paths and the upstream legacy implementation remain available for
 reference:
 
-- [Headless USB guide](docs/HEADLESS-USB.en.md)
-- [Internal manual / AMD-retained guide](docs/INTERNAL-BOOT.en.md)
-- [Legacy USB guide](docs/GUIDE.en.md)
+- [Headless USB guide](docs/HEADLESS-USB.md)
+- [Internal manual / AMD-retained guide](docs/INTERNAL-BOOT.md)
+- [Legacy USB guide](docs/GUIDE.md)
 - [AMD-retained experiment](research/amd-retained/README.md)
 
 X870, B660-PLUS and H610M are USB routes and are not wired into the internal
@@ -531,16 +532,16 @@ Known boundaries:
 
 ## 7. Further documentation
 
-- [Prepare firmware assets](docs/ASSETS.en.md)
-- [Build and host validation](docs/BUILD.en.md)
-- [Internal headless route](docs/HEADLESS.en.md)
-- [Headless USB route](docs/HEADLESS-USB.en.md)
-- [Bringing up a new machine](docs/NEW-MACHINE.en.md)
-- [Portability and fixed-profile addition](docs/PORTABILITY.en.md)
-- [Benchmark and result limits](docs/BENCHMARK.en.md)
-- [Selected run results and limits](docs/RESULTS.en.md)
-- [GPU families and shared firmware templates](docs/GPU-FAMILIES.en.md)
-- [Repository entry-point inventory](docs/ENTRYPOINT-PLAN.en.md)
+- [Prepare firmware assets](docs/ASSETS.md)
+- [Build and host validation](docs/BUILD.md)
+- [Internal headless route](docs/HEADLESS.md)
+- [Headless USB route](docs/HEADLESS-USB.md)
+- [Bringing up a new machine](docs/NEW-MACHINE.md)
+- [Portability and fixed-profile addition](docs/PORTABILITY.md)
+- [Benchmark and result limits](docs/BENCHMARK.md)
+- [Selected run results and limits](docs/RESULTS.md)
+- [GPU families and shared firmware templates](docs/GPU-FAMILIES.md)
+- [Repository entry-point inventory](docs/ENTRYPOINT-PLAN.md)
 - [Historical v0.1.0 USB release notes](RELEASE-NOTES.md)
 
 The Windows management utility in `tools\` is optional tooling for hardware
@@ -552,8 +553,8 @@ recovery. See its [guide](tools/gpu_unlock_utility/README.md).
 Join the [Discord community](https://discord.gg/WjKsjEqxF) for work-in-progress
 findings. Keep reproducible reports, tests, code reviews and decisions in
 GitHub issues and pull requests. Read the
-[community rules](docs/DISCORD-RULES.en.md) and
-[contributing guide](docs/CONTRIBUTING.en.md).
+[community rules](docs/DISCORD-RULES.md) and
+[contributing guide](docs/CONTRIBUTING.md).
 
 With Python 3.10+, the Windows-only hardware inventory is available without a
 reboot or an unlock:

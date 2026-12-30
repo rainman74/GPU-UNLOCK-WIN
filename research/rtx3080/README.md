@@ -79,14 +79,13 @@ the absence of a spare GPU, or establish pre-boot firmware topology.
 
 At the inspected revision, the [README GPU support table](../../README.md#gpu-support)
 lists no dedicated RTX 3080 profile. The five configurations in
-[COMPATIBILITY.en.md](../../docs/COMPATIBILITY.en.md) cover RTX 3090 FE,
+[COMPATIBILITY.md](../../docs/COMPATIBILITY.md) cover RTX 3090 FE,
 RTX 3070 Ti, RTX 3090 Ti and two RTX 3060 variants. None describes this
 RTX 3080 / X570-F / BIOS 5043 / Ryzen 3700X combination.
 
-[Existing RTX 3080 candidate notes](../RTX3080-CANDIDATES.ko.md) already discuss
-other contributors' systems. This inventory adds a separate AMD X570
-configuration; it does not promote those reports or this machine to supported
-status.
+[Reported setups](../../docs/CONFIRMED-SETUPS.md) already discuss other
+contributors' systems. This inventory adds a separate AMD X570 configuration;
+it does not promote those reports or this machine to supported status.
 
 | Related report | Relevant overlap | Evidence boundary |
 |---|---|---|

@@ -7,7 +7,7 @@ machine, stage it on a FAT32 USB data volume and count its captures.
 **They never call `bcdedit`, never change the firmware boot order, Windows Boot Manager
 or the ESP, and never build or stage an unlock image.** See
 [`research/profile/build-probe.ps1`](../../research/profile/build-probe.ps1) and
-[`docs/NEW-MACHINE.en.md`](../../docs/NEW-MACHINE.en.md) for the underlying read-only probe.
+[`docs/NEW-MACHINE.md`](../../docs/NEW-MACHINE.md) for the underlying read-only probe.
 
 ## Commands
 

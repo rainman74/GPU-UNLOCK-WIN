@@ -7,7 +7,7 @@ body:
       value: |
         Thank you for helping investigate portability. EFI support is restricted to the exact published machine profiles; a matching GPU model alone is insufficient.
         A report does not authorize unlock. Do not bypass checks or run a new experiment to complete this form.
-        Read docs/CONTRIBUTING.en.md. Review all content before posting publicly.
+        Read docs/CONTRIBUTING.md. Review all content before posting publicly.
         Never attach firmware, PROM/VBIOS dumps, recovery keys, serials, UUIDs or personal paths.
         Search existing reports first. If this is the same machine and experiment, update the existing issue rather than opening a duplicate.
   - type: dropdown
@@ -32,7 +32,7 @@ body:
     id: offline_check
     attributes:
       label: Offline compatibility report (optional)
-      description: If you already have probe captures, run python -I research/profile/check-compatibility.py "YOUR-CAPTURE-FOLDER" --json and paste the reviewed JSON here. See docs/CHECK-COMPATIBILITY.en.md. No captures? Leave this blank; inventory-only reports are welcome. Do not boot an EFI or run unlock just to complete this field.
+      description: If you already have probe captures, run python -I research/profile/check-compatibility.py "YOUR-CAPTURE-FOLDER" --json and paste the reviewed JSON here. See docs/CHECK-COMPATIBILITY.md. No captures? Leave this blank; inventory-only reports are welcome. Do not boot an EFI or run unlock just to complete this field.
       render: json
   - type: textarea
     id: board_and_vbios

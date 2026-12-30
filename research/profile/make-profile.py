@@ -25,7 +25,7 @@ capture replay remains mandatory before any write build.
 
 Anything outside research/profile/proven.json, or any disagreement between
 captures, is refused: there is no override. Widening the envelope is a
-reviewed change backed by hardware evidence (docs/NEW-MACHINE.en.md).
+reviewed change backed by hardware evidence (docs/NEW-MACHINE.md).
 
 Usage: python -I make-profile.py CAPTURE_DIR FWSEC_LOCATE_EXE
 """

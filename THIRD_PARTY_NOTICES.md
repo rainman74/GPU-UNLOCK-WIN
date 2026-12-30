@@ -19,7 +19,7 @@ Added target checks, memory placement, the `entryLatchedSs1Full` profile and
 corresponding tests for the RTX 3090 24 GiB / AMD iGPU target. Detailed change
 history is available in the Git commit log; the current support scope is
 described in [README](README.md) and
-[docs/COMPATIBILITY.en.md](docs/COMPATIBILITY.en.md). The notices below are
+[docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). The notices below are
 preserved from the upstream code. MSI 3080-related dates and descriptions in
 that upstream history are historical and do not define current support.
 

@@ -6,7 +6,7 @@
 
 `make-stick.ps1` превращает FAT32-флешку в загрузочную флешку GPU-UNLOCK **для вашего ПК**:
 одна команда, два запуска. Скрипт проводит по штатному
-[пайплайну локального профиля](../../docs/NEW-MACHINE.en.md) проекта и ставит перед анлоком
+[пайплайну локального профиля](../../docs/NEW-MACHINE.md) проекта и ставит перед анлоком
 небольшое меню загрузки:
 
 ```
@@ -48,7 +48,7 @@
 
 Нужно **всё** из списка:
 
-- Одна видеокарта NVIDIA из [проверенного диапазона](../../docs/NEW-MACHINE.en.md#what-it-accepts):
+- Одна видеокарта NVIDIA из [проверенного диапазона](../../docs/NEW-MACHINE.md#what-it-accepts):
   RTX 3090 / 3090 Ti, RTX 3080 12GB (`220a`), RTX 3070 8GB (`2484`), RTX 3060 Ti 8GB (`24c9`),
   RTX 3060 12GB (`2487` / `2504`). Точные чип, объём памяти и версия драйвера GOP проверяются
   потом по дампам. Производитель платы карты не важен. Других карт NVIDIA в системе быть не должно.
@@ -58,7 +58,7 @@
 - Windows 10/11 x64, установленная в режиме UEFI.
 
 Дампов ещё нет? `python -I .\tools\collect_compatibility.py` выведет безопасную опись железа
-([START-HERE](../../docs/START-HERE.en.md)). Окончательный ответ дадут два дампа на шаге 4.
+([START-HERE](../../docs/START-HERE.md)). Окончательный ответ дадут два дампа на шаге 4.
 
 ## 2. Подготовка Windows
 
@@ -165,7 +165,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\usb-stick\make-stick
 
 - `RTX3090-UNLOCK\AUTO000000\REPORT.TXT` на флешке должен заканчиваться строкой
   `FINAL status=0 stage=transaction attempted=1 driver_release=0 clean=1`.
-- Замер — [бенчмарком проекта](../../docs/BENCHMARK.en.md): `benchmark\setup.ps1`, `build.ps1`,
+- Замер — [бенчмарком проекта](../../docs/BENCHMARK.md): `benchmark\setup.ps1`, `build.ps1`,
   `run-benchmark.ps1`, до (пункт 3) и после (пункт 1), на одном и том же драйвере.
   - Бенчмарк рассчитан на CUDA 12.6 и MSVC 14.29. В VS 2022 добавьте компонент *MSVC v142* и передайте
     обёртку `vcvars`, которая вызывает `vcvars64.bat -vcvars_ver=14.29`, либо соберите с
@@ -203,7 +203,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\usb-stick\make-stick
 | `Fast Startup must be off` | Шаг 2.4. |
 | `Dumps are not usable yet: captures_disagree` | Скрипт покажет, что отличается. Регистры PCIe *Link Status* значат, что один дамп снят после тёплого перезапуска. Запустите с `-ArchiveCaptures` и снимите два новых дампа после полных выключений. Дампы никогда не правьте. |
 | `cold_state` / *not in its power-on state* | Дамп снят после перезагрузки. В архив и переснять после полного выключения. |
-| `outside_scope`, `gpu_scope`, `driver_scope`, `topology_scope` | ПК вне проверенного диапазона. На этом всё; можно отправить [отчёт о совместимости](../../docs/CONTRIBUTING.en.md). Не обходите проверки. |
+| `outside_scope`, `gpu_scope`, `driver_scope`, `topology_scope` | ПК вне проверенного диапазона. На этом всё; можно отправить [отчёт о совместимости](../../docs/CONTRIBUTING.md). Не обходите проверки. |
 | `attributes_mismatch` | Известный случай с кэшем атрибутов PCI ([#102](https://github.com/impacifist/Windows-GPU-UNLOCK/issues/102)); автоматический маршрут его не поддерживает. |
 | В меню *the selected item returned* | Загрузчик или проба остановились до вмешательства в карту (например, не совпал хеш после пересборки: запустите `-MenuOnly`). Меню после этого загрузит Windows. |
 | Чёрный экран после пункта 1 | См. п. 5.3. Потом пришлите `REPORT.TXT` и `HLS*.TXT` (без путей устройств) в issue. |
@@ -246,5 +246,5 @@ MSI MPG Z390 GAMING EDGE AC / i9-9900K / Inno3D RTX 3090 iChill X4 ([отчёт 
 - один дамп через пункт 2, совпавший со слепками профиля по всем сравниваемым значениям.
 
 Бенчмарк проекта, до → после: FP16 70,0 → 124,2 / 123,4, BF16 69,9 → 129,0 / 128,9,
-TF32 36,1 → 65,4 / 64,9 TFLOPS. Это одна машина, а не заявление о поддержке. Делитесь своими результатами ([CONTRIBUTING](../../docs/CONTRIBUTING.en.md)):
+TF32 36,1 → 65,4 / 64,9 TFLOPS. Это одна машина, а не заявление о поддержке. Делитесь своими результатами ([CONTRIBUTING](../../docs/CONTRIBUTING.md)):
 значения из `profile.json`, `REPORT.TXT` и замеры. `PROM.BIN`, `IMG*.BIN` и файлы прошивки не прикладывайте.

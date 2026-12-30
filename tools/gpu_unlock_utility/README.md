@@ -208,12 +208,12 @@ Before attempting any UEFI boot unlock, six critical safety checks and prerequis
    - Verifies the compiled `release\EFI\BOOT\BOOTX64.EFI` binary against SHA-256 provenance in `release\provenance.json`.
 5. **Firmware Asset Files (`assets/*.bin` - GA102 Blobs)**:
    - Status: `[OK]` (Green - 5/5 verified) or `[!]` (Gold - Missing/Incomplete).
-   - *Why is this gold initially?* Proprietary NVIDIA firmware binaries cannot legally be redistributed inside public Git repositories (see `docs/ASSETS.en.md`).
+   - *Why is this gold initially?* Proprietary NVIDIA firmware binaries cannot legally be redistributed inside public Git repositories (see `docs/ASSETS.md`).
    - *Understanding the filenames*: `booter_load_ga102.bin` is **not** an invalid PC bootloader; it is NVIDIA's Falcon microcontroller firmware booter for GA102 GPUs.
    - *Quick Actions*:
      - **Download Assets (1-Click)**: Automated acquisition and checksum verification.
      - **Import Assets...**: Click to choose any folder containing the 5 extracted `.bin` files (e.g. from Downloads). The utility checks all SHA-256 hashes and copies valid files into `assets\`.
-     - **How to Get Assets**: Opens `docs/ASSETS.en.md` and displays instructions to generate them using the upstream tool (`make inputs firmware`).
+     - **How to Get Assets**: Opens `docs/ASSETS.md` and displays instructions to generate them using the upstream tool (`make inputs firmware`).
 6. **LLVM / Clang Toolchain (`clang.exe` and `lld-link.exe`)**:
    - Status: `[OK]` (Green - Ready) or `[!]` (Gold - Missing).
    - *Requirement*: Required for compiling machine-tailored Headless Unlock bootloaders for non-reference motherboards.
@@ -236,7 +236,7 @@ Stages either a standard pre-compiled unlock bootloader or guides you through th
      - Real-time indicator tracks capture status: `0 of 2`, `1 of 2`, or `2 of 2 complete [READY FOR CUSTOM UNLOCK BUILD]`.
   3. **Step 2: Build & Stage Custom Unlock Bootloader (Conditionally Enabled)**:
      - Automatically disabled (50% opacity with tooltip guidance) until **2 of 2** agreeing cold-boot captures are detected on the target USB drive.
-     - Once enabled, compiling unlocks your machine's hardware profile ([`profile-local.h`](../../internal-boot/unlock/profile-local.h)) locked to your exact PCIe BDF address, VBIOS PROM hash, and strap registers.
+- Once enabled, compiling unlocks your machine's hardware profile (`profile-local.h`, generated locally and not committed) locked to your exact PCIe BDF address, VBIOS PROM hash, and strap registers.
      - Executes the mandatory 22-suite offline verification harness (`test-profile.ps1`) using LLVM/Clang.
      - Builds the parent loader (`BOOTX64.EFI`) and child unlock binary (`UNLOCK-HEADLESS.EFI`) featuring buffered I/O logging (eliminating USB flush stalls).
      - Copies the verified binaries and firmware assets to `E:\EFI\BOOT\` and `E:\EFI\WindowsGPUUnlock\`.
@@ -268,7 +268,7 @@ Performs read-only inspection of pre-boot EFI capture artifacts (`DIAGnn.TXT`, `
 #### How to Run an Analysis:
 1. In **Capture Folder**, specify the path where captures are stored (e.g. `D:\RTX3090-UNLOCK` or `C:\captures`).
 2. Or click **Auto-Detect on USB** to scan all connected USB drives automatically for EFI capture directories.
-3. Choose your preferred output language (`English (en)` or `한국어 (ko)`).
+3. Choose your preferred output language (`English (en)` or `Korean (ko)`).
 4. Click **Run Offline Compatibility Check**.
 
 #### Output Views:

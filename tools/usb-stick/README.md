@@ -6,7 +6,7 @@
 
 `make-stick.ps1` turns a FAT32 USB stick into a GPU-UNLOCK boot stick **for your own PC** in
 two runs of one command. It drives the project's
-[local-profile pipeline](../../docs/NEW-MACHINE.en.md) and puts a small boot menu in front:
+[local-profile pipeline](../../docs/NEW-MACHINE.md) and puts a small boot menu in front:
 
 ```
  GPU-UNLOCK boot menu
@@ -47,7 +47,7 @@ another: the checks refuse it and Windows just boots without the unlock.
 
 You need **all** of these:
 
-- One NVIDIA card from the [proven envelope](../../docs/NEW-MACHINE.en.md#what-it-accepts): RTX 3090 / 3090 Ti,
+- One NVIDIA card from the [proven envelope](../../docs/NEW-MACHINE.md#what-it-accepts): RTX 3090 / 3090 Ti,
   RTX 3080 12GB (`220a`), RTX 3070 8GB (`2484`), RTX 3060 Ti 8GB (`24c9`), RTX 3060 12GB (`2487` / `2504`).
   Exact chip, VRAM and firmware-driver versions are checked later from the dumps. The board
   brand does not matter. Only one NVIDIA GPU may be installed.
@@ -57,7 +57,7 @@ You need **all** of these:
 - Windows 10/11 x64 installed in UEFI mode.
 
 No dump yet? `python -I .\tools\collect_compatibility.py` prints a harmless inventory
-([START-HERE](../../docs/START-HERE.en.md)). The real verdict comes from the two dumps in step 4.
+([START-HERE](../../docs/START-HERE.md)). The real verdict comes from the two dumps in step 4.
 
 ## 2. Prepare Windows
 
@@ -162,7 +162,7 @@ Check the result:
 
 - `RTX3090-UNLOCK\AUTO000000\REPORT.TXT` on the stick should end with
   `FINAL status=0 stage=transaction attempted=1 driver_release=0 clean=1`.
-- Measure with the [project benchmark](../../docs/BENCHMARK.en.md): `benchmark\setup.ps1`, `build.ps1`,
+- Measure with the [project benchmark](../../docs/BENCHMARK.md): `benchmark\setup.ps1`, `build.ps1`,
   `run-benchmark.ps1`, before (item 3) and after (item 1) on the same driver.
   - The benchmark targets CUDA 12.6 with MSVC 14.29. On VS 2022, add the *MSVC v142* component and
     pass a `vcvars` wrapper that calls `vcvars64.bat -vcvars_ver=14.29`, or build with
@@ -200,7 +200,7 @@ Check the result:
 | `Fast Startup must be off` | Step 2.4. |
 | `Dumps are not usable yet: captures_disagree` | It prints the differing value. PCIe *Link Status* registers mean one dump came from a warm reset. Run with `-ArchiveCaptures` and take two new dumps after full shutdowns. Never edit dumps. |
 | `cold_state` / *not in its power-on state* | A dump was taken after Restart. Archive and redo it after a full shutdown. |
-| `outside_scope`, `gpu_scope`, `driver_scope`, `topology_scope` | This PC is outside the proven envelope. Stop here; consider a [compatibility report](../../docs/CONTRIBUTING.en.md). Do not force it. |
+| `outside_scope`, `gpu_scope`, `driver_scope`, `topology_scope` | This PC is outside the proven envelope. Stop here; consider a [compatibility report](../../docs/CONTRIBUTING.md). Do not force it. |
 | `attributes_mismatch` | Known PCI attribute-cache case ([#102](https://github.com/impacifist/Windows-GPU-UNLOCK/issues/102)); not supported by the automatic route. |
 | Menu says *the selected item returned* | The wrapper or probe stopped before touching the GPU (for example a hash mismatch after a rebuild: run `-MenuOnly`). The menu then boots Windows. |
 | Black screen after item 1 | See 5.3. Then send `REPORT.TXT` and `HLS*.TXT` (remove device paths) in an issue. |
@@ -293,5 +293,5 @@ MSI MPG Z390 GAMING EDGE AC / i9-9900K / Inno3D RTX 3090 iChill X4 ([compatibili
 - one menu item-2 dump that agrees with the profile captures on every compared value.
 
 Repository benchmark, locked → unlocked: FP16 70.0 → 124.2 / 123.4, BF16 69.9 → 129.0 / 128.9,
-TF32 36.1 → 65.4 / 64.9 TFLOPS. This is one machine, not a support claim. Please report yours ([CONTRIBUTING](../../docs/CONTRIBUTING.en.md)): the
+TF32 36.1 → 65.4 / 64.9 TFLOPS. This is one machine, not a support claim. Please report yours ([CONTRIBUTING](../../docs/CONTRIBUTING.md)): the
 `profile.json` values, `REPORT.TXT` and the benchmark, never `PROM.BIN`, `IMG*.BIN` or the assets.

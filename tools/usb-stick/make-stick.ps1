@@ -207,7 +207,7 @@ if($bad.Count){
  Step "Dumps are not usable yet: $($report.status)"
  $bad | ForEach-Object {Warn "$($_.code): $($_.message)"}
  if(@($bad | Where-Object {$_.code -eq 'captures_disagree'}).Count){& $Python -I $prereqs diff --repo $repo --captures $logDir}
- if($report.status -eq 'outside_scope'){throw 'This machine is outside the automatic local-profile route (docs/NEW-MACHINE.en.md). Do not force it.'}
+ if($report.status -eq 'outside_scope'){throw 'This machine is outside the automatic local-profile route (docs/NEW-MACHINE.md). Do not force it.'}
  throw 'Run again with -ArchiveCaptures, then take two new dumps (menu item 2), each after a full shutdown.'
 }
 Step 'Profile, host tests and package (research/profile/new-machine.ps1)'

@@ -54,7 +54,7 @@ The payload lives on a dedicated 1 GiB FAT32 partition on the internal Windows d
 System* (`c12a7328-…`), separate from the 100 MiB Windows ESP, which is not modified. The volume
 holds `\EFI\WindowsGPUUnlock\AUTO.EFI` and `\EFI\WindowsGPUUnlock\UNLOCK-HEADLESS.EFI`.
 
-What is new here relative to `docs/HEADLESS.en.md`:
+What is new here relative to `docs/HEADLESS.md`:
 
 * **No firmware boot entry is registered.** `Headless.ps1 -Register` / `-EnableAutomatic` was not
   used; firmware boot order and `displayorder` are unchanged. The unlock happens only when the GRUB

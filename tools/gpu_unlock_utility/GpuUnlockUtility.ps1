@@ -2863,7 +2863,7 @@ $btnImportAssets.Add_Click({
     })
 
 $btnAssetsGuide.Add_Click({
-        $doc = Join-Path $Script:RepoRoot "docs\ASSETS.en.md"
+        $doc = Join-Path $Script:RepoRoot "docs\ASSETS.md"
         $msg = @"
 Why are firmware assets missing?
 Under NVIDIA's licensing terms, proprietary firmware binaries cannot be redistributed directly inside Git repositories.
@@ -2882,7 +2882,7 @@ How to generate them:
    - gsp_boot_ga102.bin
    - gsp_boot_desc_ga102.bin
 
-Documentation: docs/ASSETS.en.md
+Documentation: docs/ASSETS.md
 "@
         if (Test-Path -LiteralPath $doc) {
             Start-Process $doc -ErrorAction SilentlyContinue

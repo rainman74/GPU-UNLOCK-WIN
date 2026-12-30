@@ -6,7 +6,7 @@ from pathlib import Path
 import zipfile
 
 FILES = ('LICENSE', 'tools/collect_compatibility.py', 'tools/test_collect_compatibility.py',
-         'tools/test-collector.ps1', 'docs/COLLECTOR-ONLY.en.md', 'docs/COLLECTOR-ONLY.ko.md')
+         'tools/test-collector.ps1', 'docs/COLLECTOR-ONLY.md')
 
 
 def package(root, output):

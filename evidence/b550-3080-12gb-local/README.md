@@ -1,6 +1,6 @@
 # GA102 RTX 3080 12 GB / ASUS TUF B550-PLUS LOCAL evidence
 
-[한국어](README.ko.md)
+
 
 Source: [issue #73](https://github.com/impacifist/Windows-GPU-UNLOCK/issues/73),
 reviewed 2026-10-29. This is a contributor report, not a hardware test of this
@@ -41,7 +41,7 @@ combinations remain unchanged; 3080 10 GB/LHR, 3080 Ti and foreign chip
 revisions remain refused. No firmware template, register sequence, ownership
 rule, DMA, reset or cleanup implementation is changed.
 
-Use the ordinary [LOCAL workflow](../../docs/NEW-MACHINE.en.md), not another
+Use the ordinary [LOCAL workflow](../../docs/NEW-MACHINE.md), not another
 machine's header. Subsystem, PROM, ancestry, console/EDID code and BAR pins
 still come from the owner's own captures; current host tests must pass on
 exactly those bytes. This source integration has synthetic/compile and

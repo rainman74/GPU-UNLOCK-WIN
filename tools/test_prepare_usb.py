@@ -22,8 +22,7 @@ class PackagingTests(unittest.TestCase):
             'release/EFI/BOOT/BOOTX64.EFI': b'fake EFI',
             'unlock/app.c': b'fake source', 'LICENSE': b'license',
             'LICENSES/notice.txt': b'notice', 'THIRD_PARTY_NOTICES.md': b'notices',
-            'docs/GUIDE.ko.md': b'guide',
-            'docs/GUIDE.en.md': b'English guide',
+            'docs/GUIDE.md': b'English guide',
         }.items():
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -61,10 +60,9 @@ class PackagingTests(unittest.TestCase):
         self.assertEqual((self.output / 'EFI/BOOT/BOOTX64.EFI').read_bytes(), b'fake EFI')
         self.assertEqual(len(list((self.output / 'RTX3090-UNLOCK/ASSETS').iterdir())), 5)
         readme = (self.output / 'USB-README.md').read_text(encoding='utf-8')
-        for language in ('en', 'ko'):
-            guide = f'RTX3090-UNLOCK/docs/GUIDE.{language}.md'
-            self.assertIn(guide, readme)
-            self.assertTrue((self.output / guide).is_file())
+        guide = 'RTX3090-UNLOCK/docs/GUIDE.md'
+        self.assertIn(guide, readme)
+        self.assertTrue((self.output / guide).is_file())
         with zipfile.ZipFile(self.output / 'RTX3090-UNLOCK/SOURCE.zip') as archive:
             self.assertIn('unlock/app.c', archive.namelist())
             self.assertIn('SOURCE-MANIFEST.json', archive.namelist())

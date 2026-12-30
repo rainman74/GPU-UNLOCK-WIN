@@ -102,7 +102,7 @@ Write-Host "--------------------------------------------------------" -Foregroun
 
 if ($verifiedCount -lt $totalCount) {
     Write-Host "`nTo acquire missing assets:" -ForegroundColor White
-    Write-Host "1. Follow docs/ASSETS.en.md to generate assets using the upstream Zagitta/gpu-unlock tool."
+    Write-Host "1. Follow docs/ASSETS.md to generate assets using the upstream Zagitta/gpu-unlock tool."
     Write-Host "2. Once generated, run: .\tools\gpu_unlock_utility\Check-Assets.ps1 -ImportFrom <folder_with_assets>"
 }
 

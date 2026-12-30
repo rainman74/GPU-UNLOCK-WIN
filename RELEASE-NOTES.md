@@ -2,7 +2,7 @@
 
 This document records the **v0.1.0 manual USB release history**. For the current
 internal-boot source and automatic variant, see [README](README.md) and the
-[step-by-step guide](docs/INTERNAL-BOOT.en.md).
+[step-by-step guide](docs/INTERNAL-BOOT.md).
 
 Historically successful port: RTX 3090 24 GiB / AMD iGPU / ASUS B650M-PLUS WIFI.
 
@@ -21,10 +21,10 @@ Long-term stability and real ComfyUI performance require separate validation.
 
 The ZIP contains code, documentation, licenses and the successful EFI. It does
 **not** include the five runtime firmware files. See
-[docs/ASSETS.en.md](docs/ASSETS.en.md) for the generation procedure and
+[docs/ASSETS.md](docs/ASSETS.md) for the generation procedure and
 [unlock/assets.json](unlock/assets.json) for the hashes. USB preparation,
 output conditions and error handling are documented in
-[docs/GUIDE.en.md](docs/GUIDE.en.md).
+[docs/GUIDE.md](docs/GUIDE.md).
 
 EFI SHA-256:
 

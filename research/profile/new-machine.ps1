@@ -82,7 +82,7 @@ if(!$?){throw 'Local profile host tests failed'}
 if(!$?){throw 'USB package build failed'}
 if(!$StageUnlock) {
  "Host tests passed and the USB unlock package is built for $((Get-LocalProfile $repo).Name). Nothing was staged."
- 'This machine has no hardware evidence yet. Read docs/NEW-MACHINE.en.md, then rerun with -StageUnlock to copy it to the stick.'
+ 'This machine has no hardware evidence yet. Read docs/NEW-MACHINE.md, then rerun with -StageUnlock to copy it to the stick.'
  exit 0
 }
 & (Join-Path $repo 'research/headless/stage-usb.ps1') -Drive $Drive -Assets $Assets
