@@ -25,6 +25,7 @@ PROFILES = {
         'prom': '8ea297373e9e5d3600ff41ad9fae88f2d14c98c017d100669f7333981da673b4',
         'aggregate': '0',
         'topo': '0',
+        'hardware_tested': '0',
     },
     'b660m-3070ti': {
         'define': 'GU_PROFILE_B660M_3070TI',
@@ -36,6 +37,7 @@ PROFILES = {
         'prom': 'f429aa1d5f0f18d11ed9a19503683a674fe3541ae77e959df8e732652c2b4df0',
         'aggregate': '1',
         'topo': '0',
+        'hardware_tested': '0',
     },
     'b760m-3080lhr': {
         'define': 'GU_PROFILE_B760M_3080LHR',
@@ -47,6 +49,7 @@ PROFILES = {
         'prom': '88a6bce1bd790d3e4c542cccafbbd88a7ef73e2e0bef34310d7e8ed780e56d25',
         'aggregate': '1',
         'topo': '1',
+        'hardware_tested': '0',
     },
     'z590-ud-ac-3080lhr': {
         'define': 'GU_PROFILE_Z590_UD_AC_3080LHR',
@@ -58,6 +61,7 @@ PROFILES = {
         'prom': '6e28441e80b3ab2560b4f7cacffb228194a0af44b2a8ed3f2450ed0302c13cc8',
         'aggregate': '0',
         'topo': '0',
+        'hardware_tested': '1',
     },
 }
 
@@ -104,9 +108,13 @@ for profile, expected in PROFILES.items():
     assert macros['GU_PROM_SHA256'] == quoted(expected['prom']), (profile, 'prom')
     assert macros['GU_CONSOLE_AGGREGATE'] == expected['aggregate'], (profile, 'aggregate')
     assert macros['GU_TOPO_B760M'] == expected['topo'], (profile, 'topo')
+    assert macros['GU_PROFILE_HARDWARE_TESTED'] == expected['hardware_tested'], (profile, 'hardware_tested')
+    status = 'hardware tested' if expected['hardware_tested'] == '1' else 'hardware untested'
+    assert macros['GU_HARDWARE_TEST_STATUS'] == quoted(status), (profile, 'hardware status')
 
 default = macro_map([])
 assert default['GU_PROFILE_NAME'] == quoted(PROFILES['b650m-3090fe']['name']), default.get('GU_PROFILE_NAME')
+assert default['GU_PROFILE_HARDWARE_TESTED'] == '0'
 
 for first, second in (
     ('b650m-3090fe', 'b660m-3070ti'),

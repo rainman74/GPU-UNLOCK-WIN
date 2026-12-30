@@ -338,15 +338,19 @@ static EFI_STATUS ColdCheck(VOID) {
 #endif
   Gu.profile_verified=TRUE;
 #ifdef GU_ENTRY_LATCHED
-  GuLog("EXPERIMENTAL exact-card profile %s verified; SS0target=0x88888888 SS1policy=%s entry=%#x target=0x8; hardware untested.\n",GU_STOCK_PROFILE_NAME,
+  GuLog("EXPERIMENTAL exact-card profile %s verified; SS0target=0x88888888 SS1policy=%s entry=%#x target=0x8; %s.\n",GU_STOCK_PROFILE_NAME,
 #ifdef GU_ENTRY_LATCHED_SS1_PRESERVE
     "preserve",
 #else
     "full",
 #endif
-    ss1);
+    ss1,GU_HARDWARE_TEST_STATUS);
+#else
+#if GU_PROFILE_HARDWARE_TESTED
+  GuLog("EXPERIMENTAL exact-card profile %s verified; SS1 target 8 effect is hardware tested.\n",GU_STOCK_PROFILE_NAME);
 #else
   GuLog("EXPERIMENTAL exact-card profile %s verified; SS1 target 8 effect remains hardware untested.\n",GU_STOCK_PROFILE_NAME);
+#endif
 #endif
   return EFI_SUCCESS;
 #endif

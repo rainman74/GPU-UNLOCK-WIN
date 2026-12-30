@@ -25,6 +25,21 @@
 #define GU_PROFILE_B650M_3090FE 1
 #endif
 
+/* Per-build validation marker. This exact Gigabyte Z590 / RTX 3080 LHR
+ * profile has owner-confirmed hardware runs and benchmarks. Only this
+ * profile's manifests and report text use the tested wording; other
+ * profiles keep the existing untested build metadata. */
+#if defined(GU_PROFILE_Z590_UD_AC_3080LHR)
+#define GU_PROFILE_HARDWARE_TESTED 1
+#else
+#define GU_PROFILE_HARDWARE_TESTED 0
+#endif
+#if GU_PROFILE_HARDWARE_TESTED
+#define GU_HARDWARE_TEST_STATUS "hardware tested"
+#else
+#define GU_HARDWARE_TEST_STATUS "hardware untested"
+#endif
+
 /* Probe-only identity: never a write profile. It selects the read-only probe
  * target and nothing else, so any build that could arm, release a driver or
  * unlock must fail to compile with it. */

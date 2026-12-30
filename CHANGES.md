@@ -1,5 +1,17 @@
 # Changes
 
+## Unreleased — Z590 hardware-validation metadata
+
+- Mark the exact `z590-ud-ac-3080lhr` profile as hardware tested in both the
+  child and wrapper build manifests. Its child report uses the wording
+  `hardware tested` in the headless header and profile verification lines.
+  Other profiles keep the existing `HardwareTested=false` / `hardware untested`
+  metadata.
+- The owner confirmed successful supervised headless boots with the final
+  no-timeout package and reported a stable DSpark decode improvement of about
+  23 % over the locked baseline. No unlock, boot-order, Fast Startup or
+  hardware-gate behavior is changed by this metadata update.
+
 ## Unreleased — owner RTX 3080 rollback archive in the repository
 
 - Add `RTX-3080/` with the pre-timeout `HEADLESS.EFI` /

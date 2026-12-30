@@ -227,7 +227,8 @@ EFI_STATUS GuIoOpen(EFI_HANDLE Image, EFI_SYSTEM_TABLE *St) {
 #if defined(GU_AUTOMATIC_BOOT)
 #ifdef GU_HEADLESS_RESEARCH
     GuLog("HEADLESS RESEARCH: file-only log; zero physical GOP; automatic "
-          "exact-card unlock; hardware untested.\n");
+          "exact-card unlock; %s.\n",
+          GU_HARDWARE_TEST_STATUS);
     GuLog("RTX3090 AUTOMATIC INTERNAL UNLOCK\nAUTO%06u\nNo cancel window; exact "
           "hardware gates and one transaction only.\n",
           (unsigned)slot);

@@ -20,7 +20,7 @@ $hwTable=@{
  'b660m-3070ti'=[ordered]@{Define='-DGU_PROFILE_B660M_3070TI';Name='ASUS-TUF-GAMING-B660M-E-D4-4003-RTX3070TI';TargetPci='248210de';Subsystem='50521462';Chip='0xb74000a1';Prom='f429aa1d5f0f18d11ed9a19503683a674fe3541ae77e959df8e732652c2b4df0';Memory='0x2000';HeadlessOnly=$true}
  'b660m-3090ti'=[ordered]@{Define='-DGU_PROFILE_B660M_3090TI';Name='ASUS-TUF-GAMING-B660M-E-D4-4003-RTX3090TI';TargetPci='220310de';Subsystem='13017377';Chip='0xb72000a1';Prom='22b77e844a215bf52d745e0b10c6698ec3d9479f8350e833247bd5d77430bf44';Memory='0x5ff4';HeadlessOnly=$true}
  'b760m-3080lhr'=[ordered]@{Define='-DGU_PROFILE_B760M_3080LHR';Name='MAXSUN-MS-TERMINATOR-B760M-D4-H7.8G-RTX3080LHR';TargetPci='221610de';Subsystem='20007377';Chip='0xb72000a1';Prom='88a6bce1bd790d3e4c542cccafbbd88a7ef73e2e0bef34310d7e8ed780e56d25';Memory='0x2800';HeadlessOnly=$true}
- 'z590-ud-ac-3080lhr'=[ordered]@{Define='-DGU_PROFILE_Z590_UD_AC_3080LHR';Name='GIGABYTE-Z590-UD-AC-F11B-RTX3080LHR-1458-403F';TargetPci='221610de';Subsystem='403f1458';Chip='0xb72000a1';Prom='6e28441e80b3ab2560b4f7cacffb228194a0af44b2a8ed3f2450ed0302c13cc8';Memory='0x2800';HeadlessOnly=$true}
+ 'z590-ud-ac-3080lhr'=[ordered]@{Define='-DGU_PROFILE_Z590_UD_AC_3080LHR';Name='GIGABYTE-Z590-UD-AC-F11B-RTX3080LHR-1458-403F';TargetPci='221610de';Subsystem='403f1458';Chip='0xb72000a1';Prom='6e28441e80b3ab2560b4f7cacffb228194a0af44b2a8ed3f2450ed0302c13cc8';Memory='0x2800';HeadlessOnly=$true;HardwareTested=$true}
  'h610m-3060'=[ordered]@{Define='-DGU_PROFILE_H610M_3060';Name='GIGABYTE-H610M-H-FC-RTX3060-12GB';TargetPci='250410de';Subsystem='40961458';Chip='0xb76000a1';Prom='727dd8332f028783d3de2f81a707e4d9448c3238db6180271f3a8e9c03a808c9';Memory='0x3000';HeadlessOnly=$true;UsbOnly=$true}
  'x870-3090ti'=[ordered]@{Define='-DGU_PROFILE_X870_3090TI';Name='GIGABYTE-X870-AORUS-ELITE-WIFI7-F13d-RTX3090TI';TargetPci='220310de';Subsystem='88701043';Chip='0xb72000a1';Prom='943565975885ee71a7e861265984c785f564f35272c32395ee7410b353d9bbc4';Memory='0x5ff4';HeadlessOnly=$true}
  'b660plus-3060'=[ordered]@{Define='-DGU_PROFILE_B660PLUS_3060';Name='ASUS-PRIME-B660-PLUS-D4-3010-RTX3060';TargetPci='248710de';Subsystem='153010de';Chip='0xb74000a1';Prom='7cc9018e80c63e4aec79c71cd4ed6bdeb5e147aeeb22b21b96efe90887ba8806';Memory='0x3000';HeadlessOnly=$true;UsbOnly=$true}
@@ -73,7 +73,7 @@ try {
   OriginalBaselineCapture='G:/RTX3090-PREFLIGHT/RUN00/REPORT.TXT';
   StockProfileSource=$(if($StockProfile -like 'entryLatchedSs1*'){'Explicit immutable validated entry latch; no fixed stock selector assumption'}elseif($StockProfile -eq 'observed03000062'){'Explicit observed03000062 experiment selection; original baseline capture does not evidence this SS0'}elseif($ExperimentalUnlock){'OriginalBaselineCapture'}else{'preflight has no selected stock profile'});
   PromSha256=$hw.Prom;
-  DeviceMemorySize=$hw.Memory;HardwareTested=$false;
+  DeviceMemorySize=$hw.Memory;HardwareTested=$([bool]$hw.HardwareTested);
   EfiSha256=(Get-FileHash -LiteralPath "$out/$name.EFI" -Algorithm SHA256).Hash;
   Headers=@(Get-ChildItem -LiteralPath . -Recurse -File -Filter '*.h' | Where-Object {$_.FullName.Substring($PSScriptRoot.Length+1) -notmatch '(^|[\\/])build([\\/]|$)'} | Sort-Object FullName | ForEach-Object {[ordered]@{Path=$_.FullName.Substring($PSScriptRoot.Length+1);Sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash}});
   Sources=@($sources | ForEach-Object {[ordered]@{Path="$_.c";Sha256=(Get-FileHash -LiteralPath "$_.c" -Algorithm SHA256).Hash}})
@@ -86,5 +86,5 @@ try {
   $manifest.LocalProfile=[ordered]@{HeaderSha256=$hw.HeaderSha256;Evidence=$(if($evidence){[ordered]@{TreeSha256=$evidence.TreeSha256;TestedUtc=$evidence.TestedUtc}}else{'none: diagnostic build'})}
  }
  $manifest | ConvertTo-Json -Depth 5 | Set-Content -Encoding UTF8 -LiteralPath "$out/build-manifest.json"
- "Built $name.EFI; ExperimentalUnlock=$([bool]$ExperimentalUnlock); hardware untested."
+ "Built $name.EFI; ExperimentalUnlock=$([bool]$ExperimentalUnlock); hardware $(if([bool]$hw.HardwareTested){'tested'}else{'untested'})."
 } finally {Pop-Location}

@@ -52,7 +52,7 @@ try {
  if($LASTEXITCODE -ne 0){throw 'Headless wrapper PE verification failed'}
  $afterInputs=Get-HeadlessInputInventory $repo
  if(($beforeInputs | ConvertTo-Json -Depth 4 -Compress) -cne ($afterInputs | ConvertTo-Json -Depth 4 -Compress)){throw 'Inputs changed while building; no package manifest will be published'}
- $manifest=[ordered]@{Format=2;HardwareProfile=$hwName;Mode='single-rtx-headless-unlock-then-windows';CanUnlock=$true;RequiresHumanKey=$false;HardwareTested=$false;ChildSha256=$hash;ChildBytes=(Get-Item $child).Length;ChildManifestSha256=(Get-FileHash -LiteralPath (Join-Path (Split-Path $child) 'build-manifest.json')).Hash;EfiSha256=(Get-FileHash -LiteralPath build/headless/HEADLESS.EFI).Hash;EfiBytes=(Get-Item build/headless/HEADLESS.EFI).Length;Inputs=(Get-HeadlessInputInventory $repo -WithContract -WithSplashContract:([bool]$SplashAsset));BuiltUtc=[DateTime]::UtcNow.ToString('o')}
+ $manifest=[ordered]@{Format=2;HardwareProfile=$hwName;Mode='single-rtx-headless-unlock-then-windows';CanUnlock=$true;RequiresHumanKey=$false;HardwareTested=$([bool]$cm.HardwareTested);ChildSha256=$hash;ChildBytes=(Get-Item $child).Length;ChildManifestSha256=(Get-FileHash -LiteralPath (Join-Path (Split-Path $child) 'build-manifest.json')).Hash;EfiSha256=(Get-FileHash -LiteralPath build/headless/HEADLESS.EFI).Hash;EfiBytes=(Get-Item build/headless/HEADLESS.EFI).Length;Inputs=(Get-HeadlessInputInventory $repo -WithContract -WithSplashContract:([bool]$SplashAsset));BuiltUtc=[DateTime]::UtcNow.ToString('o')}
  if($SplashAsset){
   $packed=Join-Path $PWD 'build/headless/SPLASH.BIN'
   if($SplashAsset -ne $packed){Copy-Item -LiteralPath $SplashAsset -Destination $packed -Force}
