@@ -39,7 +39,7 @@ systems. This fork's active target is the **Gigabyte Z590 UD AC / RTX 3080
 | Manual hardware validation | Successful internal headless boots and Windows/display return on 2026-12-30; the no-timeout build passed with wrapper log `HLS000001.TXT` and child report `AUTO000001\REPORT.TXT` |
 | Unlock result | `FINAL status=0 ... clean=1`, `transaction result=0 ... FLR=1`, selectors SS0 `0x88888888` and SS1 `0x8` |
 | End-to-end benchmark | Owner-reported DSpark decode **56 -> 68.84 Tok/s** (mean of four warm runs; **+22.9 %**), prefill highly variable, drafter hits unchanged at 88/261 |
-| Build metadata | `HardwareTested=true` in the z590 child/wrapper manifests and state; other profiles remain untested |
+| Build metadata | `HardwareTested=true` in the Z590 child/wrapper manifests and state; only this exact profile carries that flag |
 | Automatic boot | Order configured as `GPU Headless UNLOCK` first, Windows Boot Manager second; Fast Startup off. Two consecutive automatic cold boots passed on 2026-12-30 (logs `HLS000002`/`AUTO000002` and `HLS000003`/`AUTO000003`) |
 
 The visible headless text is intentionally short. It has **no Esc window, no
@@ -63,27 +63,6 @@ keyboard timeout and no confirmation prompt**. A successful run looks like this:
 F8 is the firmware-menu key used by the original ASUS test machine. On the
 Gigabyte Z590 test machine the boot menu is normally **F12**; the on-screen
 string was intentionally left unchanged.
-
-### Recent changes in this fork
-
-- Added the exact `z590-ud-ac-3080lhr` profile and its AMI Z590 F11b firmware
-  template, then validated it on the owner's machine.
-- Removed the five-second wrapper and three-second child Esc windows. The
-  wrapper now shows the short status block and proceeds automatically.
-- Renamed the boot entry from `GPU Headless UNLOCK - EXPERIMENTAL` to
-  `GPU Headless UNLOCK`.
-- Made registration work on German Windows, where BCD prints `Bezeichner`
-  instead of `identifier`.
-- Marked the exact Z590 build metadata as `HardwareTested=true`; other
-  profiles remain untested.
-- Added the RTX 3080 10 GB LHR `2216` identity to the pinned **read-only**
-  probe allowlist. This does not add generic write admission.
-- Enabled the automatic headless-first order on the validation machine; two
-  consecutive automatic cold boots passed on 2026-12-30.
-- Consolidated the project entry README and the English documentation. Removed
-  all Korean `*.ko.md` translations, `RELEASE-v0.2.0.md` and `CHANGES.md`, and
-  renamed every English `*.en.md` document to `*.md`; detailed history remains
-  in the Git commit log.
 
 ## 1. What you need
 

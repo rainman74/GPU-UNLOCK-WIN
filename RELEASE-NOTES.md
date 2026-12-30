@@ -2,7 +2,7 @@
 
 This document records the **v0.1.0 manual USB release history**. For the current
 internal-boot source and automatic variant, see [README](README.md) and the
-[step-by-step guide](docs/INTERNAL-BOOT.md).
+[headless guide](docs/HEADLESS.md).
 
 Historically successful port: RTX 3090 24 GiB / AMD iGPU / ASUS B650M-PLUS WIFI.
 

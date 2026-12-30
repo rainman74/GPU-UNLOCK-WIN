@@ -11,7 +11,7 @@ machine described below.
 |---|---|
 | Status | Owner-confirmed manual and automatic hardware validation, 2026-12-30 |
 | Profile | `z590-ud-ac-3080lhr` (internal headless, non-aggregate console) |
-| Build metadata | `HardwareTested=true` in the Z590 wrapper/child manifests and local state; other profiles remain untested |
+| Build metadata | `HardwareTested=true` in the Z590 wrapper/child manifests and local state; only this exact profile carries that flag |
 | Boot mode | `automatic` — `GPU Headless UNLOCK` first, `Windows Boot Manager` second |
 | Automatic result | Two consecutive automatic cold boots passed (`HLS000002`/`AUTO000002` and `HLS000003`/`AUTO000003`) |
 | Hardware scope | One physical Gigabyte RTX 3080 10 GB LHR in this one Z590 system; not added to `research/profile/proven.json` |
