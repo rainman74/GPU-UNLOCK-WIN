@@ -3590,8 +3590,8 @@
     },
     {
       "path": "docs/GPU-FAMILIES.md",
-      "bytes": 7595,
-      "sha256": "f0aa60fd9c9dea942796da5ffb81fe7b4fbb77bdfd5942e56df737ae1a0e0816"
+      "bytes": 7744,
+      "sha256": "5d9197b879c9de55504f26e428ae80564d0bfc89b1103dae9fc20f46c77b9acb"
     },
     {
       "path": "docs/GUIDE.md",
@@ -4100,8 +4100,8 @@
     },
     {
       "path": "internal-boot/boot/probe.c",
-      "bytes": 24737,
-      "sha256": "bef5fb1724b82f90f55d20bdbdd1c0a424641ec7da2b98ac2e5742cba2a0f62a"
+      "bytes": 29208,
+      "sha256": "eb16d476138a56968839643758657717978697e27103563d0966f53a121e65e9"
     },
     {
       "path": "internal-boot/boot/probe.h",
@@ -5775,8 +5775,8 @@
     },
     {
       "path": "tools/pinned-probe/README.md",
-      "bytes": 5627,
-      "sha256": "1f6ac0c98d54ef5e8ea1f30093c90c5daa11c16108e24bdec82b4ed1afb2833f"
+      "bytes": 5901,
+      "sha256": "81c55ea88803cc14d55cad6ebddadb60887f8971b096c7e577334b285c4aef85"
     },
     {
       "path": "tools/pinned-probe/llvm-20.1.8.json",

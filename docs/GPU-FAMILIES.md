@@ -72,6 +72,8 @@ not evidence that the current fixed-profile transaction is family-generic.
 The generic read-only probe does link the policy lookup for a `gpu-policy`
 diagnostic line; that line only names a catalog policy and never selects or
 authorizes a write binding.
+The same probe records SMBIOS Baseboard Product and System BIOS Version values
+for future platform matching. They are not yet consumed by a binding.
 
 ## Firmware is independent
 

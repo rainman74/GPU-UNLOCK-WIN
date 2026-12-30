@@ -79,6 +79,10 @@ The optional parent-baseline observation uses the same desktop allowlist in the
 read-only probe build and does not widen the separate decode-correction path.
 For a known catalog identity the probe additionally records a `gpu-policy`
 diagnostic line; it does not select a machine profile or unlock.
+It also reads the UEFI SMBIOS configuration table and records the Baseboard
+Product and System BIOS Version as `smbios-board product="..."` and
+`smbios-bios version="..."` lines. These are capture observations for future
+platform matching, not proof of a supported machine.
 
 This read-only admission does **not** add a write profile, change
 `research/profile/proven.json`, or make local-profile generation accept a new
