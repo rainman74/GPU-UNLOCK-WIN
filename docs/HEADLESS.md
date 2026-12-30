@@ -2,11 +2,18 @@
 
 **English** | [README](../README.md)
 
-This v0.3.1 source pre-release documents one successful ASUS BIOS 3057 / RTX 3090
-Founders Edition boot on 2026-10-24. All monitors were on RTX. The capture showed
-one RTX physical GOP before release and none afterward; the automatic child
-completed one guarded transaction and Windows display recovery was observed.
+The internal headless route was introduced in the v0.3.1 source-only pre-release
+and documents one successful ASUS BIOS 3057 / RTX 3090 Founders Edition boot on
+2026-10-24. All monitors were on RTX. The capture showed one RTX physical GOP
+before release and none afterward; the automatic child completed one guarded
+transaction and Windows display recovery was observed.
 [Evidence](../evidence/headless-handoff/README.md).
+
+The current v0.4.0 source-only pre-release also contains the validated Gigabyte
+Z590 UD AC / RTX 3080 10 GB LHR target. For that exact machine use the
+[Z590 installation section](../README.md#2-rtx-3080--gigabyte-z590--complete-installation)
+and the [machine record](Z590-UD-AC-3080LHR.md). The B650M evidence and limits
+below remain specific to that original system.
 
 The CPU was a Ryzen 7 7800X3D, which contains an iGPU. No active AMD GOP was used.
 This does not verify CPUs without an iGPU or other systems.
@@ -15,9 +22,9 @@ the [legacy USB guide](GUIDE.md) describes an AMD-display manual route.
 
 ## Prerequisites and storage
 
-Main also contains contributor-reported B660M/3070 Ti and B660M/3090 Ti internal
-profiles. For these later profiles, use main instead of the v0.3.1 checkout below
-and pass the exact `-HardwareProfile` to both Configure and build-unlock. See the
+The current source also contains contributor-reported B660M/3070 Ti and
+B660M/3090 Ti internal profiles and the validated Z590 target. Pass the exact
+`-HardwareProfile` to both Configure and build-unlock and see the
 [configuration and evidence limits](COMPATIBILITY.md). The default stays B650M.
 
 - Exact documented GPU/PROM, board, BIOS and PCI profile; Windows 11 x64 UEFI,
@@ -50,12 +57,12 @@ The Windows ESP GUID is the GUID of the current system EFI partition containing
 
 ## Configure and build
 
-Extract the [v0.3.1 source ZIP](https://github.com/impacifist/Windows-GPU-UNLOCK/releases/tag/v0.3.1)
-or clone the fixed release:
+Extract the [v0.4.0 source ZIP](https://github.com/rainman74/GPU-UNLOCK-WIN/releases/tag/v0.4.0)
+or clone the tagged release:
 
 ```powershell
-git clone --branch v0.3.1 --depth 1 https://github.com/impacifist/Windows-GPU-UNLOCK.git
-cd Windows-GPU-UNLOCK
+git clone --branch v0.4.0 --depth 1 https://github.com/rainman74/GPU-UNLOCK-WIN.git
+cd GPU-UNLOCK-WIN
 ```
 
 If you do not yet have a dedicated ESP, follow only the storage preparation
@@ -134,7 +141,7 @@ Only after personally confirming the F8 headless trial, run:
 This changes firmware priority to headless first and Windows Boot Manager second,
 and sets Fast Startup off. Registering the test entry alone does neither.
 It does not reboot. Do not treat host test success as confirmation of your F8 trial.
-Publishing v0.3.1 does not promote the research PC's current boot settings.
+Publishing v0.4.0 does not promote the research PC's current boot settings.
 
 ## Recovery
 
@@ -162,8 +169,13 @@ The single measured Windows boot reached three-run medians **FP16 124.969948** a
 The child recorded one FLR, BME off, no remaining mappings and clean completion.
 [Sanitized measurements](../evidence/headless-handoff/summary.json).
 
-No contemporary controlled locked baseline establishes a percentage gain.
-Repeated default automatic cold boots, long-term stability, games/ComfyUI,
-sleep/hibernate resume, other CPUs/cards/BIOSes and headless USB remain unverified.
-The successful F8-selected automatic child is distinct from proving repeated
-firmware-default operation. Source guards are retained; host mocks are not hardware evidence.
+No contemporary controlled locked baseline establishes a percentage gain for
+the original B650M system. For that system, repeated default automatic cold
+boots, long-term stability, games/ComfyUI, sleep/hibernate resume, other
+CPUs/cards/BIOSes and headless USB remain unverified. The successful F8-selected
+automatic child is distinct from proving repeated firmware-default operation.
+Source guards are retained; host mocks are not hardware evidence.
+
+The Z590 target separately passed two automatic cold boots. Longer repeatability,
+long-term stability, sleep/hibernate and game/ComfyUI gains remain unverified
+for that target as well; see the [machine record](Z590-UD-AC-3080LHR.md).

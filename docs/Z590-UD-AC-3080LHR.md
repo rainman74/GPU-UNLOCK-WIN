@@ -10,6 +10,7 @@ machine described below.
 | Item | Value |
 |---|---|
 | Status | Owner-confirmed manual and automatic hardware validation, 2026-12-30 |
+| Release | v0.4.0 source-only pre-release |
 | Profile | `z590-ud-ac-3080lhr` (internal headless, non-aggregate console) |
 | Build metadata | `HardwareTested=true` in the Z590 wrapper/child manifests and local state; only this exact profile carries that flag |
 | Boot mode | `automatic` — `GPU Headless UNLOCK` first, `Windows Boot Manager` second |

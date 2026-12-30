@@ -1,5 +1,7 @@
 # Windows GPU UNLOCK
 
+**Current source-only pre-release: [v0.4.0](RELEASE-NOTES.md).**
+
 UEFI-based GPU unlock with a direct Windows handoff for exact, validated RTX
 systems. This fork's active target is the **Gigabyte Z590 UD AC / RTX 3080
 10 GB LHR** configuration documented below.
@@ -526,7 +528,7 @@ Known boundaries:
 - [Selected run results and limits](docs/RESULTS.md)
 - [GPU families and shared firmware templates](docs/GPU-FAMILIES.md)
 - [Repository entry-point inventory](docs/ENTRYPOINT-PLAN.md)
-- [Historical v0.1.0 USB release notes](RELEASE-NOTES.md)
+- [Release notes](RELEASE-NOTES.md)
 
 The Windows management utility in `tools\` is optional tooling for hardware
 audit, preflight checks, asset download, USB preparation and emergency boot

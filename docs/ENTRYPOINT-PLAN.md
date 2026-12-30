@@ -24,7 +24,7 @@ Inventory against main commit `1f8776e` (2026-10-30). This is a proposal for the
 
 The legacy `unlock` and `internal-boot/unlock` trees use different wrappers and boot contracts. Their builders and PE verifiers must not be deleted or merged based on filenames. First compare accepted defines, profile selection, source manifests, output layout and failure behavior; preserve tests for both routes.
 
-Likewise, capture build manifests, machine-local profile evidence and the top-level [SOURCE-MANIFEST.json](../SOURCE-MANIFEST.json) have different scopes. The top-level manifest describes a historical public v0.3.0 inventory; it is not an automatically refreshed current-tree manifest. Do not silently regenerate it as part of unrelated documentation or staging work.
+Likewise, capture build manifests, machine-local profile evidence and the top-level [SOURCE-MANIFEST.json](../SOURCE-MANIFEST.json) have different scopes. The top-level manifest is the deliberate public v0.4.0 source inventory; it lists the release's public source files and excludes itself, firmware, private captures, machine-specific rollback archives, machine configuration and generated headless builds. It is not automatically refreshed for every documentation or staging change; regenerate it only as an explicit release step.
 
 Generated `build` directories, assets, captured BIN files, `research/profile/local`, private profile headers and internal installation state are excluded by [.gitignore](../.gitignore). Do not move them into published documentation or replace exclusions during cleanup. A clean checkout does not contain the user's private assets or machine-specific generated profile.
 

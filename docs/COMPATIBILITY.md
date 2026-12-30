@@ -28,8 +28,8 @@ generation and its separate contributor reports are described below.
 | `b760m-3080lhr` | Maxsun MS-Terminator B760M D4 BIOS H7.8G / i5-12490F (no iGPU) / Maxsun RTX 3080 10 GB LHR | Internal; contributor report (issue #28) |
 | `z590-ud-ac-3080lhr` | Gigabyte Z590 UD AC BIOS F11b / i9-11900K (no iGPU GOP in capture) / Gigabyte RTX 3080 10 GB LHR (1458:403f) | Internal headless; owner-confirmed manual and automatic hardware validation |
 
-The latest tag is the source-only pre-release v0.3.1; this source tree includes
-later work, including the USB route and X870 profile. Hardware reports describe
+The current source-only pre-release is v0.4.0; it includes the USB route, the
+X870 profile and the validated Z590 / RTX 3080 target. Hardware reports describe
 their recorded builds. Current cold-precheck hardening has host/build validation
 but no new physical boot/recovery result; compiling a profile is not a new
 hardware verification. See each report's provenance and limitations below.
@@ -194,8 +194,9 @@ performance baseline are not established. This is contributor-reported evidence,
 not a maintainer hardware test of the integrated build. The USB selector is not
 offered for this profile because its USB route has no hardware record.
 
-On main, pass `-HardwareProfile b660m-3090ti` to both `internal-boot/Configure.ps1`
-and `research/headless/build-unlock.ps1`; the v0.3.1 tag does not contain it.
+In the current source, pass `-HardwareProfile b660m-3090ti` to both
+`internal-boot/Configure.ps1` and `research/headless/build-unlock.ps1`; this
+profile is included in v0.4.0 and later, not in v0.3.1.
 Cold/full-flow tests and compile regressions are available. Full private-fixture
 transaction replay through `test-all.ps1` is not wired for this profile; the public
 evidence does not provide its exact FWSEC image offset/size or private inputs.
