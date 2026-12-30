@@ -1,0 +1,142 @@
+{
+  "release": "v0.4.1",
+  "release_date": "2026-12-30",
+  "release_url": "https://github.com/rainman74/GPU-UNLOCK-WIN/releases/tag/v0.4.1",
+  "nvidia_driver": {
+    "asset": "621.47-desktop-win10-win11-64bit-international-dch-whql.exe",
+    "version": "621.47",
+    "bytes": 1035605192,
+    "sha256": "8b85d8d1b3012b98b153fa7709e807656c44fdccf7ea470f68b02399cd8d7cd5",
+    "source_url": "https://international.download.nvidia.com/Windows/621.47/621.47-desktop-win10-win11-64bit-international-dch-whql.exe",
+    "authenticode": "Valid; NVIDIA Corporation"
+  },
+  "machine_bundle": {
+    "asset": "GPU-UNLOCK-WIN-v0.4.1-machine-bundle.zip",
+    "bytes": 73302816,
+    "sha256": "409b9c6a7506a4bda074f4afe613cd13dd373a049eb8bd79572807f2d7e8fe89",
+    "readme": "README-RELEASE.md",
+    "checksum_manifest": "SHA256SUMS.txt",
+    "contents": [
+      {
+        "path": "efi/HEADLESS.EFI",
+        "bytes": 40960,
+        "sha256": "8d7e996f79e4ed181ed140dfb52aa73daa68e871ef72af3cfc9220f2546018fa"
+      },
+      {
+        "path": "efi/UNLOCK-HEADLESS.EFI",
+        "bytes": 68096,
+        "sha256": "c78e3ef5b539f64d02b9c9f4964b74efe077c3f7cc29f42fbda05131590fb100"
+      },
+      {
+        "path": "firmware/assets.json",
+        "bytes": 626,
+        "sha256": "644849b375f7c37f0a46118aac1d55c8c1428b0c29cc017fcaa94b462cc924b0"
+      },
+      {
+        "path": "firmware/booter_load_ga102.bin",
+        "bytes": 61256,
+        "sha256": "056cbc064a888f80717726c54d7f64fcd68044d123870c95a74f37f4975dcaa4"
+      },
+      {
+        "path": "firmware/gsp_boot_desc_ga102.bin",
+        "bytes": 84,
+        "sha256": "cc5a3fc1f4c47f2fe107b1b68f0176d8a448e6dec84b575e5560ccef5262bf15"
+      },
+      {
+        "path": "firmware/gsp_boot_ga102.bin",
+        "bytes": 24576,
+        "sha256": "3df651acb174fd5f5561a1996965b192f50c5d763168446ed0d4ead19d895768"
+      },
+      {
+        "path": "firmware/gsp_ga10x.bin",
+        "bytes": 84277400,
+        "sha256": "572373620a37418f24dc16b5031c39338778c3257e48e8408de9a57291b24f3a"
+      },
+      {
+        "path": "firmware/v67-ga102-610.43.03.bin",
+        "bytes": 64000,
+        "sha256": "2a0aa1f86d0b6afff5214d641d87d46dc98ef06ed908ff05d0ddbad5ffb7e197"
+      },
+      {
+        "path": "LICENSE",
+        "bytes": 18431,
+        "sha256": "189b1af95d661151e054cea10c91b3d754e4de4d3fecfb074c1fb29476f7167b"
+      },
+      {
+        "path": "LICENSES/CMP40HX-MIT.txt",
+        "bytes": 1079,
+        "sha256": "3d9eb567abded21047833b5a0b5acf827c504d15d191e1ca0129672a45f6a6f7"
+      },
+      {
+        "path": "LICENSES/EDK2-BSD-2-Clause-Patent.txt",
+        "bytes": 2732,
+        "sha256": "50ce20c9cfdb0e19ee34fe0a51fc0afe961f743697b068359ab2f862b494df80"
+      },
+      {
+        "path": "LICENSES/NVIDIA-Driver.txt",
+        "bytes": 22653,
+        "sha256": "c692fb14ad4f499c6aee1b9e144e6905148c420e6225b17cb2937366c1e507ad"
+      },
+      {
+        "path": "LICENSES/NVIDIA-MIT.txt",
+        "bytes": 1241,
+        "sha256": "c83f0e32786652a67625fb0770db09ee46fe1ebefba4790600a5ffce52dbde1d"
+      },
+      {
+        "path": "machine/headless-state.json",
+        "bytes": 790,
+        "sha256": "7baf24a8d1d1f09089409386cf31f06e3c8b667ede388223ce2ee336eb62f935"
+      },
+      {
+        "path": "machine/local-config.json",
+        "bytes": 473,
+        "sha256": "7e95298485f540661671dec1e30bde9046970a017e7930ca03a106fc1538c4cb"
+      },
+      {
+        "path": "machine/partition-identifiers.json",
+        "bytes": 3024,
+        "sha256": "619f8d81253162552b20f55357fb788c71c62d259cf8138d697605278dc7fb60"
+      },
+      {
+        "path": "machine/platform-config.h",
+        "bytes": 289,
+        "sha256": "d531a86b9c557d1765e003a8c83bd9b2ec1ced467e2af67842ad8ca0b4be9c8d"
+      },
+      {
+        "path": "manifests/HEADLESS-manifest.json",
+        "bytes": 186371,
+        "sha256": "b774bf5709190c5cf600e04b61d8470af33c13dbd3ab5b9cf3350f8ac624a5da"
+      },
+      {
+        "path": "manifests/UNLOCK-HEADLESS-build-manifest.json",
+        "bytes": 14412,
+        "sha256": "d31d91f3681b9f3680180a578066d9b7539b0dce13d7697defc3dd775b6f3974"
+      },
+      {
+        "path": "prom/RTX3080-10GB-LHR-PROM.BIN",
+        "bytes": 1048576,
+        "sha256": "6e28441e80b3ab2560b4f7cacffb228194a0af44b2a8ed3f2450ed0302c13cc8"
+      },
+      {
+        "path": "README-RELEASE.md",
+        "bytes": 2245,
+        "sha256": "fd9f770e4903999b061b4cc6e5f1be675cccebdb0bfd85c3356b263df65be02e"
+      },
+      {
+        "path": "SHA256SUMS.txt",
+        "bytes": 2050,
+        "sha256": "ea8cee1d9519ac88d5f0f0615886c196edb9b6ed6d4c6409e046f0d8f2d15cca"
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "bytes": 3664,
+        "sha256": "012a33a68f4477bbb53bf4c036c1290360707947a385ab7cb73a5c6544e58d27"
+      }
+    ]
+  },
+  "checksum_asset": "SHA256SUMS.txt",
+  "artifact_asset": "v0.4.1-artifacts.json",
+  "machine": "Gigabyte Z590 UD AC BIOS F11b / Intel i9-11900K / Gigabyte RTX 3080 10 GB LHR (10de:2216, 1458:403f) / dedicated ESP Z:",
+  "publication_note": "Machine-local EFI builds, partition identifiers and machine configuration are published by explicit repository-owner decision for this release. Backups are not included.",
+  "nvidia_note": "NVIDIA firmware, GPU PROM and driver files remain subject to their applicable NVIDIA license terms."
+}

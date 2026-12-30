@@ -1,7 +1,7 @@
 {
   "project": "Windows GPU UNLOCK",
   "format": 1,
-  "note": "Public v0.4.0 source inventory; firmware, private captures, machine-specific rollback archives, machine configuration and generated headless builds excluded.",
+  "note": "Public v0.4.1 source inventory; attached binary and machine release assets are described in release/v0.4.1-artifacts.json. Machine-specific backups are excluded.",
   "files": [
     {
       "path": ".gitattributes",
@@ -50,18 +50,18 @@
     },
     {
       "path": "README.md",
-      "bytes": 31396,
-      "sha256": "b47635251fd6591f030382114c89abedc51b3eb5ba655567cde200ef61aaaf72"
+      "bytes": 32392,
+      "sha256": "68c4be5c34bce8511aa8bf1f89a1e881435811d9271251cdafdbf98e5d33d98e"
     },
     {
       "path": "RELEASE-NOTES.md",
-      "bytes": 3457,
-      "sha256": "24963ccf8eef7c95ceb8c0ebcb199c7a0d03882f7602e64b6c10f2eb063af0d6"
+      "bytes": 4523,
+      "sha256": "70fca61884f23b310e82f4d1cc0fc37545ebed5c9d4c0dd3580ead84192a7560"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "bytes": 3373,
-      "sha256": "6a12ac0a067fee24f6611d373985ca20d48f1f942084d00a770830a4044f87c0"
+      "bytes": 3664,
+      "sha256": "012a33a68f4477bbb53bf4c036c1290360707947a385ab7cb73a5c6544e58d27"
     },
     {
       "path": "benchmark/build.ps1",
@@ -3485,8 +3485,8 @@
     },
     {
       "path": "docs/ASSETS.md",
-      "bytes": 2336,
-      "sha256": "8428125d116def901b98742218617d1e82b87c0cfac8aa836e19267907a70563"
+      "bytes": 2669,
+      "sha256": "a6e7b587dbf48c705b782a04b4428ad8cfa948f49c571915d08502deed7b7e1c"
     },
     {
       "path": "docs/B450-PRO4-3090TI-EVIDENCE.md",
@@ -3535,8 +3535,8 @@
     },
     {
       "path": "docs/COMPATIBILITY.md",
-      "bytes": 22262,
-      "sha256": "74a73bef46808ac37eaa2de1d90f3007aadbc45559cabe77e135eb4a49c9de1f"
+      "bytes": 22246,
+      "sha256": "a3f99c16d0d3c2869b51d500a2c9858fda436227fdd8987f69c0f19c091d5480"
     },
     {
       "path": "docs/CONFIRMED-SETUPS.md",
@@ -3570,8 +3570,8 @@
     },
     {
       "path": "docs/ENTRYPOINT-PLAN.md",
-      "bytes": 5599,
-      "sha256": "8a5c6d6c142347fe6800b9aaa943818b7666079e5b2a852fcc9aafa3bc104a9a"
+      "bytes": 5726,
+      "sha256": "d2f735f7683cd9c7d7cbb011dca728bba9edba66965126ffd527bd5e3ee627f3"
     },
     {
       "path": "docs/EVIDENCE-REPORT.md",
@@ -3600,18 +3600,18 @@
     },
     {
       "path": "docs/HEADLESS-USB.md",
-      "bytes": 8890,
-      "sha256": "0606e0a0702e838db3d50432dd3d2cc4dffbf3d0e3a6ec605b8729da9be07efd"
+      "bytes": 8938,
+      "sha256": "663960dba96f8188abf6a1e093f80c7f8d9d2d9e2f9a3a68298d0dde24d2c69b"
     },
     {
       "path": "docs/HEADLESS.md",
-      "bytes": 8794,
-      "sha256": "3c3133a655cf609b1a6983c1f386be2c5a0803584ba16860cdd7b9f0f60f2d95"
+      "bytes": 8899,
+      "sha256": "203e726a3fbedf22a02171791ea3c7346827bfac20c1d414ba8b4331f38d8faf"
     },
     {
       "path": "docs/INTERNAL-BOOT.md",
-      "bytes": 6564,
-      "sha256": "38e2b35782a53df348839a8a2ec52eddff7499baab43ba7449f5f220bca3e37b"
+      "bytes": 6665,
+      "sha256": "13ab2c87ca40c79f16cb4a1cdd97094118b4c2560b7505a51834b02a563cdcb0"
     },
     {
       "path": "docs/ISSUE-AUDIT.md",
@@ -3705,8 +3705,8 @@
     },
     {
       "path": "docs/Z590-UD-AC-3080LHR.md",
-      "bytes": 10241,
-      "sha256": "b26a5054dcf5b8a52a92a98f02c90464ae127cfc3718715225c5346cce91c0ed"
+      "bytes": 10529,
+      "sha256": "c0a42ad976df1ddf5262ed4f1670581562cd498575327501ed840795afdf45ca"
     },
     {
       "path": "docs/ZOTAC-GA106-CAPTURE.md",
@@ -4807,6 +4807,16 @@
       "path": "release/provenance.json",
       "bytes": 8857,
       "sha256": "3d0a8a201045acc820c68f52c7a7cd8dd9bc58370af48ba9379d450d2826691b"
+    },
+    {
+      "path": "release/v0.4.1-artifacts.json",
+      "bytes": 5322,
+      "sha256": "5c1026a2845c0a9e8ec74e36f9ff054102823953009a78adb436a3d9b164ade9"
+    },
+    {
+      "path": "release/v0.4.1/README-RELEASE.md",
+      "bytes": 2245,
+      "sha256": "fd9f770e4903999b061b4cc6e5f1be675cccebdb0bfd85c3356b263df65be02e"
     },
     {
       "path": "research/amd-retained/README.md",
@@ -6209,5 +6219,5 @@
       "sha256": "012e0dbbf406818182a88828ae9be86ea09f55ee8091fe19ddc56e44cd65e328"
     }
   ],
-  "release": "v0.4.0"
+  "release": "v0.4.1"
 }

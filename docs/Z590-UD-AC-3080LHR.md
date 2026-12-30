@@ -10,7 +10,7 @@ machine described below.
 | Item | Value |
 |---|---|
 | Status | Owner-confirmed manual and automatic hardware validation, 2026-12-30 |
-| Release | v0.4.0 source-only pre-release |
+| Release | v0.4.1 full release |
 | Profile | `z590-ud-ac-3080lhr` (internal headless, non-aggregate console) |
 | Build metadata | `HardwareTested=true` in the Z590 wrapper/child manifests and local state; only this exact profile carries that flag |
 | Boot mode | `automatic` — `GPU Headless UNLOCK` first, `Windows Boot Manager` second |
@@ -105,6 +105,11 @@ The hash-bound manifest is
 and git-ignored. The parent wrapper implements the console and handoff around
 the child; always verify the pair against the manifest rather than copying
 binaries from another machine.
+
+The v0.4.1 release machine bundle includes this installed EFI pair and its
+manifests, the machine-local configuration and state, the partition identifiers,
+the five firmware assets and the RTX 3080 GPU PROM. The NVIDIA 621.47 driver
+installer is a separate release asset. Backups are not included.
 
 ## 4. Recorded hardware validation
 

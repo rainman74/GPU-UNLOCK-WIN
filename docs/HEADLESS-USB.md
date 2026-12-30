@@ -128,7 +128,7 @@ Stick layout:
 |---|---|
 | `EFI\BOOT\BOOTX64.EFI` | headless wrapper (removable-media boot path) |
 | `EFI\WindowsGPUUnlock\UNLOCK-HEADLESS.EFI` | child, loaded only if its SHA256 matches |
-| `RTX3090-UNLOCK\ASSETS\` | the five local firmware assets (never redistribute) |
+| `RTX3090-UNLOCK\ASSETS\` | the five firmware assets (included in the v0.4.1 release assets; verify hashes and license notices) |
 | `RTX3090-UNLOCK\HLSnnnnnn.TXT`, `AUTOnnnnnn\REPORT.TXT` | per-boot logs |
 
 ## Use

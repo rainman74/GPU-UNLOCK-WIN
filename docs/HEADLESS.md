@@ -9,7 +9,7 @@ before release and none afterward; the automatic child completed one guarded
 transaction and Windows display recovery was observed.
 [Evidence](../evidence/headless-handoff/README.md).
 
-The current v0.4.0 source-only pre-release also contains the validated Gigabyte
+The current v0.4.1 full release also contains the validated Gigabyte
 Z590 UD AC / RTX 3080 10 GB LHR target. For that exact machine use the
 [Z590 installation section](../README.md#2-rtx-3080--gigabyte-z590--complete-installation)
 and the [machine record](Z590-UD-AC-3080LHR.md). The B650M evidence and limits
@@ -35,9 +35,11 @@ B660M/3090 Ti internal profiles and the validated Z590 target. Pass the exact
 - Separate existing GPT FAT32 EFI System Partition (ESP), at least **1 GiB**,
   with a drive letter such as U:. Keep the original Windows ESP and recovery
   partition. Never delete the existing 100 MiB Windows ESP to make room.
-- Python 3.9+, clang/lld-link 20.1.8, repository-pinned dependencies, and the five
-  locally obtained [assets](ASSETS.md). Firmware/PROM/BIOS images, drivers and
-  private partition-specific EFI binaries are not bundled.
+- Python 3.9+, clang/lld-link 20.1.8, repository-pinned dependencies, and the
+  five [firmware assets](ASSETS.md). The v0.4.1 release assets include the
+  validated firmware files, the RTX 3080 GPU PROM image, the NVIDIA 621.47
+  driver installer and the machine-local EFI/configuration files; the Git
+  source tree does not track them.
 - MSVC/Windows SDK and private fixtures if running the host integration tests.
 
 The scripts do not create, shrink, delete or format partitions. Prepare storage
@@ -57,11 +59,11 @@ The Windows ESP GUID is the GUID of the current system EFI partition containing
 
 ## Configure and build
 
-Extract the [v0.4.0 source ZIP](https://github.com/rainman74/GPU-UNLOCK-WIN/releases/tag/v0.4.0)
+Extract the [v0.4.1 source ZIP](https://github.com/rainman74/GPU-UNLOCK-WIN/releases/tag/v0.4.1)
 or clone the tagged release:
 
 ```powershell
-git clone --branch v0.4.0 --depth 1 https://github.com/rainman74/GPU-UNLOCK-WIN.git
+git clone --branch v0.4.1 --depth 1 https://github.com/rainman74/GPU-UNLOCK-WIN.git
 cd GPU-UNLOCK-WIN
 ```
 
@@ -141,7 +143,7 @@ Only after personally confirming the F8 headless trial, run:
 This changes firmware priority to headless first and Windows Boot Manager second,
 and sets Fast Startup off. Registering the test entry alone does neither.
 It does not reboot. Do not treat host test success as confirmation of your F8 trial.
-Publishing v0.4.0 does not promote the research PC's current boot settings.
+Publishing v0.4.1 does not promote the research PC's current boot settings.
 
 ## Recovery
 

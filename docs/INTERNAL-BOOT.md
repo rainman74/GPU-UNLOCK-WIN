@@ -59,8 +59,10 @@ cd Windows-GPU-UNLOCK
 .\internal-boot\Build.ps1 -Clang 'C:\TOOLS\LLVM20\bin\clang.exe' -LldLink 'C:\TOOLS\LLVM20\bin\lld-link.exe'
 ```
 
-Do not publish `local-config.json`, `boot/platform-config.h`, generated headers,
-installation state, raw firmware/PROM or BIOS files. Firmware is not redistributed.
+For your own machine, do not publish `local-config.json`, `boot/platform-config.h`,
+generated headers, installation state, raw firmware/PROM or BIOS files to issue
+trackers. The v0.4.1 release publishes the validated Z590 machine's files by
+explicit owner decision.
 
 ## Stage, then register a manual test
 

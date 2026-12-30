@@ -1,10 +1,12 @@
 # Windows GPU UNLOCK — release notes
 
-## v0.4.0 source-only pre-release — validated Z590 / RTX 3080 state (2026-12-30)
+## v0.4.1 — validated Z590 / RTX 3080 full release (2026-12-30)
 
-This is the next source-only pre-release after upstream v0.3.1 and the first
-tagged release in this fork. The exact installation procedure is in the
-[README](README.md); hardware, package hashes, validation logs and recovery
+This is the next release after upstream v0.3.1 and the first normal
+(non-pre-release) release in this fork. It contains the validated Z590 /
+RTX 3080 source state and publishes the machine-specific binaries, NVIDIA
+inputs and configuration as release assets. The exact installation procedure is
+in [README](README.md); hardware, package hashes, validation logs and recovery
 notes are in the [Z590 / RTX 3080 machine record](docs/Z590-UD-AC-3080LHR.md).
 
 - Added the reviewed `z590-ud-ac-3080lhr` profile for the Gigabyte Z590 UD AC
@@ -20,13 +22,28 @@ notes are in the [Z590 / RTX 3080 machine record](docs/Z590-UD-AC-3080LHR.md).
 - Measured DSpark decode at 56 Tok/s stock and a 68.84 Tok/s mean across four
   warm runs (+22.9 %). Prefill remained too variable for a gain claim;
   long-term stability, sleep/hibernate and game/ComfyUI gains remain unverified.
-- Refreshed the public source inventory as `SOURCE-MANIFEST.json` for v0.4.0.
+- Refreshed the public source inventory as `SOURCE-MANIFEST.json` for v0.4.1.
 
-This is a source-only pre-release. It does not include NVIDIA firmware,
-PROM/BIOS images, drivers, CUDA DLLs, machine-local EFI builds, raw boot logs,
-partition identifiers, machine configuration or machine-specific backups. The
-profile is tied to the exact validated machine and is not universal RTX 3080
-support.
+### Release assets
+
+- [621.47-desktop-win10-win11-64bit-international-dch-whql.exe](https://international.download.nvidia.com/Windows/621.47/621.47-desktop-win10-win11-64bit-international-dch-whql.exe):
+  official NVIDIA GeForce driver installer 621.47 for Windows 10/11 x64.
+  SHA-256: `8B85D8D1B3012B98B153FA7709E807656C44FDCCF7EA470F68B02399CD8D7CD5`.
+- `GPU-UNLOCK-WIN-v0.4.1-machine-bundle.zip`: the five validated NVIDIA GA102
+  firmware files, the RTX 3080 10 GB LHR GPU PROM image, the local wrapper/child
+  EFI pair, their manifests, partition identifiers, machine configuration and
+  license notices. Backups are not included.
+- `SHA256SUMS.txt`: SHA-256 hashes for the release assets.
+- [release/v0.4.1-artifacts.json](release/v0.4.1-artifacts.json): machine-readable
+  asset list with sizes, hashes and provenance.
+
+The release is published at
+[GitHub release v0.4.1](https://github.com/rainman74/GPU-UNLOCK-WIN/releases/tag/v0.4.1).
+
+The machine-specific EFI, configuration and identifiers are published for this
+exact validated system by explicit owner decision. They are not transferable to
+another card or motherboard. This is a normal full release, but the software
+remains exact-machine work and is not universal RTX 3080 support.
 
 ## v0.1.0 — RTX 3090 Windows case study (historical)
 

@@ -1,6 +1,6 @@
 # Windows GPU UNLOCK
 
-**Current source-only pre-release: [v0.4.0](RELEASE-NOTES.md).**
+**Current release: [v0.4.1](RELEASE-NOTES.md) — normal full release with attached NVIDIA driver, firmware, GPU PROM and machine artifacts.**
 
 UEFI-based GPU unlock with a direct Windows handoff for exact, validated RTX
 systems. This fork's active target is the **Gigabyte Z590 UD AC / RTX 3080
@@ -43,6 +43,7 @@ systems. This fork's active target is the **Gigabyte Z590 UD AC / RTX 3080
 | End-to-end benchmark | Owner-reported DSpark decode **56 -> 68.84 Tok/s** (mean of four warm runs; **+22.9 %**), prefill highly variable, drafter hits unchanged at 88/261 |
 | Build metadata | `HardwareTested=true` in the Z590 child/wrapper manifests and state; only this exact profile carries that flag |
 | Automatic boot | Order configured as `GPU Headless UNLOCK` first, Windows Boot Manager second; Fast Startup off. Three automatic cold boots passed: `HLS000002`/`AUTO000002` and `HLS000003`/`AUTO000003` consecutively, then `HLS000004`/`AUTO000004` with the final installed package |
+| Release artifacts | v0.4.1 attaches the official NVIDIA 621.47 Windows driver installer and a machine bundle containing the five firmware assets, RTX 3080 PROM, local EFI pair, manifests, partition identifiers and machine configuration; backups are not included |
 
 The visible headless text is intentionally short. It has **no Esc window, no
 keyboard timeout and no confirmation prompt**. A successful run looks like this:
@@ -85,9 +86,10 @@ string was intentionally left unchanged.
   Git; `tools\pinned-probe\00-get-llvm.cmd` downloads and verifies it into the
   git-ignored `.cache\llvm\toolchain-20.1.8`. The local `.cache` is only a build
   cache, not a repository artifact.
-- Five locally obtained NVIDIA GA102 firmware assets. They are **not** bundled
-  in this repository. Their exact names, sizes and SHA-256 values are in
-  `unlock/assets.json`; see [Prepare the firmware assets](docs/ASSETS.md).
+- Five NVIDIA GA102 firmware assets. The v0.4.1 release includes the validated
+  copies in its machine bundle; the Git source tree does not track them. Their
+  exact names, sizes and SHA-256 values are in `unlock/assets.json`; see
+  [Prepare the firmware assets](docs/ASSETS.md).
   - `booter_load_ga102.bin`
   - `v67-ga102-610.43.03.bin`
   - `gsp_ga10x.bin`
@@ -100,7 +102,9 @@ string was intentionally left unchanged.
 
 This is the full workflow used for the validated machine. Run an elevated
 PowerShell from the repository root. Replace `Z` if your dedicated ESP uses a
-different letter; keep the Windows ESP GUID local and do not publish it.
+different letter. Do not publish your own Windows ESP GUID or disk identifiers
+unless you deliberately release a machine bundle; v0.4.1 publishes this
+validated machine's identifiers in its machine bundle by owner decision.
 The exact hardware evidence, build hashes and run records are in the
 [Z590 / RTX 3080 validated machine record](docs/Z590-UD-AC-3080LHR.md).
 
@@ -160,7 +164,9 @@ Turn Fast Startup off when the automatic route will be used:
 
 Put the five firmware files in `.\assets\` and confirm their hashes against
 `unlock/assets.json`. The wrapper and child verify every asset before release.
-Firmware assets and raw PROM dumps must not be committed or attached to issues.
+Firmware assets and raw PROM dumps must not be committed to Git or attached to
+issue trackers. The v0.4.1 release publishes this machine's validated copies as
+release assets.
 
 The toolchain used for this port is LLVM 20.1.8. It is deliberately **not**
 versioned with the repository. Obtain it with the pinned helper (or provide
@@ -511,8 +517,10 @@ supervise the test.
 4. The successful supervised boot, display recovery, logs and before/after
    measurements are the hardware evidence for your local profile. Report them
    through the [contributing guide](docs/CONTRIBUTING.md) with
-   `profile.json`, the boot log and measurements. Never upload the PROM, firmware
-   assets, raw captures or private partition/configuration data.
+   `profile.json`, the boot log and measurements. For your own machine, never
+   upload the PROM, firmware assets, raw captures or private
+   partition/configuration data to issue trackers; the v0.4.1 machine bundle is
+   an explicit owner release decision.
 
 A local profile remains local. It is not added to `machine-profile.h`,
 `proven.json` or the compatibility table without a separate review. The
@@ -599,9 +607,9 @@ Known boundaries:
   hardware evidence and profile pinning apply.
 - The automatic metadata text means the exact Z590 profile has owner-confirmed
   validation; it does not widen the hardware support envelope.
-- Firmware assets, raw PROM/BIOS images and private partition-specific EFI
-  files are not generally redistributed in this source tree. Machine-specific
-  rollback archives must not be used on another computer.
+- The Git source tree does not track NVIDIA firmware, the GPU PROM/BIOS image,
+  or the machine-local EFI and configuration files. v0.4.1 publishes them as
+  release assets for this exact machine; do not use them on another computer.
 - Long-term stability, games/ComfyUI gains, more than the two recorded
   automatic cold boots, and sleep/hibernate are not established by the
   measurements above.
@@ -643,7 +651,8 @@ python -I .\tools\collect_compatibility.py
 It prints hardware/driver information and does not change settings or upload
 anything. A normal result can be `not-assessed` / `can_unlock: false`. Remove
 personal details, raw firmware, PROM dumps and private fixtures before
-sharing.
+sharing in issues. The v0.4.1 release machine bundle is an explicit owner
+decision to publish the validated machine's files.
 
 ## 9. License and attribution
 
@@ -652,5 +661,7 @@ components retain their licenses. Based on
 [rough2515-hub/rtx3080-unlock-public](https://github.com/rough2515-hub/rtx3080-unlock-public/tree/a08254d269af30ace9e57237abd3d8e6c261e8f5)
 and [Zagitta/gpu-unlock](https://github.com/Zagitta/gpu-unlock/tree/0ebdb1c6308b6a2072be5bf04513472942541956).
 Preserve [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
-Detailed history remains in the Git commit log. NVIDIA firmware, PROM/BIOS
-images, drivers and CUDA DLLs are not redistributed in this source release.
+Detailed history remains in the Git commit log. The v0.4.1 GitHub release
+attaches NVIDIA firmware, the GPU PROM/BIOS image, the NVIDIA 621.47 Windows
+driver installer and the machine-local EFI/configuration files under their
+applicable license notices.
