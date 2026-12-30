@@ -50,8 +50,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 32392,
-      "sha256": "68c4be5c34bce8511aa8bf1f89a1e881435811d9271251cdafdbf98e5d33d98e"
+      "bytes": 14810,
+      "sha256": "92c5e6675d2f98380ebf791a89c16e4d9842ba8d2d1664338876ced0057eca40"
     },
     {
       "path": "RELEASE-NOTES.md",
@@ -3605,8 +3605,8 @@
     },
     {
       "path": "docs/HEADLESS.md",
-      "bytes": 8899,
-      "sha256": "203e726a3fbedf22a02171791ea3c7346827bfac20c1d414ba8b4331f38d8faf"
+      "bytes": 8841,
+      "sha256": "c3a51e3f3643501d7bc36e9ab18320092f6c6119c25b2892dbff2ec6d093f095"
     },
     {
       "path": "docs/INTERNAL-BOOT.md",
@@ -3705,8 +3705,8 @@
     },
     {
       "path": "docs/Z590-UD-AC-3080LHR.md",
-      "bytes": 10529,
-      "sha256": "c0a42ad976df1ddf5262ed4f1670581562cd498575327501ed840795afdf45ca"
+      "bytes": 10463,
+      "sha256": "47a71b641d43a4a02cdee9281e9c2187b9654511c713b36ffb1e0c216caf35f2"
     },
     {
       "path": "docs/ZOTAC-GA106-CAPTURE.md",
@@ -5630,8 +5630,8 @@
     },
     {
       "path": "research/rtx3080/README.md",
-      "bytes": 9637,
-      "sha256": "051a0cb5ba6e5df2fb11feeeb6db006d995f23c051e3b144a98a4b4821d0b2c8"
+      "bytes": 9628,
+      "sha256": "6f282788021f283d3eec546883b61e1e963f38e4aa0f4450292b7f728f8f0874"
     },
     {
       "path": "research/rtx3080/SUPPORT-REVIEW.md",

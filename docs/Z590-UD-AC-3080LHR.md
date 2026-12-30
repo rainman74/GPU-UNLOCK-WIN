@@ -1,11 +1,10 @@
 # Gigabyte Z590 UD AC / RTX 3080 10 GB LHR — validated machine record
 
 This page records the exact hardware, profile, installed package, validation runs
-and known limits for the active Z590 target of this fork. It is not a general
-installation guide: follow the
-[Z590 installation steps in the README](../README.md#2-rtx-3080--gigabyte-z590--complete-installation)
-for preparation, build, staging and recovery. The profile applies only to the
-machine described below.
+and known limits for the Z590 target. It is not a general installation guide:
+use the [internal headless guide](HEADLESS.md) for generic preparation, build,
+staging and recovery, and the [general README](../README.md) for the available
+routes. The profile applies only to the machine described below.
 
 | Item | Value |
 |---|---|
@@ -71,8 +70,8 @@ python -I .\internal-boot\unlock\tests\test_hardware_profiles.py $clang
 ```
 
 The package build validates the PE images and ends with `hardware tested` for
-this exact profile. The complete preparation, staging and first-boot procedure
-is in [README section 2](../README.md#2-rtx-3080--gigabyte-z590--complete-installation).
+this exact profile. The complete generic preparation, staging and first-boot
+procedure is in the [internal headless guide](HEADLESS.md).
 
 Stage a separate test entry and perform the first supervised cold boot:
 
@@ -169,7 +168,7 @@ clock settings for stock and unlocked runs.
 
 The workload's acceptance path stayed consistent, and the driver was not
 replaced. The full measurement protocol and limits are in the
-[README measurement guide](../README.md#5-measurement-guide) and
+[README measurement guide](../README.md#measurement) and
 [Benchmark and result limits](BENCHMARK.md). The ordinary RTX 3080 benchmark
 under `benchmark/rtx3080/` is pinned to a different machine and is not a
 measurement of this Z590 card.
@@ -210,7 +209,7 @@ measurement of this Z590 card.
 
 ## 8. References
 
-- [Project README and complete installation guide](../README.md)
+- [Project README and route overview](../README.md)
 - [Compatibility and existing profiles](COMPATIBILITY.md)
 - [Internal headless route](HEADLESS.md)
 - [Build and validation](BUILD.md)

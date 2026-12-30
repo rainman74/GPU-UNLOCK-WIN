@@ -11,9 +11,9 @@ transaction and Windows display recovery was observed.
 
 The current v0.4.1 full release also contains the validated Gigabyte
 Z590 UD AC / RTX 3080 10 GB LHR target. For that exact machine use the
-[Z590 installation section](../README.md#2-rtx-3080--gigabyte-z590--complete-installation)
-and the [machine record](Z590-UD-AC-3080LHR.md). The B650M evidence and limits
-below remain specific to that original system.
+[Z590 machine record](Z590-UD-AC-3080LHR.md) and the build/stage procedure
+below. The B650M evidence and limits below remain specific to that original
+system.
 
 The CPU was a Ryzen 7 7800X3D, which contains an iGPU. No active AMD GOP was used.
 This does not verify CPUs without an iGPU or other systems.
