@@ -29,7 +29,7 @@ It provides an end-to-end management toolkit for hardware auditing, safety pre-f
   - [CLI Action Examples](#cli-action-examples)
 - [6. Diagnostic Dumps & Hardware Captures](#6-diagnostic-dumps--hardware-captures)
 - [7. Companion Helper Scripts](#7-companion-helper-scripts)
-  - [Check-Assets.ps1 (Firmware Integrity & Import)](#check-assetsps1-firmware-integrity--import)
+  - [Check-Assets.ps1 (Firmware Integrity & Import)](#check-assetsps1-firmware-integrity-download--import)
   - [generate_captures.py (Synthetic EFI Captures)](#generate_capturespy-synthetic-efi-captures)
 - [8. Recommended End-to-End Walkthrough](#8-recommended-end-to-end-walkthrough)
 - [9. Troubleshooting & FAQ](#9-troubleshooting--faq)
