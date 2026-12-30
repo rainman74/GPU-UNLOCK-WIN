@@ -3,6 +3,7 @@
 #include "ga10x-family.h"
 
 extern const GU_GA10X_GPU_POLICY GuGa10xPolicyGa102Rtx3080Lhr;
+extern const GU_GA10X_GPU_POLICY GuGa10xPolicyGa102Rtx3080;
 extern const GU_GA10X_GPU_POLICY GuGa10xPolicyGa102Rtx3090Fe;
 extern const GU_GA10X_GPU_POLICY GuGa10xPolicyGa102Rtx3090Ti;
 extern const GU_GA10X_GPU_POLICY GuGa10xPolicyGa104Rtx3070Ti;

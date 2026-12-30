@@ -20,6 +20,17 @@ const GU_GA10X_GPU_POLICY GuGa10xPolicyGa102Rtx3090Fe = {
   GU_GA10X_POLICY_CLASS_REVISION
 };
 
+/* MSI RTX 3080 10GB (10de:2206 / 1462:3890) from the external Windows report.
+ * This identity is catalog evidence only; no platform binding is defined. */
+const GU_GA10X_GPU_POLICY GuGa10xPolicyGa102Rtx3080 = {
+  "GA102-RTX3080-10GB",
+  GU_GA10X_POLICY_GA102_3080_FAMILY,
+  GU_GA10X_POLICY_GA102_3080_DEVICE,
+  GU_GA10X_POLICY_GA102_3080_CHIP,
+  GU_GA10X_POLICY_GA102_3080_MEMORY,
+  GU_GA10X_POLICY_CLASS_REVISION
+};
+
 const GU_GA10X_GPU_POLICY GuGa10xPolicyGa102Rtx3090Ti = {
   "GA102-RTX3090-TI",
   GU_GA10X_POLICY_GA102_3090TI_FAMILY,
@@ -106,6 +117,7 @@ const GU_GA10X_GPU_POLICY GuGa10xPolicyGa107Rtx3050_6GB = {
 
 const GU_GA10X_GPU_POLICY *const GuGa10xPolicyCatalog[] = {
   &GuGa10xPolicyGa102Rtx3080Lhr,
+  &GuGa10xPolicyGa102Rtx3080,
   &GuGa10xPolicyGa102Rtx3090Fe,
   &GuGa10xPolicyGa102Rtx3090Ti,
   &GuGa10xPolicyGa104Rtx3070Ti,

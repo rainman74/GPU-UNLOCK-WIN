@@ -60,6 +60,10 @@ The immutable GPU-policy catalog is defined in
 device ID. It includes diagnostic policies for the GA103 RTX 3060 Ti, the
 GA106 RTX 3050 8 GB IDs `2507`/`2508` and the GA107 RTX 3050 8 GB/6 GB IDs
 `2582`/`2584`, based on the shared-GA10x reports in the Linux research project.
+It also records a diagnostic GA102 RTX 3080 10 GB policy for the MSI
+`10de:2206` / `1462:3890` identity described by the external Windows report.
+That report is evidence for the GPU identity and one machine, not a pinned
+platform profile; no 2206 binding or write path is enabled here.
 These are not card/platform bindings and do not establish Windows write support.
 
 The selector has no UEFI calls and is not yet linked into the build or runtime.

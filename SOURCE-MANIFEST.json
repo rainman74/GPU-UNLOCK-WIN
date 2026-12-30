@@ -3590,8 +3590,8 @@
     },
     {
       "path": "docs/GPU-FAMILIES.md",
-      "bytes": 7130,
-      "sha256": "76f0c2c67c53c3d41f325238e3bba820edf433d6aeb8c27ee564bd937037741e"
+      "bytes": 7416,
+      "sha256": "bc53590295b3693e10a3f2e902351fb9ab1c643f6e5d64e86a079fa87ae9679e"
     },
     {
       "path": "docs/GUIDE.md",
@@ -4480,8 +4480,8 @@
     },
     {
       "path": "internal-boot/unlock/ga10x-family-policies.c",
-      "bytes": 4104,
-      "sha256": "4eb91c55e7c81f7afd5468e62960cfc6ba9b868cd9cdcba96f1476ec6d8f2572"
+      "bytes": 4554,
+      "sha256": "5089f2a142f6a83419e759f1742bec2c95f617ffeaa0c48371e3c850697ccbe9"
     },
     {
       "path": "internal-boot/unlock/ga10x-family-profile.h",
@@ -4490,8 +4490,8 @@
     },
     {
       "path": "internal-boot/unlock/ga10x-family-table.h",
-      "bytes": 1590,
-      "sha256": "a257df39ce2b1d8e07773499dd449e454b605b2a1b881b670e01b595b9766f51"
+      "bytes": 1650,
+      "sha256": "7f82dadd08f8931fdf67fbb68012b2cd08864ffe72dd6927eb73315f8ed660da"
     },
     {
       "path": "internal-boot/unlock/ga10x-family-z590.c",
@@ -4505,8 +4505,8 @@
     },
     {
       "path": "internal-boot/unlock/ga10x-family.h",
-      "bytes": 6894,
-      "sha256": "93566c428275d054f3a3b76501faac8b23c5bdb2553920eeb7d11e2eb8ac83ae"
+      "bytes": 7118,
+      "sha256": "e4ed073267558b5f0614ee8eb13e3ae6d5579e0a24ecb5d47b182074a45cd272"
     },
     {
       "path": "internal-boot/unlock/gpu-family.h",
