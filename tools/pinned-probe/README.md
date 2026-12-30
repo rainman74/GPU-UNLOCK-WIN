@@ -53,32 +53,34 @@ settings. `02-build-probe.cmd` finds the cached toolchain automatically.
 different existing install. `-Python` selects a Python executable not named `python`
 in PATH. `01-status.cmd` reports what was found.
 
-## Reviewed read-only identities
+## Read-only capture identities
 
-This branch adds the RTX 3080 10 GB LHR device identity `0x221610de` (for example the
-Gigabyte card with subsystem `1458:403f`) to the **exact-pinned** read-only capture
-allowlist. The probe still requires the compile-time subsystem pin and an explicit PCI
-bus; it still performs only bounded PCI-config/BAR/PROM/driver-image reads.
+The generic probe admits the desktop GeForce RTX 30 PCI device IDs below for
+bounded read-only capture. The list is defined once in
+`internal-boot/boot/probe-readonly-identities.h`; mobile and engineering-sample
+identities are excluded.
 
-`2216` is deliberately **not** in the unpinned automatic-discovery list. The same is
-true for the other reviewed pinned identities. The reviewed identities are:
-
-| Device ID | Example |
+| GPU family | Desktop device IDs |
 |---|---|
-| `220410de` | RTX 3090 |
-| `220310de` | RTX 3090 Ti |
-| `248710de` | RTX 3060 12 GB (GA104) |
-| `250410de` | RTX 3060 12 GB (GA106) |
-| `248410de` | RTX 3070 |
-| `24c910de` | RTX 3060 Ti |
-| `220a10de` | RTX 3080 12 GB |
-| `221610de` | RTX 3080 10 GB LHR (new in this branch) |
+| GA102 | `2203`, `2204`, `2205`, `2206`, `2207`, `2208`, `220a`, `2216` |
+| GA103 | `2414` |
+| GA104 | `2482`, `2484`, `2486`, `2487`, `2488`, `2489`, `248c`, `248d`, `248e`, `24c7`, `24c8`, `24c9` |
+| GA106 | `2501`, `2503`, `2504`, `2507`, `2508`, `2509`, `2544` |
+| GA107 | `2582`, `2583`, `2584` |
 
-This read-only admission does **not** add a write profile, does not add the GPU to
-`research/profile/proven.json`, and does not make local-profile generation accept it.
-RTX 3060 variants already covered by the reviewed IDs use the same commands on that
-machine; a different RTX 3060 device ID needs a reviewed addition first (run
-`00-status.cmd` there to read the `Device` line).
+Each full ID ends in `10de`; for example, RTX 3050 8 GB GA106 is `250710de`.
+The RTX 3080 10 GB LHR identity `221610de` (for example the Gigabyte card with
+subsystem `1458:403f`) remains **exact-pinned only**: it requires a compile-time
+subsystem pin and an explicit PCI bus and is never available to unpinned
+automatic discovery. The other listed IDs are available to both modes under the
+same bounded PCI-config/BAR/PROM/driver-image read guards.
+
+This read-only admission does **not** add a write profile, change
+`research/profile/proven.json`, or make local-profile generation accept a new
+card. In particular, the RTX 3050 and the other newly listed variants still
+need captures and write-path evidence before they can become write-capable.
+An unknown ID still fails before any MMIO or PROM read. Run `00-status.cmd` on
+the target machine to read its exact `Device` line.
 
 ## Safety and capture procedure
 

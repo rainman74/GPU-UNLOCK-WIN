@@ -11,6 +11,9 @@
 #include "../unlock/sha256.h"
 #include "probe.h"
 #include "probe-pin.h"
+#ifdef GU_PROBE_GENERIC
+#include "probe-readonly-identities.h"
+#endif
 #ifdef GU_PROBE_PARENT_BASELINE
 #include "probe-parent.h"
 #if !defined(GU_PROBE_GENERIC) || !defined(GU_DIAGNOSTIC_ONLY) || !defined(GU_DIAGNOSTIC_PROBE) || defined(GU_FULL_UNLOCK) || defined(GU_EXPERIMENTAL_3090)
@@ -171,29 +174,30 @@ static VOID DumpProm(CAPTURE *c,EFI_FILE_PROTOCOL *root,UINT8 *page) {
 
 #ifdef GU_CHECKED_PROBE
 /* Inventory never implies permission to read another GPU's register map.
- * Generic reads accept the reviewed GA102, GA104 and GA106 identities;
- * named probes pin their own
+ * Generic reads accept the desktop RTX 30 capture allowlist in
+ * probe-readonly-identities.h; named probes pin their own
  * PCI/subsystem and require the same 16 MiB, MEM1/BME0 resource envelope.
  * All allocation/protocol calls finish before the final identity/config recheck. */
 static BOOLEAN ProbeEnvelope(CAPTURE *c,EFI_PCI_IO_PROTOCOL *io,const UINT32 *cfg) {
 #ifdef GU_PROBE_GENERIC
+#define GU_PROBE_MATCH_DEVICE(id) || cfg[0]==(id)
 #ifdef GU_PROBE_EXPECTED_ID
-  /* Exact-pinned read-only research. Reviewed GA10x device identities may be
-   * captured through an explicit compile-time target, including the RTX 3080
-   * 10GB LHR 0x221610de already proven by the B760M profile. This expands
+  /* Exact-pinned read-only research. Any allowlisted desktop RTX 30 identity
+   * may be captured through an explicit compile-time target, including the
+   * RTX 3080 10GB LHR 0x221610de already proven by the B760M profile. This expands
    * read-only capture only: it is not profile, write or local-envelope admission,
    * and the runtime bus/resource/ownership guards below still precede MMIO. */
-  BOOLEAN identity=cfg[0]==0x220410deU || cfg[0]==0x220310deU ||
-    cfg[0]==0x248710deU || cfg[0]==0x250410deU || cfg[0]==0x248410deU ||
-    cfg[0]==0x24c910deU || cfg[0]==0x220a10deU || cfg[0]==0x221610deU;
+  BOOLEAN identity=FALSE
+    GU_GA10X_DESKTOP_READONLY_IDS(GU_PROBE_MATCH_DEVICE)
+    GU_GA10X_DESKTOP_PINNED_ONLY_IDS(GU_PROBE_MATCH_DEVICE);
   /* Additional restriction only: the exact device/subsystem pins still apply. */
   identity=identity && cfg[0]==GU_PROBE_EXPECTED_ID && cfg[11]==GU_PROBE_EXPECTED_SUBSYSTEM;
 #else
-  /* Unpinned generic builds retain the original auto-discovery identity list;
-   * 0x221610de is deliberately available only to exact-pinned captures. */
-  BOOLEAN identity=cfg[0]==0x220410deU || cfg[0]==0x220310deU ||
-    cfg[0]==0x248710deU || cfg[0]==0x250410deU || cfg[0]==0x248410deU || cfg[0]==0x24c910deU || cfg[0]==0x220a10deU;
+  /* Unpinned generic builds auto-discover the shared allowlist; 0x221610de is
+   * deliberately available only to exact-pinned captures. */
+  BOOLEAN identity=FALSE GU_GA10X_DESKTOP_READONLY_IDS(GU_PROBE_MATCH_DEVICE);
 #endif
+#undef GU_PROBE_MATCH_DEVICE
 #else
   BOOLEAN identity=cfg[0]==GU_BOARD_ID && cfg[11]==GU_BOARD_SUBSYSTEM;
 #ifdef GU_BAR0_BASE

@@ -3590,8 +3590,8 @@
     },
     {
       "path": "docs/GPU-FAMILIES.md",
-      "bytes": 4990,
-      "sha256": "71f574ce220b60899e9e424edb5cbac2420a4593d49c54327736ec93744840fd"
+      "bytes": 5688,
+      "sha256": "1de6a094ca230e81ffa09afd0bcc6df9bfbfd4a981610afe0d242ca7f9fdaf90"
     },
     {
       "path": "docs/GUIDE.md",
@@ -4094,9 +4094,14 @@
       "sha256": "4fbd4b0d49dcc2273e74d2d7f9eea501de52848c279fbd4db8727652dde3f3e5"
     },
     {
+      "path": "internal-boot/boot/probe-readonly-identities.h",
+      "bytes": 1464,
+      "sha256": "f800f72219107b91c53bff7fb550357104e23cd2fa854bba94b60a7f9958787f"
+    },
+    {
       "path": "internal-boot/boot/probe.c",
-      "bytes": 24567,
-      "sha256": "b9128ff227c4b74cc38e35d21bfd2bcb83fe80920d60d90b35700545e5afd059"
+      "bytes": 24561,
+      "sha256": "380331ec03a4c0f00ad8ac0f16f6276fdd16a045b77de0f4be8a2db83fd27d4e"
     },
     {
       "path": "internal-boot/boot/probe.h",
@@ -4230,8 +4235,8 @@
     },
     {
       "path": "internal-boot/boot/test_probe_generic.c",
-      "bytes": 18485,
-      "sha256": "d6c1621d89cf79105ad512deb01b9f0dc502001e87ee799b1954c892924fb969"
+      "bytes": 18575,
+      "sha256": "10c4fc9783e6a934edd088543a230ef5761f43cdbbf27369b85803e3a0278272"
     },
     {
       "path": "internal-boot/boot/test_probe_parent.c",
@@ -5230,8 +5235,8 @@
     },
     {
       "path": "research/profile/probe-manifest.ps1",
-      "bytes": 4024,
-      "sha256": "c32d2a48de578aaa502982dbfed4daba28124f762d6cc610d0d7e8294aab5a13"
+      "bytes": 4077,
+      "sha256": "443078e4e27d709b53a21929a92aca7000df8f705262da737d18594fc04a7fcc"
     },
     {
       "path": "research/profile/proven.json",
@@ -5410,8 +5415,8 @@
     },
     {
       "path": "research/profile/test-zotac-probe.ps1",
-      "bytes": 5022,
-      "sha256": "54e0248f5b5f67d02bcd8bd7384a8424a475725acdf8af25061a0a9a0de67394"
+      "bytes": 5019,
+      "sha256": "2625e2d891dd0c5bc3df7433c65bf61d91a87af11aae8880626ca715055a913d"
     },
     {
       "path": "research/profile/test_aggregate_efi.py",
@@ -5705,8 +5710,8 @@
     },
     {
       "path": "tools/pinned-probe/README.md",
-      "bytes": 5038,
-      "sha256": "10899aa1de0a1b6aa0e87c6975732807cf5d7c733de1b28a3fbfce26442cd024"
+      "bytes": 5312,
+      "sha256": "ed130612d4eb0c6154f514fa6ca4a042ced54f3e1e45f2b126dcf3a113efb4f6"
     },
     {
       "path": "tools/pinned-probe/llvm-20.1.8.json",

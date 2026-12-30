@@ -9,6 +9,7 @@ function Get-GuGenericProbeFiles {
    'internal-boot/boot/probe.c','internal-boot/boot/probe-parent.c','internal-boot/unlock/sha256.c',
    'internal-boot/boot/diagnostic.h','internal-boot/boot/media.h','internal-boot/boot/probe.h',
    'internal-boot/boot/probe-parent.h','internal-boot/boot/probe-pin.h',
+   'internal-boot/boot/probe-readonly-identities.h',
    'internal-boot/unlock/machine-profile.h','internal-boot/unlock/gpu-family.h',
    'internal-boot/unlock/firmware-profile.h','internal-boot/unlock/gpu-path.h',
    'research/profile/build-probe.ps1','research/profile/probe-manifest.ps1',
