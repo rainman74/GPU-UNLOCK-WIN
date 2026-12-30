@@ -39,7 +39,7 @@ systems. This fork's active target is the **Gigabyte Z590 UD AC / RTX 3080
 | Unlock result | `FINAL status=0 ... clean=1`, `transaction result=0 ... FLR=1`, selectors SS0 `0x88888888` and SS1 `0x8` |
 | End-to-end benchmark | Owner-reported DSpark decode **56 -> 68.84 Tok/s** (mean of four warm runs; **+22.9 %**), prefill highly variable, drafter hits unchanged at 88/261 |
 | Build metadata | `HardwareTested=true` in the z590 child/wrapper manifests and state; other profiles remain untested |
-| Automatic boot | Order configured as `GPU Headless UNLOCK` first, Windows Boot Manager second; Fast Startup off; the final automatic cold-boot check with the metadata rebuild was still pending when this README was written |
+| Automatic boot | Order configured as `GPU Headless UNLOCK` first, Windows Boot Manager second; Fast Startup off. Two consecutive automatic cold boots passed on 2026-12-30 (logs `HLS000002`/`AUTO000002` and `HLS000003`/`AUTO000003`) |
 
 The visible headless text is intentionally short. It has **no Esc window, no
 keyboard timeout and no confirmation prompt**. A successful run looks like this:
@@ -77,8 +77,8 @@ string was intentionally left unchanged.
   profiles remain untested.
 - Added the RTX 3080 10 GB LHR `2216` identity to the pinned **read-only**
   probe allowlist. This does not add generic write admission.
-- Enabled the automatic headless-first order on the validation machine and
-  recorded the final automatic cold-boot check as the remaining gate.
+- Enabled the automatic headless-first order on the validation machine; two
+  consecutive automatic cold boots passed on 2026-12-30.
 - Consolidated the project entry README and removed the obsolete root
   `README.ko.md`, `RELEASE-v0.2.0.md` and `CHANGES.md`; detailed history remains
   in the Git commit log.
@@ -350,7 +350,8 @@ resume, not the clean cold-path this route is validated for.
 Then do one final full shutdown and power-on. The loader must run automatically
 without selecting it manually. Confirm the new log pair, status markers,
 Windows return and display recovery. This final automatic cold-boot check is
-the release gate before promoting the branch to `main`.
+the release gate for any build. The tested Z590 machine completed it twice on
+2026-12-30.
 
 ### 2.11 Recovery
 
@@ -495,7 +496,7 @@ evidence limits are in [Compatibility](docs/COMPATIBILITY.en.md) and
 | RTX 3070 8 GB (`2484`) | LOCAL USB; contributor report; experimental |
 | RTX 3070 Ti 8 GB | Internal headless; hardware success reported |
 | RTX 3080 12 GB (`220a`) | Contributor USB success; narrow experimental LOCAL admission |
-| RTX 3080 10 GB LHR (`2216`) | Internal headless; exact profiles for Maxsun B760M (five runs) and Gigabyte Z590 (owner-confirmed manual validation; automatic final cold-boot gate pending) |
+| RTX 3080 10 GB LHR (`2216`) | Internal headless; exact profiles for Maxsun B760M (five runs) and Gigabyte Z590 (owner-confirmed manual and automatic validation) |
 | RTX 3090 FE 24 GB | Internal headless; original ASUS B650M route; hardware success recorded |
 | RTX 3090 Ti 24 GB | Headless USB or internal, depending on the exact system |
 
