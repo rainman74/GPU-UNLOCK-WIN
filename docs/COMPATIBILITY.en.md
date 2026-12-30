@@ -269,7 +269,7 @@ The profile was derived from two complete, agreeing read-only captures from sepa
 
 The source selects the non-aggregate headless path (`GU_CONSOLE_AGGREGATE=0`) and does not use the B760M aggregate-console allowances. Console text/GFX and EDID fingerprints are new Z590 F11b values; nvgop is the already-reviewed `0x6000a` code (`8924ba48…`).
 
-Select it for build/configuration with `-HardwareProfile z590-ud-ac-3080lhr` (`research/headless/build-unlock.ps1`, `internal-boot/Configure.ps1`). The profile is headless-only and remains a **candidate** until its own host-test and supervised hardware evidence exists; neither this source nor compiling it adds a hardware-support claim or enables automatic boot. It is not added to `research/profile/proven.json`.
+Select it for build/configuration with `-HardwareProfile z590-ud-ac-3080lhr` (`research/headless/build-unlock.ps1`, `internal-boot/Configure.ps1`). The profile is headless-only and remains a **candidate** until its own supervised hardware evidence exists; the fixture-based host suite passes on this branch, but neither this source nor compiling it adds a hardware-support claim or enables automatic boot. It is not added to `research/profile/proven.json`.
 
 ## Reported local-profile success
 

@@ -18,6 +18,8 @@ VOID GuLogText(const char *);
 #define GU_TEST_COLD_LINE "cold state: chip=0xb72000a1 plm=0xffffff8f gfw=0x8b8f/0x3ff/0x10 WPR2_HI=0 SS0=0x40123070 SS1=0x7"
 #elif defined(GU_PROFILE_B660PLUS_3060)
 #define GU_TEST_COLD_LINE "cold state: chip=0xb74000a1 plm=0xffffff8f gfw=0x8b8f/0x3ff/0x10 WPR2_HI=0 SS0=0x60110006 SS1=0x7"
+#elif defined(GU_PROFILE_Z590_UD_AC_3080LHR)
+#define GU_TEST_COLD_LINE "cold state: chip=0xb72000a1 plm=0xffffff8f gfw=0x8b8f/0x3ff/0x10 WPR2_HI=0 SS0=0x64435030 SS1=0x6"
 #elif defined(GU_PROFILE_LOCAL)
 #define GU_TEST_COLD_LINE GU_LOCAL_TEST_COLD_LINE /* make-profile.py, from this machine's capture */
 #else

@@ -19,10 +19,14 @@
   `internal-boot/install/headless-package.ps1` (board identity `Z590 UD AC`,
   BIOS `F11b`), diagnostic/test profile lists and the hardware-profile wiring
   test. The child EFI builds for the profile.
-- Documented as a code-supported candidate in `docs/COMPATIBILITY.en.md` and
-  `.ko.md`; no hardware validation, Windows handoff, ESP or boot change was
-  performed, and the README support table is not promoted yet. Full host/suite
-  validation and supervised hardware testing remain required before use.
+- Host validation passed for the candidate: profile/firmware wiring tests,
+  fixture-free cold-precheck, GPU-family and stock-selector suites, and
+  `test-all.ps1` with generated fixtures, the captured PROM and the five GA102
+  assets (12 host mock groups and PE tests, hardware mocked). Documented as a
+  code-supported candidate in `docs/COMPATIBILITY.en.md` and `.ko.md`; no
+  hardware validation, Windows handoff, ESP or boot change was performed, and
+  the README support table is not promoted yet. Supervised hardware testing
+  remains required before use.
 
 ## Unreleased — exact-pinned read-only 2216 probe and Windows CMD wrapper
 

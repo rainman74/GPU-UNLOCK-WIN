@@ -142,6 +142,8 @@ static VOID check_fwsec_image(void) {
   CHECK(fw.image_off==0x416bc && fw.image_size==0xea00 && fw.dmem_size==sizeof(gsp_dmem)); /* Gigabyte RTX 3060 12GB PROM 727dd833 */
 #elif defined(GU_PROFILE_B660PLUS_3060)
   CHECK(fw.image_off==0x416b4 && fw.image_size==0xea00 && fw.dmem_size==sizeof(gsp_dmem)); /* VBIOS 94.04.71.00.87 */
+#elif defined(GU_PROFILE_Z590_UD_AC_3080LHR)
+  CHECK(fw.image_off==0x43864 && fw.image_size==0xea00 && fw.dmem_size==sizeof(gsp_dmem)); /* Gigabyte Z590 PROM 6e28441e */
 #elif defined(GU_PROFILE_LOCAL)
   /* Pinned by make-profile.py from fwsec-locate on this machine's PROM.BIN. */
   CHECK(fw.image_off==GU_LOCAL_FWSEC_IMAGE_OFF && fw.image_size==GU_LOCAL_FWSEC_IMAGE_SIZE && fw.dmem_size==sizeof(gsp_dmem));

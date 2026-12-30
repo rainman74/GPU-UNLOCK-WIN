@@ -290,7 +290,7 @@ TFLOPS(locked 56.4/59.9)이고 FP32는 변화가 없었습니다. 각 실행은 
 
 소스는 non-aggregate headless 경로(`GU_CONSOLE_AGGREGATE=0`)를 선택하며 B760M aggregate 콘솔 허용 범위를 사용하지 않습니다. Console text/GFX와 EDID fingerprint는 새로운 Z590 F11b 값이고, nvgop는 이미 검토된 `0x6000a` 코드(`8924ba48…`)입니다.
 
-`-HardwareProfile z590-ud-ac-3080lhr`(`research/headless/build-unlock.ps1`, `internal-boot/Configure.ps1`)로 선택합니다. 이 프로필은 headless 전용이며 자체 host-test와 감독된 실기기 근거가 생기기 전까지 **후보**입니다. 이 소스나 빌드는 하드웨어 지원 주장을 추가하지 않으며 자동 부팅을 활성화하지 않습니다. `research/profile/proven.json`에는 추가되지 않았습니다.
+`-HardwareProfile z590-ud-ac-3080lhr`(`research/headless/build-unlock.ps1`, `internal-boot/Configure.ps1`)로 선택합니다. 이 프로필은 headless 전용이며 자체 감독된 실기기 근거가 생기기 전까지 **후보**입니다. 이 브랜치에서는 fixture 기반 host suite가 통과했지만, 이 소스나 빌드는 하드웨어 지원 주장을 추가하지 않으며 자동 부팅을 활성화하지 않습니다. `research/profile/proven.json`에는 추가되지 않았습니다.
 
 ## 기록된 구성 밖의 범위
 
