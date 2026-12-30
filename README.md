@@ -1,306 +1,577 @@
 # Windows GPU UNLOCK
 
-**English** | [한국어](README.ko.md)
+UEFI-based GPU unlock with a direct Windows handoff for exact, validated RTX
+systems. This fork's active target is the **Gigabyte Z590 UD AC / RTX 3080
+10 GB LHR** configuration documented below.
 
-Contributor tooling: [entry-point inventory and cleanup proposal](docs/ENTRYPOINT-PLAN.en.md).
+[Compatibility and existing profiles](docs/COMPATIBILITY.en.md) ·
+[Internal headless guide](docs/HEADLESS.en.md) ·
+[Build and validation](docs/BUILD.en.md) ·
+[Measurement](docs/BENCHMARK.en.md) ·
+[New-machine pipeline](docs/NEW-MACHINE.en.md) ·
+[Discord community](https://discord.gg/WjKsjEqxF)
 
-Experimental UEFI GPU unlock and direct Windows handoff, expanded through
-community contributions.
+> [!WARNING]
+> **This is not a universal RTX unlock.** Each writable build is tied to one
+> exact GPU, subsystem ID, VBIOS/PROM, motherboard, BIOS, PCI topology and
+> partition configuration. A different card with the same marketing name is a
+> different target and must not use these EFI files. Do not disable security
+> features or change partitions on a production machine just to test this.
 
-[![Join our Discord community](https://img.shields.io/badge/Join%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/WjKsjEqxF)
-[![View compatibility and supported configurations](https://img.shields.io/badge/Compatibility-455A64?style=for-the-badge)](docs/COMPATIBILITY.en.md)
-[![Contribute research and improvements](https://img.shields.io/badge/Contribute-37474F?style=for-the-badge&logo=github&logoColor=white)](docs/CONTRIBUTING.en.md)
+> [!IMPORTANT]
+> The procedure does **not** boot Linux, **does not flash the VBIOS/PROM**, and
+> **does not replace the Windows NVIDIA driver**. A small UEFI program on a
+> dedicated EFI System Partition (ESP) runs before Windows, changes the GPU
+> firmware state in memory for that boot, and starts Windows Boot Manager
+> directly without a reset. The unlock is gone after the next boot that does
+> not run the loader.
 
-## Start here
+## Current validation status — 2026-12-30
 
-**Want to find out about your PC or help report compatibility? Start with a Windows-only check.** You do not need to attempt an unlock.
+| Item | Current state |
+|---|---|
+| Target | Gigabyte Z590 UD AC, BIOS F11b, Intel i9-11900K, Gigabyte RTX 3080 10 GB LHR (`10de:2216`, subsystem `1458:403f`), VBIOS `94.02.71.40.c4` |
+| Windows / driver | Windows 11 Pro build 28000 / NVIDIA 621.47 (driver unchanged) |
+| Profile | `z590-ud-ac-3080lhr` (internal headless, non-aggregate console) |
+| Dedicated ESP | GPT FAT32, 2 GiB, currently `Z:`, label `UNLOCK`; separate from the Windows ESP |
+| Boot entry | `GPU Headless UNLOCK`; Windows Boot Manager remains available as the fallback entry |
+| Manual hardware validation | Successful internal headless boots and Windows/display return on 2026-12-30; the no-timeout build passed with wrapper log `HLS000001.TXT` and child report `AUTO000001\REPORT.TXT` |
+| Unlock result | `FINAL status=0 ... clean=1`, `transaction result=0 ... FLR=1`, selectors SS0 `0x88888888` and SS1 `0x8` |
+| End-to-end benchmark | Owner-reported DSpark decode **56 -> 68.84 Tok/s** (mean of four warm runs; **+22.9 %**), prefill highly variable, drafter hits unchanged at 88/261 |
+| Build metadata | `HardwareTested=true` in the z590 child/wrapper manifests and state; other profiles remain untested |
+| Automatic boot | Order configured as `GPU Headless UNLOCK` first, Windows Boot Manager second; Fast Startup off; the final automatic cold-boot check with the metadata rebuild was still pending when this README was written |
 
-| Your goal | What to do |
-| :--- | :--- |
-| **I'm new. What information should I report?** | [Beginner guide: check your PC and share results](docs/START-HERE.en.md) |
-| **I want an all-in-one GUI / launcher** | [Launch Utility & Management Tool](#all-in-one-gui--cli-management-utility) (`tools/Launch-Utility.cmd`) |
-| **I already have capture files from my PC** | [Check those files offline](docs/START-HERE.en.md#2--check-existing-files) |
-| **I want to know which setups have worked** | [Reported setups and their limits](docs/CONFIRMED-SETUPS.en.md) |
-| **I'm ready to investigate an unlock** | [Check the exact configuration and boot route first](docs/COMPATIBILITY.en.md) |
+The visible headless text is intentionally short. It has **no Esc window, no
+keyboard timeout and no confirmation prompt**. A successful run looks like this:
 
-### Quick check · No reboot
+```text
+========================================================================
+ SINGLE RTX HEADLESS UNLOCK (1 protected attempt, then Windows)
+========================================================================
 
-Download **Code → Download ZIP**, extract it, and open PowerShell in the extracted project folder. With Python 3.10+ installed, run:
+ Please wait: The screen will freeze at 'pre-release-cold-ss0' while
+ the GPU resets and unlocks. This is normal.
+ Windows should start in about 15-30 seconds.
+
+ If an error occurs, the process stops without auto-reset or retry.
+ To recover: power off, turn back on, press F8 for Windows Boot Manager.
+
+[!] Starting unlock now. Pause is normal - waiting for Windows...
+```
+
+F8 is the firmware-menu key used by the original ASUS test machine. On the
+Gigabyte Z590 test machine the boot menu is normally **F12**; the on-screen
+string was intentionally left unchanged.
+
+### Recent changes in this fork
+
+- Added the exact `z590-ud-ac-3080lhr` profile and its AMI Z590 F11b firmware
+  template, then validated it on the owner's machine.
+- Removed the five-second wrapper and three-second child Esc windows. The
+  wrapper now shows the short status block and proceeds automatically.
+- Renamed the boot entry from `GPU Headless UNLOCK - EXPERIMENTAL` to
+  `GPU Headless UNLOCK`.
+- Made registration work on German Windows, where BCD prints `Bezeichner`
+  instead of `identifier`.
+- Marked the exact Z590 build metadata as `HardwareTested=true`; other
+  profiles remain untested.
+- Added the RTX 3080 10 GB LHR `2216` identity to the pinned **read-only**
+  probe allowlist. This does not add generic write admission.
+- Enabled the automatic headless-first order on the validation machine and
+  recorded the final automatic cold-boot check as the remaining gate.
+- Consolidated the project entry README and removed the obsolete root
+  `README.ko.md` and `RELEASE-v0.2.0.md`; the complete change history is in
+  [CHANGES.md](CHANGES.md).
+
+## 1. What you need
+
+- Exact matching hardware. Start with the
+  [compatibility table](docs/COMPATIBILITY.en.md) and the exact profile pins in
+  `internal-boot/unlock/machine-profile.h`.
+- A Windows 11 x64 UEFI installation on a fully decrypted `C:` with BitLocker
+  protection off. The tools do not change encryption or security settings.
+- **Secure Boot disabled** while using the unsigned experimental EFI.
+- A **separate GPT FAT32 EFI System Partition (ESP), at least 1 GiB**, with its
+  own drive letter and label (this machine: `Z:`, label `UNLOCK`). Never use the
+  Windows ESP or the recovery partition as the unlock ESP.
+- A connected monitor on the RTX and a keyboard for firmware recovery. Check
+  that the firmware boot menu and Windows Boot Manager are reachable before
+  starting.
+- Python 3.10+, Microsoft Visual Studio Build Tools / Windows SDK for the host
+  tests, and the pinned LLVM 20.1.8 toolchain. The toolchain is not stored in
+  Git; `tools\pinned-probe\00-get-llvm.cmd` downloads and verifies it into the
+  git-ignored `.cache\llvm\toolchain-20.1.8`. The local `.cache` is only a build
+  cache, not a repository artifact.
+- Five locally obtained NVIDIA GA102 firmware assets. They are **not** bundled
+  in this repository. Their exact names, sizes and SHA-256 values are in
+  `unlock/assets.json`; see [Prepare the firmware assets](docs/ASSETS.en.md).
+  - `booter_load_ga102.bin`
+  - `v67-ga102-610.43.03.bin`
+  - `gsp_ga10x.bin`
+  - `gsp_boot_ga102.bin`
+  - `gsp_boot_desc_ga102.bin`
+- The tools never shrink, create, delete or format partitions. Prepare the
+  dedicated ESP manually, after a backup, exactly as described below.
+
+## 2. RTX 3080 / Gigabyte Z590 — complete installation
+
+This is the full workflow used for the validated machine. Run an elevated
+PowerShell from the repository root. Replace `Z` if your dedicated ESP uses a
+different letter; keep the Windows ESP GUID local and do not publish it.
+
+### 2.1 Check the machine and prepare the dedicated ESP
+
+```powershell
+# Must be False; the unsigned experimental EFI is not a Secure Boot image.
+Confirm-SecureBootUEFI
+
+# C: must be FullyDecrypted with ProtectionStatus Off.
+Get-BitLockerVolume -MountPoint C: |
+  Select-Object MountPoint, VolumeStatus, ProtectionStatus
+
+# Show all partitions, GUIDs and the system flag before changing anything.
+Get-Partition |
+  Format-Table DiskNumber, PartitionNumber, DriveLetter, Size, GptType, Guid, IsSystem
+```
+
+If a dedicated ESP does not exist, back up first and use Windows Disk
+Management to shrink an existing volume, create a new **FAT32** volume of at
+least 1024 MiB only in the new unallocated space, assign an unused letter
+(this machine: `Z:`) and optionally set the label to `UNLOCK`. Then change the
+GPT type **of that new volume only**:
+
+```powershell
+# ONLY for the new dedicated volume. NEVER for C:, the Windows ESP or recovery.
+Set-Partition -DriveLetter Z -GptType '{c12a7328-f81f-11d2-ba4b-00a0c93ec93b}'
+```
+
+Verify the result:
+
+```powershell
+Get-Partition -DriveLetter Z | Format-List DiskNumber,PartitionNumber,DriveLetter,Size,GptType,Guid,IsSystem
+Get-Volume -DriveLetter Z | Format-List DriveLetter,FileSystem,FileSystemLabel,Size,SizeRemaining
+```
+
+Expected: GPT type `c12a7328-f81f-11d2-ba4b-00a0c93ec93b`, FAT32, at least
+1 GiB, `IsSystem=False`. Record the **Windows** ESP GUID separately:
+
+```powershell
+$windowsEspGuid = (Get-Partition | Where-Object IsSystem | Select-Object -First 1).Guid
+$windowsEspGuid
+```
+
+The Windows ESP is the existing small system partition containing
+`EFI\Microsoft\Boot\bootmgfw.efi`; it is not the new unlock volume.
+
+Turn Fast Startup off when the automatic route will be used:
+
+```powershell
+(Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Power').HiberbootEnabled
+# 0 or absent means Fast Startup is off. If it is 1, disable Fast Startup in
+# Control Panel -> Power Options -> Choose what the power buttons do.
+```
+
+### 2.2 Prepare assets and the pinned toolchain
+
+Put the five firmware files in `.\assets\` and confirm their hashes against
+`unlock/assets.json`. The wrapper and child verify every asset before release.
+Firmware assets and raw PROM dumps must not be committed or attached to issues.
+
+The toolchain used for this port is LLVM 20.1.8. It is deliberately **not**
+versioned with the repository. Obtain it with the pinned helper (or provide
+your own matching installation and pass its paths explicitly):
+
+```bat
+tools\pinned-probe\00-get-llvm.cmd
+```
+
+For the verified local cache, set the compiler paths used below:
+
+```powershell
+$llvmBin = (Resolve-Path '.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin').Path
+$clang   = Join-Path $llvmBin 'clang.exe'
+$lld     = Join-Path $llvmBin 'lld-link.exe'
+```
+
+### 2.3 Configure the local profile
+
+```powershell
+.\internal-boot\Configure.ps1 `
+  -UnlockDriveLetter Z `
+  -WindowsEspGuid $windowsEspGuid `
+  -HardwareProfile z590-ud-ac-3080lhr
+```
+
+This writes only ignored local configuration (`internal-boot\local-config.json`
+and the generated partition header). It does not create partitions, write EFI
+files or change boot settings. The profile checks the exact motherboard and
+BIOS (`Gigabyte Z590 UD AC`, `F11b`).
+
+### 2.4 Build the headless package
+
+```powershell
+.\research\headless\build-unlock.ps1 `
+  -HardwareProfile z590-ud-ac-3080lhr `
+  -Clang $clang `
+  -LldLink $lld `
+  -Python python
+```
+
+The build creates the wrapper (`HEADLESS.EFI`), the child
+(`UNLOCK-HEADLESS.EFI`) and a hash-bound package manifest. It validates the PE
+images and writes `HardwareTested=true` for this exact hardware-tested profile.
+The build output for a validated Z590 package ends with `hardware tested`.
+
+The tools are locale-independent: German Windows is supported, including its
+`Bezeichner` output from `bcdedit`. The tooling still uses English console text.
+
+### 2.5 Validate the build before touching the ESP
+
+At minimum, run the host profile test:
+
+```powershell
+python -I .\internal-boot\unlock\tests\test_hardware_profiles.py $clang
+```
+
+The full fixture-based host suite, including the internal headless tests with
+your own PROM, cold capture and five assets, is described in
+[Build and validation](docs/BUILD.en.md). Host mocks are necessary but are not
+physical hardware evidence.
+
+### 2.6 Stage and register the test entry
+
+```powershell
+# Stage files only. No boot entry, boot-order or Fast Startup change.
+.\internal-boot\Headless.ps1 -Assets '.\assets'
+
+# Stage and append a separate test entry at the end of the firmware menu.
+.\internal-boot\Headless.ps1 -Assets '.\assets' -Register
+```
+
+Registration keeps Windows Boot Manager first, appends `GPU Headless UNLOCK`,
+and writes a BCD/state backup under
+`C:\ProgramData\WindowsGPUUnlock\HeadlessBackups\`. Without `-Register` only
+the dedicated ESP is populated. Do not use the legacy
+`release/EFI/BOOT/BOOTX64.EFI` as an automatic boot image.
+
+### 2.7 First supervised cold boot
+
+1. Close work and **fully shut down** (`Shift` + Shutdown is recommended). A
+   warm restart is not the required cold start.
+2. Power on and open the firmware boot menu. On this Gigabyte Z590 board use
+   **F12**; the original ASUS tested board used F8.
+3. Select `GPU Headless UNLOCK`. **Press no key**, including Esc.
+4. The new status text appears, then the screen freezes or becomes black while
+   the RTX GOP is removed and the GPU is reset. Windows should return in about
+   15–30 seconds.
+5. Do not reset between the unlock and Windows. If an error occurs, the process
+   stops without retry; power off and choose `Windows Boot Manager` from the
+   firmware boot menu.
+
+### 2.8 Check the run
+
+For this machine the logs are on the dedicated ESP, currently `Z:`:
+
+- `Z:\RTX3090-UNLOCK\HLSnnnnnn.TXT` — wrapper log
+- `Z:\RTX3090-UNLOCK\AUTOnnnnnn\REPORT.TXT` — child report
+
+Known-good markers from the tested no-timeout build:
+
+```text
+full-preparation-result status=0x0000000000000000
+automatic-unlock-start-no-cancel status=0x0000000000000000
+original-unlock-return status=0x0000000000000000
+full-windows-start status=0x0000000000000000
+verify-complete status=0x0000000000000000
+windows-close-files-next-then-final-verify-and-StartImage status=0x0000000000000000
+```
+
+and in the child report:
+
+```text
+No cancel window; exact hardware gates and one transaction only.
+...
+entry selectors: ... SS0target=0x88888888 ... SS1target=0x8
+pre-FLR selectors: ss0=0x88888888 expected=0x88888888 ss1=0x8 expected=0x8
+transaction result=0 containment=0 started=1 quiesced=1 fault=0 retained=0 maps=0 FLR=1
+FINAL status=0 stage=transaction attempted=1 driver_release=0 clean=1
+```
+
+A black screen alone is not proof of success. Confirm Windows and display
+recovery, check the latest logs, and measure before enabling the automatic
+route.
+
+### 2.9 Measure performance in the unlocked session
+
+Each unlock lasts only for the current boot. Measure **before rebooting**.
+Keep the same GPU driver, model, runtime, power limit, clock settings and
+background workload for stock and unlocked measurements; use the same prompt
+and configuration. The owner's DSpark protocol was: one warm-up discarded,
+then four identical requests, temperature 0, seed 42, `n-max 7`. Results for
+the tested Z590 / RTX 3080:
+
+| Metric | Stock (no unlock) | Unlocked 16:55 | Unlocked 17:53 (four warm runs) |
+|---|---:|---:|---:|
+| Decode | 56 Tok/s | 70 Tok/s | 68.84 Tok/s mean; 67.37, 69.26, 70.42, 68.32 |
+| Prefill | 106 Tok/s | 79–308 Tok/s | reported 267 Tok/s, range 122–329 |
+| Drafter hits | 34 % | 34 % | 34 %, 88/261 in every run |
+
+The decode gain is about **+23 %** and is stable across runs. Prefill is too
+variable in this data set for a reliable gain claim. The unchanged drafter hit
+count shows the workload's acceptance path stayed consistent. Full details and
+the reproducible protocol are in [Measurement guide](#5-measurement-guide).
+
+The repository also has CUDA/cuBLAS benchmark code. See
+[Measurement](docs/BENCHMARK.en.md) and
+[the ordinary RTX 3080 baseline](benchmark/rtx3080/README.md). The RTX 3080
+baseline there is pinned to a different inventoried machine (PCI
+`0000:07:00.0`); do not present it as this Z590 card's measurement.
+
+### 2.10 Enable automatic boot and perform the final cold-boot check
+
+Only after the manual cold boot, Windows/display recovery and benchmark are
+confirmed:
+
+```powershell
+.\internal-boot\Headless.ps1 -EnableAutomatic -ConfirmedSuccess
+```
+
+The script:
+
+- places `GPU Headless UNLOCK` first and `Windows Boot Manager` second,
+- preserves the remaining firmware order,
+- disables Windows Fast Startup,
+- saves a BCD/state/rollback backup,
+- does **not** reboot.
+
+Fast Startup must stay off. A shutdown with Fast Startup enabled is a hybrid
+resume, not the clean cold-path this route is validated for.
+
+Then do one final full shutdown and power-on. The loader must run automatically
+without selecting it manually. Confirm the new log pair, status markers,
+Windows return and display recovery. This final automatic cold-boot check is
+the release gate before promoting the branch to `main`.
+
+### 2.11 Recovery
+
+- On failure or if Windows does not return: fully power off, power on, open the
+  firmware boot menu and select `Windows Boot Manager`.
+- From Windows (administrator PowerShell), restore Windows first:
+
+  ```powershell
+  .\internal-boot\Headless.ps1 -RestoreWindowsFirst
+  ```
+
+  Windows-first recovery is independent of the experimental EFI/build files
+  and works without saved state. Restoring the previous Fast Startup value
+  requires the local state/backups; keep them.
+- Do not retry the same unlock in the same boot and do not delete partitions.
+- No VBIOS flashing is needed or part of the procedure.
+
+## 3. Installed scripts and files
+
+| Script / path | Purpose |
+|---|---|
+| `internal-boot\Configure.ps1` | Validates the dedicated ESP and writes the ignored local partition/profile configuration. No disk or boot changes. |
+| `research\headless\build-unlock.ps1` | Builds the internal headless wrapper, child and hash-bound manifest for the selected `-HardwareProfile`. |
+| `internal-boot\Headless.ps1 -Assets .\assets` | Stages the package and assets on the configured ESP; no boot settings change. |
+| `internal-boot\Headless.ps1 -Assets .\assets -Register` | Stages and appends a test entry, preserving Windows-first priority. |
+| `internal-boot\Headless.ps1 -EnableAutomatic -ConfirmedSuccess` | Promotes the tested route to headless-first, Windows-second and disables Fast Startup. Requires explicit success confirmation. |
+| `internal-boot\Headless.ps1 -RestoreWindowsFirst` | Recovery back to Windows-first priority. |
+| `internal-boot\unlock\tests\test_hardware_profiles.py` | Profile/macro wiring and mutual-exclusion checks. |
+| `internal-boot\unlock\test-all.ps1` | Main host mock and PE validation entry point; see [Build and validation](docs/BUILD.en.md). |
+| `tools\pinned-probe\` | Numbered read-only probe launcher for other machines: LLVM fetch, status, probe build, USB staging and captures. |
+| `tools\pinned-probe\00-get-llvm.cmd` | Downloads/verifies LLVM 20.1.8 into `.cache\llvm\toolchain-20.1.8`; the cache is not committed. |
+| `research\profile\new-machine.ps1` | Repeating read-only capture → local profile → host-test → USB package workflow for a new machine. |
+| `research\headless\build-usb.ps1` | Builds the headless USB package, including the `local` profile path after tests pass. |
+| `benchmark\` and `benchmark\rtx3080\` | CUDA/cuBLAS measurement tools; each has explicit supported-card and protocol limits. |
+
+The local state lives at `internal-boot\install\headless-state.json`; it and
+the local config, captures and build outputs are intentionally git-ignored.
+Do not copy another machine's state, local config or partition-specific EFI
+files.
+
+## 4. Applying the method to other RTX cards
+
+The workflow is reusable, but every machine needs its **own exact profile**.
+The existing validated routes do not make an arbitrary RTX card supported.
+
+Two paths are available:
+
+1. **Generated LOCAL profile (currently USB-only for writes).** Use the
+   read-only probe for your own machine, capture twice from full shutdowns,
+   generate a local profile from those captures, run the machine-specific host
+   tests, then build/stage the headless USB package. This path is for
+   investigation and supervised testing; it does not add a supported public
+   machine profile and it is not validated for arbitrary cards or GPU IDs.
+2. **Reviewed fixed profile (for the internal ESP route).** The Z590 profile is
+   an example: exact identity and firmware fingerprints, build/Configure wiring,
+   host fixtures, PE checks and physical validation are added in code. A new
+   fixed profile needs its own review, tests and hardware evidence.
+
+Read-only capture and local profile generation:
+
+```bat
+tools\pinned-probe\00-get-llvm.cmd
+tools\pinned-probe\01-status.cmd
+tools\pinned-probe\02-build-probe.cmd
+tools\pinned-probe\03-stage-usb.cmd -DriveLetter X
+```
+
+After two full-shutdown captures:
+
+```bat
+tools\pinned-probe\04-list-captures.cmd -DriveLetter X
+```
+
+Then follow [Bringing up a new machine](docs/NEW-MACHINE.en.md) and the
+[headless USB guide](docs/HEADLESS-USB.en.md). The repeated entry point is:
+
+```powershell
+.\research\profile\new-machine.ps1 `
+  -Drive D `
+  -WindowsEspGuid 'YOUR-WINDOWS-ESP-GUID' `
+  -Assets 'C:\LOCAL-FIRMWARE\assets'
+```
+
+The generic probe and local-profile generator accept only the reviewed hardware
+envelope in `research/profile/proven.json`; the exact tuples and display/driver
+requirements are listed in [new-machine](docs/NEW-MACHINE.en.md). This branch
+extends the **read-only** probe to the RTX 3080 10 GB LHR `2216` identity, but
+does not add `2216` to generic write admission. A different board, BIOS,
+subsystem, VBIOS/PROM, console topology or card needs a new profile and its own
+hardware validation. Never copy the Z590 EFI, local state or partition IDs to
+another PC.
+
+## 5. Measurement guide
+
+### 5.1 End-to-end inference (DSpark) — the evidence for this Z590 port
+
+Use the same installed model/runtime and the same GPU driver for both states.
+Measure the stock state after a boot through Windows Boot Manager, and the
+unlocked state after a clean headless boot in which the status/log markers
+above show success.
+
+Protocol used here:
+
+- same prompt and generation settings for every request;
+- temperature `0`, seed `42`, DSpark `n-max 7`;
+- discard one warm-up;
+- run four identical requests in the unlocked state and keep every result;
+- record decode Tok/s, prefill Tok/s and drafter accept/hit count;
+- keep other GPU workloads closed and note power/clock conditions.
+
+Reported result for this machine: decode 56 Tok/s stock, 70 Tok/s at 16:55 and
+a four-run mean of 68.84 Tok/s at 17:53 (range 67.37–70.42), i.e. about
+**+23 %**. Prefill was not stable enough to claim a gain; drafter acceptance
+was exactly 88/261 in all runs. Unlock logs and Windows/display recovery must
+accompany any performance claim.
+
+For other cards, use the same discipline with a benchmark suitable for the
+card. Do not compare different protocols, clocks, power limits or drivers.
+
+### 5.2 CUDA/cuBLAS Tensor measurement
+
+The repository's CUDA benchmark measures four modes: FP32 control, FP16
+Tensor with FP32 accumulation, BF16 Tensor with FP32 accumulation and TF32
+Tensor. The setup, build and run commands are in
+[Measurement](docs/BENCHMARK.en.md). The main runner currently supports the
+documented RTX 3090, RTX 3090 Ti and RTX 3070 Ti profiles; the separate
+[RTX 3080 baseline](benchmark/rtx3080/README.md) is pinned to a different
+inventoried RTX 3080 machine (PCI `0000:07:00.0`) and must not be applied
+unchanged to this Z590 card. A benchmark run is a separate measurement
+protocol; it does not replace the exact-profile unlock evidence.
+
+## 6. Existing hardware, routes and limits
+
+The following is a summary; exact motherboard/BIOS/card requirements and the
+evidence limits are in [Compatibility](docs/COMPATIBILITY.en.md) and
+[Reported setups](docs/CONFIRMED-SETUPS.en.md).
+
+| GPU | Route / status |
+|---|---|
+| RTX 3060 12 GB (GA104 / GA106) | Headless USB; contributor-reported success |
+| RTX 3060 Ti 8 GB (`24c9`) | LOCAL USB; contributor report; experimental |
+| RTX 3070 8 GB (`2484`) | LOCAL USB; contributor report; experimental |
+| RTX 3070 Ti 8 GB | Internal headless; hardware success reported |
+| RTX 3080 12 GB (`220a`) | Contributor USB success; narrow experimental LOCAL admission |
+| RTX 3080 10 GB LHR (`2216`) | Internal headless; exact profiles for Maxsun B760M (five runs) and Gigabyte Z590 (owner-confirmed manual validation; automatic final cold-boot gate pending) |
+| RTX 3090 FE 24 GB | Internal headless; original ASUS B650M route; hardware success recorded |
+| RTX 3090 Ti 24 GB | Headless USB or internal, depending on the exact system |
+
+Other boot paths and the upstream legacy implementation remain available for
+reference:
+
+- [Headless USB guide](docs/HEADLESS-USB.en.md)
+- [Internal manual / AMD-retained guide](docs/INTERNAL-BOOT.en.md)
+- [Legacy USB guide](docs/GUIDE.en.md)
+- [AMD-retained experiment](research/amd-retained/README.md)
+
+X870, B660-PLUS and H610M are USB routes and are not wired into the internal
+`Configure.ps1`/`Headless.ps1` workflow in this fork. Legacy
+`release/EFI/BOOT/BOOTX64.EFI` must not be used as an automatic boot image.
+
+Known boundaries:
+
+- No VBIOS flashing, no Windows driver replacement, no GPU clock/power-limit
+  modification.
+- The unlock is per-boot and does not survive a normal restart. Sleep/resume is
+  not a supported way to preserve it.
+- No universal support for "all RTX 3080" or other marketing names. Exact
+  hardware evidence and profile pinning apply.
+- The automatic metadata text means the exact Z590 profile has owner-confirmed
+  validation; it does not widen the hardware support envelope.
+- Firmware assets, raw PROM/BIOS images and private partition-specific EFI
+  files are not generally redistributed in this source tree. The `RTX-3080/`
+  folder, where present, is a machine-specific rollback archive and must not be
+  used on another computer.
+- Long-term stability, games/ComfyUI gains, repeated automatic cold boots and
+  sleep/hibernate are not established by the measurements above.
+
+## 7. Further documentation
+
+- [Prepare firmware assets](docs/ASSETS.en.md)
+- [Build and host validation](docs/BUILD.en.md)
+- [Internal headless route](docs/HEADLESS.en.md)
+- [Headless USB route](docs/HEADLESS-USB.en.md)
+- [Bringing up a new machine](docs/NEW-MACHINE.en.md)
+- [Portability and fixed-profile addition](docs/PORTABILITY.en.md)
+- [Benchmark and result limits](docs/BENCHMARK.en.md)
+- [Selected run results and limits](docs/RESULTS.en.md)
+- [GPU families and shared firmware templates](docs/GPU-FAMILIES.en.md)
+- [Repository entry-point inventory](docs/ENTRYPOINT-PLAN.en.md)
+- [Change history](CHANGES.md)
+
+The Windows management utility in `tools\` is optional tooling for hardware
+audit, preflight checks, asset download, USB preparation and emergency boot
+recovery. See its [guide](tools/gpu_unlock_utility/README.md).
+
+## 8. Community and contributing
+
+Join the [Discord community](https://discord.gg/WjKsjEqxF) for work-in-progress
+findings. Keep reproducible reports, tests, code reviews and decisions in
+GitHub issues and pull requests. Read the
+[community rules](docs/DISCORD-RULES.en.md) and
+[contributing guide](docs/CONTRIBUTING.en.md).
+
+With Python 3.10+, the Windows-only hardware inventory is available without a
+reboot or an unlock:
 
 ```powershell
 python -I .\tools\collect_compatibility.py
 ```
 
-This prints hardware/driver information; it does not unlock, change settings or upload anything. **`not-assessed` and `can_unlock: false` are normal.** Remove personal details from the output, then paste the reviewed text into a [compatibility report](https://github.com/impacifist/Windows-GPU-UNLOCK/issues/new?template=compatibility.yml). Do not attach firmware or raw dumps.
+It prints hardware/driver information and does not change settings or upload
+anything. A normal result can be `not-assessed` / `can_unlock: false`. Remove
+personal details, raw firmware, PROM dumps and private fixtures before
+sharing.
 
-> [!TIP]
-> No Python or terminal experience? The [step-by-step guide](docs/START-HERE.en.md) explains how to start, what the result means and what to share. You can also enter hardware details manually; no EFI test is required to report findings.
-
-### All-in-One GUI & CLI Management Utility
-
-For an integrated, end-to-end management experience within Windows, use the **Windows GPU UNLOCK Management Utility**:
-
-- **One-Click Batch Launcher**:
-  ```bat
-  .\tools\launch-utility.cmd
-  ```
-  *(Double-click in Explorer or invoke from cmd.exe/PowerShell. Automatically prompts for Administrator elevation when needed, or launches in read-only user mode for diagnostics.)*
-
-- **PowerShell Launcher**:
-  ```powershell
-  # Launch the dark-themed WPF desktop GUI
-  .\tools\launch-utility.ps1
-
-  # Or run in headless command-line mode (e.g. audit hardware)
-  .\tools\launch-utility.ps1 -Cli -Action Audit
-  ```
-
-**Included Capabilities:**
-- **System & GPU Audit**: Inspects motherboard, BIOS version, CPU, and NVIDIA GPU PCI identifier topology.
-- **Safety Pre-Flight Verification**: Assesses Secure Boot status, Fast Startup (`HiberbootEnabled`), BitLocker encryption state, and bootloader integrity.
-- **1-Click Firmware Assets Acquisition**: Automatically downloads and verifies required proprietary NVIDIA GA102 firmware blobs (`assets/*.bin`) against `unlock\assets.json`.
-- **USB Unlock Deployer**: Auto-detects connected FAT32 USB drives and stages `BOOTX64.EFI` and payload assets.
-- **Offline Compatibility Checker**: Evaluates pre-boot EFI capture artifacts (`DIAGnn.TXT`, `IMGnn.BIN`, `PROM.BIN`) and supports side-by-side JSON report comparison.
-- **Verification & Telemetry**: Queries live `nvidia-smi` sensors and provides guidance for cuBLAS tensor benchmark verification.
-- **1-Click Emergency Recovery**: Restores the stock Windows Boot Manager (`{bootmgr}`) at priority #1 in UEFI NVRAM via `bcdedit`.
-
-For complete parameter references, tab breakdowns, and automation options, refer to the [Management Utility Guide](tools/gpu_unlock_utility/README.md).
-
-## Community
-
-Join our [Discord community](https://discord.gg/WjKsjEqxF) for conversations,
-work-in-progress findings, and collaborative development and research.
-Keep substantial research results, reproducible test reports, code reviews,
-and project decisions in [GitHub issues](https://github.com/impacifist/Windows-GPU-UNLOCK/issues)
-and pull requests so everyone can find and review them. Please read the
-[community rules](docs/DISCORD-RULES.en.md).
-
-## GPU support
-
-**Success reports apply to specific cards and systems, not every card of the same
-GPU model.** Check the linked motherboard, BIOS and card requirements before building.
-
-| GPU | Current status | Details |
-|---|---|---|
-| **RTX 3060 12GB (GA104 / GA106)** | Hardware success reported; headless USB only | [GA104](docs/COMPATIBILITY.en.md#profile-4-asus-prime-b660-plus-d4--rtx-3060-12gb-headless-usb) · [GA106](docs/COMPATIBILITY.en.md#profile-5-gigabyte-h610m-h--rtx-3060-12gb-ga106-headless-usb) |
-| **RTX 3060 Ti 8GB (24c9 / GA104)** | Contributor LOCAL USB success reported; experimental automatic profile | [Exact conditions](docs/COMPATIBILITY.en.md#reported-local-profile-success) |
-| **RTX 3070 8GB (2484 / GA104)** | Contributor LOCAL USB success reported; experimental automatic profile | [Exact conditions](docs/COMPATIBILITY.en.md#reported-local-profile-success) |
-| **RTX 3070 Ti 8GB** | Hardware success reported; internal headless | [Supported configuration](docs/COMPATIBILITY.en.md#profile-2-asus-tuf-b660m-e-d4--rtx-3070-ti-aggregate-console) |
-| **RTX 3080 12GB (220a / GA102)** | Contributor USB success; narrow experimental LOCAL admission, with reported DP recovery limitation | [Exact setup and evidence](evidence/b550-3080-12gb-local/README.md) |
-| **RTX 3080 10GB LHR (2216 / GA102)** | Hardware success reported; internal headless; exact Maxsun B760M D4 profile (five attended runs) | [Profile 7](docs/COMPATIBILITY.en.md#profile-7-maxsun-ms-terminator-b760m-d4--rtx-3080-lhr-aggregate-console) |
-| **Other RTX 3080 / RTX 3080 Ti** | Private/research success reports; not general upstream profile support | [Setup audit](docs/CONFIRMED-SETUPS.en.md) |
-| **RTX 3090 FE 24GB** | Hardware success recorded; internal headless; original B650M AMD-retained multi-display experiment | [Supported configuration](docs/COMPATIBILITY.en.md#profile-1-asus-tuf-b650m--rtx-3090-fe-original) |
-| **RTX 3090 Ti 24GB** | Hardware success reported; route depends on exact system | [X870 USB](docs/COMPATIBILITY.en.md#profile-3-gigabyte-x870-aorus-elite-wifi7--rtx-3090-ti-headless-usb) · [B660M internal](docs/COMPATIBILITY.en.md#profile-6-asus-tuf-b660m-e-d4--colorful-rtx-3090-ti-internal) |
-
-The [compatibility guide](docs/COMPATIBILITY.en.md) lists exact build profiles and
-distinguishes maintainer tests from contributor reports. Results concern their
-recorded builds; later main-branch hardening has host/build checks, **not a new
-physical boot or recovery test**.
-
-The latest tagged release, **v0.3.1, is a source-only pre-release**. This source
-tree has changes beyond that tag, including the USB route and X870 profile; those
-are not a newly published release. Build locally with your own partition GUIDs.
-Firmware assets and private, partition-specific EFI binaries are not bundled.
-
-One owner-specific exception is kept explicitly in this fork: the
-`RTX-3080/` folder contains the old EFI pair, matching state and BCD backups
-for one Gigabyte Z590 / RTX 3080 machine as a rollback archive. Those binaries
-are machine-specific and must not be used on another PC.
-
-[All reported working setups and profile coverage](docs/CONFIRMED-SETUPS.en.md) · [Complete issue audit](docs/ISSUE-AUDIT.en.md).
-
-## Choose the correct boot path
-
-| Path | Display and input | Instructions |
-|---|---|---|
-| **Internal headless** | B650M/3090 FE or B660M/3070 Ti / 3090 Ti profile; monitors on RTX; display temporarily removed; no T/U/Enter | [Internal headless guide](docs/HEADLESS.en.md) |
-| **Headless USB** | Reported RTX 3060 / 3090 Ti configurations; profile-specific wrapper and child on a FAT32 USB stick | [Headless USB guide](docs/HEADLESS-USB.en.md) |
-| Internal AMD-display manual / Auto | Original B650M profile, motherboard/iGPU display preserved; manual variant requires U | [Existing internal guide](docs/INTERNAL-BOOT.en.md) |
-| Legacy USB manual | Original AMD/iGPU display profile; U once, then Boot Override to Windows without reset | [Legacy USB guide](docs/GUIDE.en.md) |
-
-For the original B650M machine with one motherboard display and two RTX displays,
-see the opt-in [AMD-retained experiment](research/amd-retained/README.md).
-One manual boot succeeded on its recorded private build; automatic boot and the
-integrated revision still require their own physical verification.
-
-X870, B660-PLUS and H610M are not wired into `Configure.ps1` or `Headless.ps1`; use the USB guide.
-USB packages can also be built for the first two profiles, but their recorded
-internal boots do not validate those USB routes. The legacy USB EFI retains its
-AMD display requirement. BIOS priority `USB → Windows` alone does not implement
-direct handoff.
-
-## Internal headless quick start
-
-<details>
-<summary><strong>Advanced · Exact-profile internal headless setup</strong></summary>
-
-
-**This example is for the default B650M / RTX 3090 FE profile.** For B660M,
-select `-HardwareProfile b660m-3070ti` in both configuration and build as described
-in [compatibility](docs/COMPATIBILITY.en.md). X870 uses the separate USB route.
-
-Read the [full guide and recovery procedure](docs/HEADLESS.en.md) before changing
-boot settings. Use the exact supported hardware, Secure Boot disabled, a fully
-decrypted Windows C: with BitLocker protection off, and a connected keyboard.
-The tools do not disable encryption.
-
-Preserve the **existing Windows ESP and recovery partition**. Prepare a separate
-GPT FAT32 **EFI System Partition of at least 1 GiB**, with a letter such as U:.
-Tools do not create, shrink, delete or format partitions. An ordinary FAT32 data
-partition alone is not the required ESP.
-
-You need Python 3.9+, clang/lld-link **20.1.8**, the pinned repository dependencies
-and five locally obtained [firmware assets](docs/ASSETS.en.md).
-Host integration tests additionally need MSVC/Windows SDK and private fixtures.
-
-From an administrator PowerShell in the repository root:
-
-```powershell
-# Replace the GUID and tool paths with your own values.
-.\internal-boot\Configure.ps1 -UnlockDriveLetter U `
-  -WindowsEspGuid 'YOUR-WINDOWS-ESP-GUID'
-.\research\headless\build-unlock.ps1 `
-  -Clang 'C:\TOOLS\LLVM20\bin\clang.exe' `
-  -LldLink 'C:\TOOLS\LLVM20\bin\lld-link.exe'
-
-# Stage and append a separate F8 test entry; retain existing boot priority.
-.\internal-boot\Headless.ps1 -Assets '.\assets' -Register
-```
-
-Without an action switch, `Headless.ps1 -Assets '.\assets'` only stages files.
-Configuration and build do not register a boot entry.
-
-1. Save work and fully power off. On the tested ASUS firmware, select
-   **F8 → GPU Headless UNLOCK**.
-2. **No key press is needed.** The wrapper shows its status text and proceeds
-   automatically; there is no Esc or timeout window.
-3. The screen becomes black while the RTX GOP is removed. The child attempts
-   once and the wrapper starts Windows directly. Do not reset between unlock and
-   Windows. Confirm display recovery and [measure](docs/BENCHMARK.en.md).
-4. Only after that F8 test succeeds, enable default automatic boot:
-
-   ```powershell
-   .\internal-boot\Headless.ps1 -EnableAutomatic -ConfirmedSuccess
-   ```
-
-That explicit action places headless first and Windows Boot Manager second and
-disables Windows Fast Startup. Test registration alone does not. Publishing this
-release does not change the research PC's current default boot selection.
-
-**There is no Esc cancel window in this headless route.** The wrapper shows its
-status text and proceeds automatically. On failure or if Windows does not return,
-fully power off and choose **F8 → Windows Boot Manager**.
-
-```powershell
-.\internal-boot\Headless.ps1 -RestoreWindowsFirst
-```
-
-Windows-first recovery is independent of experimental EFI/build artifacts and
-still works without saved state. Restoring the prior Fast Startup setting needs
-that state; retain it and backups. [Recovery details](docs/HEADLESS.en.md#recovery).
-
-
-</details>
-
-## Original B650M results and limits
-
-The original B650M hardware run's successful child reported SS0 `0x88888888`, SS1 `0x8`, BME disabled, zero
-remaining mappings, completed cleanup and one FLR. The wrapper verified the released
-topology before Windows entry. Windows display recovery was observed by the operator.
-
-| CUDA 12.6 / cuBLAS 12.6, 4096 × 4096 | Three-run median |
-|---|---:|
-| FP32 pedantic | 22.85 TFLOPS |
-| FP16 Tensor / FP32 accumulation | 124.97 TFLOPS |
-| BF16 Tensor / FP32 accumulation | 128.93 TFLOPS |
-
-Future runs of the [benchmark tool](docs/BENCHMARK.en.md) also measure TF32 separately.
-The historical measurements above predate that addition and have no TF32 result.
-
-There is **no contemporary controlled locked baseline** for this headless boot,
-so these values do not establish an unlock percentage. They do not establish game
-or ComfyUI gains, long-term stability, sleep/hibernate resume or repeated automatic
-cold-boot reliability. [Sanitized measurements](evidence/headless-handoff/summary.json)
-and [earlier results](docs/RESULTS.en.md) describe separate experiments.
-
-For the other machines' measurements, see [B660M Profile 2](docs/COMPATIBILITY.en.md),
-[X870 USB evidence](evidence/x870-3090ti-usb/README.md) and
-[B660-PLUS / 3060 USB evidence](evidence/b660plus-3060-usb/README.md) (controlled locked
-baseline: FP16 1.88–1.92×, BF16 1.92–1.95×, TF32 1.93–1.94× over two boots). Those results are tied
-to their reported builds; a later successful build or host test does not extend
-the physical test record.
-
-## Check existing captures
-
-An [offline compatibility checker](docs/CHECK-COMPATIBILITY.en.md) explains whether
-existing probe captures fit the automatic local-profile route and what is missing.
-It needs only Python 3.10+ and runs no probe or unlock:
-
-```powershell
-python -I research/profile/check-compatibility.py "D:\RTX3090-UNLOCK"
-```
-
-A candidate still needs profile generation, host tests and hardware validation.
-An out-of-scope result does not rule out an exact existing fixed profile.
-Use `--json` for a reviewed-shareable report with limited model/topology observations;
-paste it into the optional offline report field in a [compatibility issue](https://github.com/impacifist/Windows-GPU-UNLOCK/issues/new?template=compatibility.yml).
-The guide also covers comparing two reports to investigate common differences.
-
-## Implementation and boundaries
-
-The [GPU family layer](docs/GPU-FAMILIES.en.md) shares reviewed GA102/GA104/GA106
-traits and identical firmware templates, while exact card/platform pins remain
-separate. Existing profile names and support scope are unchanged.
-
-Headless is a separate compile-time profile. Exact GPU/PROM/PCI state, firmware
-driver code, ownership, cold state, immutable selectors and cleanup checks remain.
-The child logs to files only and rejects physical GOP reappearance or changed
-console/input interfaces. Ordinary builds retain their AMD display guards.
-Do not remove checks or substitute a PROM hash to force another machine through.
-
-| Path | Purpose |
-|---|---|
-| `tools/` | Convenience launchers (`Launch-Utility.cmd`/`.ps1`), GUI/CLI management utility, firmware downloader, and compatibility tools |
-| `internal-boot/`, `research/headless/` | Internal/headless source, local build, installation and host tests |
-| `unlock/`, `release/` | Preserved legacy USB manual implementation and historical artifacts |
-| `benchmark/`, `evidence/` | Measurement tools and selected public evidence |
-| `docs/` | Compatibility, assets, boot guides and limitations |
-
-No VBIOS flashing or Windows driver replacement is part of the procedure.
-Driver 617.14 was unchanged in the documented run. Host mock tests do not add hardware
-support. New systems require [compatibility reporting](docs/CONTRIBUTING.en.md) and
-[portability validation](docs/PORTABILITY.en.md). A machine inside the hardware-proven envelope
-can build and test its own local profile with the [new-machine pipeline](docs/NEW-MACHINE.en.md).
-This experimental workflow inventories NVIDIA display devices, but unpinned deep capture is
-limited to one reviewed RTX 3090 / 3090 Ti, RTX 3060 12GB, RTX 3060 Ti `24c9` or RTX 3070 `2484` identity in the reviewed PCI/BAR state. A separate exact-pinned read-only capture also admits the reviewed RTX 3080 10GB LHR `2216` identity; this adds no local-profile or write admission.
-The generic probe also records optional parent PCI information when its observation
-conditions match, helping investigate motherboard differences. This does not enable an unlock or correct PCI state. A generated local
-profile does not add another verified machine profile. USB write builds require all
-22 host jobs, including fresh PCI identity checks, input policy and the topology-specific complete driver-release replay, and unchanged profile,
-fixtures and build inputs; hardware validation is still required. Within this envelope
-the generic probe discovers the bus automatically and the generated profile pins it per
-machine. An optional `-TargetBus` constrains discovery and resumed captures.
-LOCAL discovery also accepts captured PNP0A03/PNP0A08 root identities and up to 16 PCI
-path nodes, pinning the complete ancestry and checking the exact PCI parent. This
-experimental bridge-chain support still requires per-machine validation.
-LOCAL discovery and generation can pin a unique target on any 16-bit PCI segment.
-Prepare, release and PCI access must match that segment as well as the captured bus;
-nonzero-segment operation is experimental and still needs physical validation.
-Single-RTX systems may have no iGPU or separate EDID driver on the non-aggregate path.
-Without a separate EDID driver, non-aggregate LOCAL generation/replay accepts one
-to four unique NVIDIA display children. Three/four-child paths remain experimental;
-four-child coverage is host-only. EDID-driver and aggregate generation retain a two-child limit.
-Recognized AMI aggregate consoles with one or
-two display children can generate an experimental local profile and require their own
-prepare/release replay; this does not establish another hardware success. Multiple NVIDIA GPUs are not generated.
-Staging the unlock package needs `-StageUnlock`.
-
-## License and attribution
+## 9. License and attribution
 
 The port and reused core are **GPL-2.0-only**; EDK2 and separately attributed
 components retain their licenses. Based on
 [rough2515-hub/rtx3080-unlock-public](https://github.com/rough2515-hub/rtx3080-unlock-public/tree/a08254d269af30ace9e57237abd3d8e6c261e8f5)
 and [Zagitta/gpu-unlock](https://github.com/Zagitta/gpu-unlock/tree/0ebdb1c6308b6a2072be5bf04513472942541956).
 Preserve [LICENSE](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md) and
-[change history](CHANGES.md). NVIDIA firmware, PROM/BIOS images, drivers and CUDA
-DLLs are not redistributed in this source release.
+[change history](CHANGES.md). NVIDIA firmware, PROM/BIOS images, drivers and
+CUDA DLLs are not redistributed in this source release.

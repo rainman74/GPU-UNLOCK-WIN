@@ -8,7 +8,7 @@
 
 | 진입점 | 현재 목적과 부수 효과 | 제안 |
 |---|---|---|
-| [README](../README.ko.md), [호환성](COMPATIBILITY.ko.md) | 정확한 지원 경로 선택; 실행 명령이 아님 | 경로별 대표 안내 연결 유지 |
+| [README](../README.md), [호환성](COMPATIBILITY.ko.md) | 정확한 지원 경로 선택; 실행 명령이 아님 | 경로별 대표 안내 연결 유지 |
 | [collect_compatibility.py](../tools/collect_compatibility.py) | Windows 인벤토리 출력; 업로드/언락 없음 | 인벤토리 전용 유지 |
 | [check-compatibility.py](../research/profile/check-compatibility.py) | 기존 캡처 오프라인 평가; 프로브 실행/프로필 생성 없음 | 스테이징과 분리 유지 |
 | [new-machine.ps1](../research/profile/new-machine.ps1) | 프로브/프로필/검사/패키지 재개 흐름; USB 파일 스테이징 가능; 언락 스테이징은 `-StageUnlock` 필요 | PR112 검토 중 기존 명령 유지; 단순 인벤토리로 소개하지 않음 |

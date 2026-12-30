@@ -1,6 +1,6 @@
 # PC를 확인하고 결과를 공유하세요
 
-[English](START-HERE.en.md) · **한국어** · [프로젝트로 돌아가기](../README.ko.md)
+[English](START-HERE.en.md) · **한국어** · [프로젝트로 돌아가기](../README.md)
 
 **언락을 시도하지 않아도** 기여할 수 있습니다. Windows 인벤토리부터 시작하거나 이미 보유한 캡처 파일을 검사하세요.
 

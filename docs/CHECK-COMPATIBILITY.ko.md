@@ -1,6 +1,6 @@
 # 언락 실행 없이 기존 진단 자료 확인하기
 
-[English](CHECK-COMPATIBILITY.en.md) | **한국어** | [README](../README.ko.md)
+[English](CHECK-COMPATIBILITY.en.md) | **한국어** | [README](../README.md)
 
 파일 지문과 관찰한 Windows 결과를 하나로 묶으려면 [증거 보고 도구](EVIDENCE-REPORT.ko.md)를 사용하세요. 같은 오프라인 검사를 재사용하며 실험을 실행하지 않습니다.
 

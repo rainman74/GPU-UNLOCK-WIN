@@ -26,7 +26,7 @@ generation and its separate contributor reports are described below.
 | `h610m-3060` | Gigabyte H610M H BIOS FC / i5-14400 (iGPU enabled, no GOP) / Gigabyte GA106 RTX 3060 12GB | USB only, two display children; contributor report |
 | `b660m-3090ti` | ASUS TUF GAMING B660M-E D4 BIOS 4003 / i7-12700F (no iGPU) / Colorful RTX 3090 Ti | Internal; one contributor-reported cold boot |
 | `b760m-3080lhr` | Maxsun MS-Terminator B760M D4 BIOS H7.8G / i5-12490F (no iGPU) / Maxsun RTX 3080 10 GB LHR | Internal; contributor report (issue #28) |
-| `z590-ud-ac-3080lhr` | Gigabyte Z590 UD AC BIOS F11b / i9-11900K (no iGPU GOP in capture) / Gigabyte RTX 3080 10 GB LHR (1458:403f) | Internal headless; code-supported candidate only, no hardware run yet |
+| `z590-ud-ac-3080lhr` | Gigabyte Z590 UD AC BIOS F11b / i9-11900K (no iGPU GOP in capture) / Gigabyte RTX 3080 10 GB LHR (1458:403f) | Internal headless; owner-confirmed manual hardware validation, final automatic cold-boot gate pending |
 
 The latest tag is the source-only pre-release v0.3.1; this source tree includes
 later work, including the USB route and X870 profile. Hardware reports describe
@@ -248,9 +248,9 @@ games/ComfyUI, long-term stability and other RTX 3080 cards remain unverified.
 Select this profile with `research/headless/build-unlock.ps1 -HardwareProfile b760m-3080lhr`
 and `internal-boot/Configure.ps1 -HardwareProfile b760m-3080lhr`.
 
-## Candidate profile 8: Gigabyte Z590 UD AC / BIOS F11b / RTX 3080 10 GB LHR (1458:403f)
+## Profile 8: Gigabyte Z590 UD AC / BIOS F11b / RTX 3080 10 GB LHR (1458:403f)
 
-**Code-supported candidate; no hardware unlock, Windows handoff or recovery run is recorded yet.**
+**Owner-confirmed manual hardware validation on 2026-12-30; automatic boot order configured; final automatic cold-boot gate pending.**
 
 The profile was derived from two complete, agreeing read-only captures from separate full shutdowns on 2026-12-30. Captured values:
 
@@ -269,7 +269,7 @@ The profile was derived from two complete, agreeing read-only captures from sepa
 
 The source selects the non-aggregate headless path (`GU_CONSOLE_AGGREGATE=0`) and does not use the B760M aggregate-console allowances. Console text/GFX and EDID fingerprints are new Z590 F11b values; nvgop is the already-reviewed `0x6000a` code (`8924ba48…`).
 
-Select it for build/configuration with `-HardwareProfile z590-ud-ac-3080lhr` (`research/headless/build-unlock.ps1`, `internal-boot/Configure.ps1`). The profile is headless-only and remains a **candidate** until its own supervised hardware evidence exists; the fixture-based host suite passes on this branch, but neither this source nor compiling it adds a hardware-support claim or enables automatic boot. It is not added to `research/profile/proven.json`.
+Select it for build/configuration with `-HardwareProfile z590-ud-ac-3080lhr` (`research/headless/build-unlock.ps1`, `internal-boot/Configure.ps1`). The profile is headless-only. Manual headless boots, Windows/display recovery and the owner's DSpark end-to-end benchmark passed; the exact z590 build metadata is `HardwareTested=true`. The automatic order is enabled, but the final automatic cold-boot validation is still pending. It is not added to `research/profile/proven.json`.
 
 ## Reported local-profile success
 

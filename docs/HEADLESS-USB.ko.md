@@ -1,6 +1,6 @@
 # USB 스틱 headless 언락 — BitLocker
 
-[English](HEADLESS-USB.en.md) | **한국어** | [README](../README.ko.md) | [내부 headless 안내](HEADLESS.ko.md)
+[English](HEADLESS-USB.en.md) | **한국어** | [README](../README.md) | [내부 headless 안내](HEADLESS.ko.md)
 
 이 페이지는 영어 [Headless USB 안내](HEADLESS-USB.en.md)의 BitLocker 절만 옮긴
 것입니다. 빌드, 스틱 구성, 사용 절차는 영어 문서를 따르세요.

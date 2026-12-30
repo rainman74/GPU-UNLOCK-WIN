@@ -1,5 +1,23 @@
 # Changes
 
+## Unreleased — consolidated RTX 3080 README and documentation cleanup
+
+- Rewrite the root `README.md` as the single entry point: current Z590 /
+  RTX 3080 validation status, complete internal-ESP installation steps,
+  no-timeout boot flow, log verification, DSpark and cuBLAS measurement
+  guidance, and the path for bringing up other RTX cards with their own exact
+  profiles.
+- Document that the LLVM toolchain remains a local, git-ignored `.cache`
+  download fetched and verified by `tools\pinned-probe\00-get-llvm.cmd`; it is
+  not committed through Git LFS.
+- Remove the obsolete root `README.ko.md` and `RELEASE-v0.2.0.md`. Update
+  links in the affected docs and preserve the important release guidance in
+  the consolidated README. Other Korean detailed docs remain in `docs/`.
+- Update the Z590 compatibility entry to owner-confirmed manual hardware
+  validation, configured automatic order and a still-pending final automatic
+  cold-boot gate. The general manual and hardware-validation boundaries are
+  unchanged.
+
 ## Unreleased — Z590 hardware-validation metadata
 
 - Mark the exact `z590-ud-ac-3080lhr` profile as hardware tested in both the

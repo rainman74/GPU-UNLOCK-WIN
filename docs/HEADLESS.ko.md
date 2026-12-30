@@ -1,6 +1,6 @@
 # 내부 headless 언락 → Windows
 
-[English](HEADLESS.en.md) | **한국어** | [README](../README.ko.md)
+[English](HEADLESS.en.md) | **한국어** | [README](../README.md)
 
 v0.3.1 소스 사전 릴리스는 2026-10-24 ASUS BIOS 3057 / RTX 3090 Founders Edition
 한 대의 성공을 기록합니다. 모든 모니터를 RTX에 연결했고, 해제 전 RTX 물리 GOP 1개,

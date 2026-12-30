@@ -1,6 +1,6 @@
 # Portability design and validation gates
 
-[English README](../README.md) | [한국어 README](../README.ko.md)
+[English README](../README.md)
 
 This is a staged design, **not a declaration of expanded EFI support**. The present implementation and successful-case binary remain exact-machine experiments. Universal execution across all GPUs or firmware cannot be promised from the available evidence.
 
