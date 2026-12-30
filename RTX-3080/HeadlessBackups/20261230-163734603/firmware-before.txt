@@ -1,0 +1,27 @@
+
+Start-Manager für Firmware
+--------------------------
+Bezeichner              {fwbootmgr}
+displayorder            {bootmgr}
+                        {09e9e03c-f25e-11f0-b5c3-806e6f6e6963}
+timeout                 1
+
+Windows-Start-Manager
+---------------------
+Bezeichner              {bootmgr}
+device                  partition=\Device\HarddiskVolume3
+path                    \EFI\MICROSOFT\BOOT\BOOTMGFW.EFI
+description             Windows Boot Manager
+locale                  de-DE
+inherit                 {globalsettings}
+default                 {current}
+resumeobject            {ee610899-212f-11f0-b421-502f9b6aef5e}
+displayorder            {current}
+toolsdisplayorder       {memdiag}
+timeout                 30
+
+Firmwareanwendung (101fffff)
+----------------------------
+Bezeichner              {09e9e03c-f25e-11f0-b5c3-806e6f6e6963}
+device                  partition=A:
+description             UEFI: VendorCoProductCode 2.00, Partition 1

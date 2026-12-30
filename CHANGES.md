@@ -1,5 +1,19 @@
 # Changes
 
+## Unreleased — owner RTX 3080 rollback archive in the repository
+
+- Add `RTX-3080/` with the pre-timeout `HEADLESS.EFI` /
+  `UNLOCK-HEADLESS.EFI` pair, its matching `headless-state.json`, the old
+  package manifest and the BCD registration backups. The folder is an
+  owner-specific rollback archive, not a generic build. The EFI files contain
+  local partition and boot identifiers and must not be used on other machines.
+- `RTX-3080/README.md` records the old hashes, the source commit `686b265`
+  (`backup/pre-no-timeout`), the current no-timeout commit `238dc07`, the
+  rollback steps and the public-repository warning. `SHA256SUMS.txt` covers
+  every archived file.
+- No runtime behavior, installed `F:` package, boot order or automatic-boot
+  state is changed by this archive commit.
+
 ## Unreleased — headless route without Esc or timeout windows
 
 - Remove the five-second keyboard window from the headless wrapper and the

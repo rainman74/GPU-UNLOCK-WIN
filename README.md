@@ -102,6 +102,11 @@ tree has changes beyond that tag, including the USB route and X870 profile; thos
 are not a newly published release. Build locally with your own partition GUIDs.
 Firmware assets and private, partition-specific EFI binaries are not bundled.
 
+One owner-specific exception is kept explicitly in this fork: the
+`RTX-3080/` folder contains the old EFI pair, matching state and BCD backups
+for one Gigabyte Z590 / RTX 3080 machine as a rollback archive. Those binaries
+are machine-specific and must not be used on another PC.
+
 [All reported working setups and profile coverage](docs/CONFIRMED-SETUPS.en.md) · [Complete issue audit](docs/ISSUE-AUDIT.en.md).
 
 ## Choose the correct boot path
