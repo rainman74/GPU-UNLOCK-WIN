@@ -3590,8 +3590,8 @@
     },
     {
       "path": "docs/GPU-FAMILIES.md",
-      "bytes": 6547,
-      "sha256": "ade713504deb5658be7cb529b9754650579a047e95fa47499964b1f271fa3d47"
+      "bytes": 6697,
+      "sha256": "1abed0888e8295f78c170d795cf7a47c1d67b2bd5645718dceb3d4a1c5b7c8cc"
     },
     {
       "path": "docs/GUIDE.md",
@@ -4444,6 +4444,11 @@
       "sha256": "03b8c257be5f78462d006d8563cea9a623d7b6d5fe50e793e021ca9077330417"
     },
     {
+      "path": "internal-boot/unlock/ga10x-family-b650m.c",
+      "bytes": 1646,
+      "sha256": "2d965c05dc7ff3017a5b681d06ff6430c01fddd3e16b59a6fd0e5e2b49b29cbb"
+    },
+    {
       "path": "internal-boot/unlock/ga10x-family-b660m-3070ti.c",
       "bytes": 1624,
       "sha256": "20f7149671a41e7cd6623861b50b9b84a34e73f18928d2d98cbbd6220b149598"
@@ -4465,8 +4470,8 @@
     },
     {
       "path": "internal-boot/unlock/ga10x-family-data.c",
-      "bytes": 2504,
-      "sha256": "22c8bed33cfeddda28eec9b117f47c19d7adbc4997cf160b2ec108edd1ba5088"
+      "bytes": 2914,
+      "sha256": "f8b85292e43720118f72a7dbd396dac45975eab735c9a962b195309facce8e9a"
     },
     {
       "path": "internal-boot/unlock/ga10x-family-h610m.c",
@@ -4475,13 +4480,13 @@
     },
     {
       "path": "internal-boot/unlock/ga10x-family-profile.h",
-      "bytes": 1660,
-      "sha256": "72b8073da6042e976ad644d2a4179d55d0dc43dd36c80e1e37bd413f054c164f"
+      "bytes": 1737,
+      "sha256": "dd2f369b05d33624f3464db0731c56787c26ea2bd8b478f6c3b11c1e0818a3ee"
     },
     {
       "path": "internal-boot/unlock/ga10x-family-table.h",
-      "bytes": 1107,
-      "sha256": "1ece4b4f11a7f159360fab969858c8a539bd854eca0dfaa8f93508066b64902b"
+      "bytes": 1277,
+      "sha256": "4d974d0a4cc11673fb180daf4d35dae9ebc410c4d5c0b2287997fdb22c1d6e83"
     },
     {
       "path": "internal-boot/unlock/ga10x-family-z590.c",
@@ -4495,8 +4500,8 @@
     },
     {
       "path": "internal-boot/unlock/ga10x-family.h",
-      "bytes": 5175,
-      "sha256": "95e56cf5f6c08ded50d4c3980c2a6ce5e96632582a98d415ea024ddbc8b4a03a"
+      "bytes": 5407,
+      "sha256": "70c86f6d22f5a6df593ee3f96f7e89693d75143aa2f48e0ce7f00708f79d86a6"
     },
     {
       "path": "internal-boot/unlock/gpu-family.h",

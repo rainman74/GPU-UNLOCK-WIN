@@ -3,11 +3,13 @@
 #include "ga10x-family.h"
 
 extern const GU_GA10X_GPU_POLICY GuGa10xPolicyGa102Rtx3080Lhr;
+extern const GU_GA10X_GPU_POLICY GuGa10xPolicyGa102Rtx3090Fe;
 extern const GU_GA10X_GPU_POLICY GuGa10xPolicyGa102Rtx3090Ti;
 extern const GU_GA10X_GPU_POLICY GuGa10xPolicyGa104Rtx3070Ti;
 extern const GU_GA10X_GPU_POLICY GuGa10xPolicyGa104Rtx3060;
 extern const GU_GA10X_GPU_POLICY GuGa10xPolicyGa106Rtx3060;
 
+extern const GU_GA10X_CARD GuGa10xCardB650M3090Fe;
 extern const GU_GA10X_CARD GuGa10xCardB760M3080Lhr;
 extern const GU_GA10X_CARD GuGa10xCardZ5903080Lhr;
 extern const GU_GA10X_CARD GuGa10xCardB660M3070Ti;
@@ -15,6 +17,7 @@ extern const GU_GA10X_CARD GuGa10xCardB660M3090Ti;
 extern const GU_GA10X_CARD GuGa10xCardB660Plus3060;
 extern const GU_GA10X_CARD GuGa10xCardH610M3060;
 
+extern const GU_GA10X_PLATFORM GuGa10xPlatformB650M3057;
 extern const GU_GA10X_PLATFORM GuGa10xPlatformB760MH78G;
 extern const GU_GA10X_PLATFORM GuGa10xPlatformZ590F11B;
 extern const GU_GA10X_PLATFORM GuGa10xPlatformB660M4003;
