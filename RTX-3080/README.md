@@ -11,9 +11,14 @@
 > Windows-Treiber, keine BitLocker-Schlüssel und keine Zugangsdaten enthalten.
 
 Der Ordner sichert den Stand **vor** dem Entfernen der Esc-Zeitfenster
-(Quellcommit `686b265`, Branch `backup/pre-no-timeout`). Auf `F:` liegt aktuell
-der Nachfolger ohne Timeout (`238dc07`). Die Dateien hier werden vom Tool nicht
-automatisch geladen.
+(Quellcommit `686b265`, Branch `backup/pre-no-timeout`). Auf der dedizierten
+ESP liegt aktuell der Nachfolger ohne Timeout (`238dc07`). Die ESP heißt seit
+dem 30.12.2026 `Z:` (Label `UNLOCK`, zuvor `F:`). Die Dateien hier werden vom
+Tool nicht automatisch geladen.
+
+Hinweis: Dieses Archiv entstand, als die ESP noch `F:` hieß. Die historischen
+BCD-Sicherungen und älteren Sicherungsdateien können deshalb noch `F:` nennen.
+Für den aktuellen Stand und alle Wiederherstellungsschritte gilt `Z:`.
 
 ## Inhalt
 
@@ -43,10 +48,10 @@ unabhängig davon erhalten.
 
 Nur wenn du wieder das alte Verhalten mit den Esc-Fenstern willst:
 
-1. Die aktuellen Dateien auf `F:\EFI\WindowsGPUUnlock\` und den aktuellen State
+1. Die aktuellen Dateien auf `Z:\EFI\WindowsGPUUnlock\` und den aktuellen State
    zuerst an einen anderen Ort kopieren.
 2. Aus `HeadlessBackups\pre-no-timeout-20261230-172550\` die beiden alten
-   EFI-Dateien nach `F:\EFI\WindowsGPUUnlock\` kopieren:
+   EFI-Dateien nach `Z:\EFI\WindowsGPUUnlock\` kopieren:
    `HEADLESS.EFI` und `UNLOCK-HEADLESS.EFI`.
 3. `headless-state.json` nach `internal-boot\install\headless-state.json`
    kopieren. State und EFI-Paar müssen zusammenpassen.
@@ -63,9 +68,14 @@ bauen.
 This is an owner-specific rollback archive for one Gigabyte Z590 UD AC
 (BIOS F11b) / RTX 3080 10 GB LHR machine. It preserves the EFI pair, matching
 state and BCD/package backups from before the Esc-timeout removal (source
-commit `686b265`, branch `backup/pre-no-timeout`). The active package on `F:`
-is the no-timeout build from commit `238dc07`; files here are never loaded
+commit `686b265`, branch `backup/pre-no-timeout`). The active package on the
+dedicated ESP is the no-timeout build from commit `238dc07`; since 2026-12-30
+that ESP is `Z:` (label `UNLOCK`, formerly `F:`). Files here are never loaded
 automatically.
+
+Note: this archive was created while the ESP was still called `F:`. Historical
+BCD backups and older backup files may therefore contain `F:` paths. Current
+paths and all restore steps use `Z:`.
 
 **Do not use these files on another computer.** They contain machine-specific
 partition and boot identifiers. The repository is public and this archive is
