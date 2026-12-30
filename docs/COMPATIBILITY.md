@@ -271,6 +271,10 @@ The source selects the non-aggregate headless path (`GU_CONSOLE_AGGREGATE=0`) an
 
 Select it for build/configuration with `-HardwareProfile z590-ud-ac-3080lhr` (`research/headless/build-unlock.ps1`, `internal-boot/Configure.ps1`). The profile is headless-only. Manual headless boots, Windows/display recovery and the owner's DSpark end-to-end benchmark passed; the exact z590 build metadata is `HardwareTested=true`. The automatic order is enabled, and two consecutive automatic cold boots passed on 2026-12-30. It is not added to `research/profile/proven.json`.
 
+The exact hardware configuration, package hashes, validation logs, measurement
+results and recovery notes are recorded in the
+[Z590 UD AC / RTX 3080 10 GB LHR machine record](Z590-UD-AC-3080LHR.md).
+
 ## Reported local-profile success
 
 [Issue #105](https://github.com/impacifist/Windows-GPU-UNLOCK/issues/105) reports a

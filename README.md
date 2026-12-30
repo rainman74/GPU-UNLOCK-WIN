@@ -5,6 +5,7 @@ systems. This fork's active target is the **Gigabyte Z590 UD AC / RTX 3080
 10 GB LHR** configuration documented below.
 
 [Compatibility and existing profiles](docs/COMPATIBILITY.md) ·
+[Z590 / RTX 3080 machine record](docs/Z590-UD-AC-3080LHR.md) ·
 [Internal headless guide](docs/HEADLESS.md) ·
 [Build and validation](docs/BUILD.md) ·
 [Measurement](docs/BENCHMARK.md) ·
@@ -119,6 +120,8 @@ string was intentionally left unchanged.
 This is the full workflow used for the validated machine. Run an elevated
 PowerShell from the repository root. Replace `Z` if your dedicated ESP uses a
 different letter; keep the Windows ESP GUID local and do not publish it.
+The exact hardware evidence, build hashes and run records are in the
+[Z590 / RTX 3080 validated machine record](docs/Z590-UD-AC-3080LHR.md).
 
 ### 2.1 Check the machine and prepare the dedicated ESP
 
@@ -527,14 +530,16 @@ Known boundaries:
   files are not generally redistributed in this source tree. The `RTX-3080/`
   folder, where present, is a machine-specific rollback archive and must not be
   used on another computer.
-- Long-term stability, games/ComfyUI gains, repeated automatic cold boots and
-  sleep/hibernate are not established by the measurements above.
+- Long-term stability, games/ComfyUI gains, more than the two recorded
+  automatic cold boots, and sleep/hibernate are not established by the
+  measurements above.
 
 ## 7. Further documentation
 
 - [Prepare firmware assets](docs/ASSETS.md)
 - [Build and host validation](docs/BUILD.md)
 - [Internal headless route](docs/HEADLESS.md)
+- [Z590 / RTX 3080 validated machine record](docs/Z590-UD-AC-3080LHR.md)
 - [Headless USB route](docs/HEADLESS-USB.md)
 - [Bringing up a new machine](docs/NEW-MACHINE.md)
 - [Portability and fixed-profile addition](docs/PORTABILITY.md)
