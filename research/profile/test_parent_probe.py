@@ -50,7 +50,7 @@ def intake(prefix, folder, checker, comparison):
         text=Path(str(prefix)+'.'+suffix+'.TXT').read_bytes().decode('ascii').replace('\r\n','\n')
         # No diagnostic record is fabricated/reformatted by this Python bridge.
         full=assess(text)
-        expected='recorded' if suffix=='normal' else 'unavailable'
+        expected='recorded' if suffix in ('normal','24c9') else 'unavailable'
         if parent(full)['state']!=expected:raise AssertionError((suffix,parent(full)))
         if field(full,full)!=('same' if suffix=='normal' else 'unavailable'):
             raise AssertionError('Missing/failed observations became the same')
@@ -99,7 +99,7 @@ def main():
              'research/pci-decode/efi-capture.c','research/pci-decode/snapshot.c','internal-boot/unlock/sha256.c']
     flags=[args.clang,'-std=c11','-O1','-Wall','-Wextra','-Werror','-D_CRT_SECURE_NO_WARNINGS',
            '-DGU_DIAGNOSTIC_ONLY','-DGU_DIAGNOSTIC_PROBE','-DGU_PROBE_GENERIC','-DGU_PROBE_AUTO_BUS',
-           '-DGU_PROBE_PARENT_BASELINE','-I',str(ROOT/'deps/edk2/MdePkg/Include'),'-I',str(ROOT/'deps/edk2/MdePkg/Include/X64')]
+           '-DGU_PROBE_PARENT_BASELINE','-DGU_DS_GENERIC_PARENT_CAPTURE','-I',str(ROOT/'deps/edk2/MdePkg/Include'),'-I',str(ROOT/'deps/edk2/MdePkg/Include/X64')]
     results=[]
     checker=load('parent_producer_checker','check-compatibility.py')
     comparison=load('parent_producer_comparison','compare-compatibility.py')

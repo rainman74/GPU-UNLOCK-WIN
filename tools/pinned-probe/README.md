@@ -75,6 +75,8 @@ discovery and exact-pinned capture under the same bounded
 PCI-config/BAR/PROM/driver-image read guards. Exact-pinned builds remain an
 optional additional restriction: they add a compile-time subsystem pin and an
 explicit PCI bus.
+The optional parent-baseline observation uses the same desktop allowlist in the
+read-only probe build and does not widen the separate decode-correction path.
 
 This read-only admission does **not** add a write profile, change
 `research/profile/proven.json`, or make local-profile generation accept a new

@@ -4240,8 +4240,8 @@
     },
     {
       "path": "internal-boot/boot/test_probe_parent.c",
-      "bytes": 9723,
-      "sha256": "5009948291f1f70561dfb3fe3b29f3c321dc2172c37fd7aa524f3563d6e2d685"
+      "bytes": 9749,
+      "sha256": "6458e0fc24d58758a84b29f66d2a7662ab423e02fcb2e7c8c02c97eac8da2cef"
     },
     {
       "path": "internal-boot/boot/test_probe_pinned.c",
@@ -5020,8 +5020,8 @@
     },
     {
       "path": "research/pci-decode/README.md",
-      "bytes": 55075,
-      "sha256": "671f75c1c04ed3ff273422cb48d79e1e083b5281073f0fed84a74002e595c914"
+      "bytes": 55339,
+      "sha256": "0b853e3047482d0df2ca97efe9d05c7f2c4fb16ad6d35bbd624e8c5aa60943d3"
     },
     {
       "path": "research/pci-decode/WINDOWS-HOST.md",
@@ -5055,8 +5055,8 @@
     },
     {
       "path": "research/pci-decode/efi-capture.c",
-      "bytes": 9356,
-      "sha256": "60fd87127dcf8581fbc39e461d5e7cb20c82fad5059bf049bc07c3b6dd6ad7f8"
+      "bytes": 9882,
+      "sha256": "4c07c204181145a66c4d67e69ab5d8dd7d96a47ebef8aa7b93dcd663f03c7b4a"
     },
     {
       "path": "research/pci-decode/efi-capture.h",
@@ -5080,13 +5080,13 @@
     },
     {
       "path": "research/pci-decode/snapshot.c",
-      "bytes": 4287,
-      "sha256": "116aea0bf375299b4ca6cb698e4aabf1ef4b9cd2a4cc07ad694938d1162051eb"
+      "bytes": 5444,
+      "sha256": "60a4a6770ff736809c154534672f873ae0d2b907af2d3f5fd75ab89f53c6e016"
     },
     {
       "path": "research/pci-decode/snapshot.h",
-      "bytes": 1307,
-      "sha256": "68f07a25fc835f40cb369841bb450b043258eee0842b4e5f2fc8d9a3997c2ee5"
+      "bytes": 1572,
+      "sha256": "86efcb2d0568fc200264d35f7546e292f6abf685e8f39b4fa73d7212690f9008"
     },
     {
       "path": "research/pci-decode/stop-transition.c",
@@ -5195,8 +5195,8 @@
     },
     {
       "path": "research/profile/build-probe.ps1",
-      "bytes": 5369,
-      "sha256": "40b2f4b5728e6e653b96fff189a641c4a318c3ca1d8a53ca38acc66b720f3577"
+      "bytes": 5402,
+      "sha256": "14ad3445939f89bfeafe25e8d0b2c5dd87e3bcb20b78d34b7541f660e78218d3"
     },
     {
       "path": "research/profile/capture_graph.py",
@@ -5290,8 +5290,8 @@
     },
     {
       "path": "research/profile/probe-manifest.ps1",
-      "bytes": 4077,
-      "sha256": "443078e4e27d709b53a21929a92aca7000df8f705262da737d18594fc04a7fcc"
+      "bytes": 4110,
+      "sha256": "172306379c4028a7738a7bc732a8765465c1eb0ddf318c1a1b290cee902099e3"
     },
     {
       "path": "research/profile/proven.json",
@@ -5580,8 +5580,8 @@
     },
     {
       "path": "research/profile/test_parent_probe.py",
-      "bytes": 8919,
-      "sha256": "0bb7c8cc4d49c264b73d716e907d152aa5b19d94efc221b49dc3cd04e5b41b1e"
+      "bytes": 8963,
+      "sha256": "88141ea1d552cf8ab14186294b33c53dae06f6b2f4a20b400fc0069cfe0c8fd5"
     },
     {
       "path": "research/profile/test_pe_bounds.py",
@@ -5765,8 +5765,8 @@
     },
     {
       "path": "tools/pinned-probe/README.md",
-      "bytes": 5329,
-      "sha256": "825727bc93586bf1504e1de7369b63e13d533612db40eff1db3ecfc318ca2c04"
+      "bytes": 5487,
+      "sha256": "1ec7a0b974f842bd0e780ee35e262d19076991bf076f539f15413d2faa2884e7"
     },
     {
       "path": "tools/pinned-probe/llvm-20.1.8.json",

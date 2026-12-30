@@ -363,6 +363,10 @@ The generic diagnostic now links only this read-only layer for optional parent
 baseline records, under `GU_PROBE_PARENT_BASELINE`. Its manifests bind the external
 read-only files; LOCAL input hashes include the same files. Parent records use
 distinct syntax, and the final target/capability check remains before bounded MMIO.
+That probe build also defines `GU_DS_GENERIC_PARENT_CAPTURE`, so optional parent
+records use the same desktop RTX 30 identity allowlist as the generic probe.
+Default `GuDecodeSnapshotValid` and decode-correction eligibility do not inherit
+that read-only widening.
 An unavailable optional observation never permits a changed/NULL method to be
 called. Capability compromise ends the capture using frozen cleanup, without
 continuing into graph services whose methods may have changed. Named probes do
