@@ -107,8 +107,8 @@ The headless installation places `HEADLESS.EFI` and `UNLOCK-HEADLESS.EFI` in the
 dedicated ESP, preserving existing Windows EFI files and the original manual EFI.
 Keep local state/backups; they are recovery inputs, not public release files.
 
-Save work, fully shut down, power on and select **F8 → GPU Headless UNLOCK -
-EXPERIMENTAL** on the tested ASUS firmware. **Do not press T, U or Enter.**
+Save work, fully shut down, power on and select **F8 → GPU Headless UNLOCK** on
+the tested ASUS firmware. **Do not press T, U or Enter.**
 Wait for the automatic path. Do not reset between unlock and Windows.
 
 | Stage | Expected behavior / Esc |

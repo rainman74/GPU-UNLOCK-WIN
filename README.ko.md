@@ -124,7 +124,7 @@ MSVC/Windows SDK와 개인 fixture가 필요합니다.
 설정·빌드는 부팅 항목을 등록하지 않습니다.
 
 1. 작업을 저장하고 완전히 전원을 끕니다. 시험한 ASUS에서는
-   **F8 → GPU Headless UNLOCK - EXPERIMENTAL**을 선택합니다.
+   **F8 → GPU Headless UNLOCK**을 선택합니다.
 2. **T·U·Enter를 누르지 말고 기다립니다.** 최초 5초 안의 Esc는 해제·언락을 생략하고
    Windows로 직접 들어갑니다.
 3. RTX GOP를 제거하면 화면이 검게 변합니다. Child가 한 번 시도하고 wrapper가

@@ -1941,7 +1941,7 @@ Add-Type -AssemblyName System.Windows.Forms
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="16">
                     <StackPanel>
                         <TextBlock Text="Internal Headless ESP Route" FontSize="16" FontWeight="Bold" Foreground="#89B4FA" Margin="0,0,0,10"/>
-                        <TextBlock Text="Configures an internal dedicated FAT32 ESP partition and registers a UEFI BCD boot entry ('GPU Headless UNLOCK - EXPERIMENTAL'). Allows direct F8 testing from internal SSD." FontSize="12" Foreground="#A6ADC8" Margin="0,0,0,14" TextWrapping="Wrap"/>
+                        <TextBlock Text="Configures an internal dedicated FAT32 ESP partition and registers a UEFI BCD boot entry ('GPU Headless UNLOCK'). Allows direct F8 testing from internal SSD." FontSize="12" Foreground="#A6ADC8" Margin="0,0,0,14" TextWrapping="Wrap"/>
 
                         <Border Background="#252538" CornerRadius="6" Padding="14" Margin="0,0,0,14" BorderBrush="#313244" BorderThickness="1">
                             <StackPanel>

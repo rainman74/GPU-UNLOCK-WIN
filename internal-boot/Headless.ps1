@@ -7,7 +7,7 @@ $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 . (Join-Path $PSScriptRoot 'install/headless-package.ps1')
 $stateFile=Join-Path $PSScriptRoot 'install/headless-state.json'
 $power='HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Power'
-$entryName='GPU Headless UNLOCK - EXPERIMENTAL';$entryPath='\EFI\WindowsGPUUnlock\HEADLESS.EFI'
+$entryName='GPU Headless UNLOCK';$entryPath='\EFI\WindowsGPUUnlock\HEADLESS.EFI'
 function Bcd([string[]]$a){$v=@(& bcdedit @a);if($LASTEXITCODE -ne 0){throw ('BCDEdit failed: '+($a -join ' '))};return ($v -join "`r`n")}
 function Order([string]$text){
  $m=[regex]::Match($text,'(?ms)^displayorder\s+(.*?)(?=\r?\n\S|\z)');if(!$m.Success){throw 'No firmware order'}

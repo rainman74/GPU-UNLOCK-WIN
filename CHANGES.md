@@ -1,5 +1,12 @@
 # Changes
 
+## Unreleased — shorter headless boot-entry name
+
+- Rename the headless boot entry from `GPU Headless UNLOCK - EXPERIMENTAL` to
+  `GPU Headless UNLOCK` in the registration scripts, documentation and local
+  boot-menu label. Hardware validation status, EFI files, boot order and
+  automatic-boot policy are unchanged.
+
 ## Unreleased — German BCD identifier support for headless registration
 
 - `internal-boot/Headless.ps1::Ids` and

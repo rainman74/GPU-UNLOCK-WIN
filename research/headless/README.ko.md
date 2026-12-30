@@ -269,7 +269,7 @@ Windows LastBootUpTime은 같은 날 02:43:40 KST였고 사용자가 재부팅 �
 
 동작 순서는 다음과 같다.
 
-1. F8에서 새 **GPU Headless UNLOCK - EXPERIMENTAL**을 선택한다.
+1. F8에서 새 **GPU Headless UNLOCK**을 선택한다.
 2. 초기 5초 동안 Esc를 누르면 아무 GPU 변경 없이 Windows로 간다. 아무 키도 누르지
    않으면 정확한 RTX 신원·GOP·driver binding·경로·입력·보호 graph를 검사한다.
 3. 콘솔 소비자 세 관계, 같은 AMI 드라이버가 관리하는 출력용/EDID 전용 두 child의

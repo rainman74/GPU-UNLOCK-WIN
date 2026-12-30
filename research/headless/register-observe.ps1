@@ -44,7 +44,7 @@ if($HeadlessUnlock){
  $childTarget=Join-Path $root 'EFI\WindowsGPUUnlock\UNLOCK-HEADLESS.EFI'
  if(Test-Path -LiteralPath $childTarget){if((Get-FileHash -LiteralPath $childTarget).Hash -ne $childHash){throw 'Different headless child exists; refusing overwrite'}}
  else{[IO.File]::Copy($child,$childTarget,$false)}
- $name='GPU Headless UNLOCK - EXPERIMENTAL';$path='\EFI\WindowsGPUUnlock\HEADLESS.EFI'
+ $name='GPU Headless UNLOCK';$path='\EFI\WindowsGPUUnlock\HEADLESS.EFI'
 }elseif($ConsoleR2){
  $m=Get-Content -LiteralPath (Join-Path $repo 'internal-boot/boot/build/r2/manifest.json') -Raw | ConvertFrom-Json
  if($m.Mode -ne 'single-rtx-console-consumers-only' -or $m.RequiresHumanKey -ne $false -or $m.CanUnlock -ne $false -or $m.CanDetach -ne $true -or $m.CanDetachNvOwner -ne $false -or $m.CanDetachRuntimeEdid -ne $false -or $m.CanRemoveGop -ne $false){throw 'Unexpected R2 capabilities'}

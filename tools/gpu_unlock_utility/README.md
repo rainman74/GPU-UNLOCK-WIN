@@ -257,7 +257,7 @@ Configures an internal dedicated secondary EFI System Partition (ESP) on interna
 > [!WARNING]
 > This route is intended for advanced testing only. The partition **must** be a separate dedicated GPT FAT32 partition. **Never overwrite your primary Windows EFI system partition.**
 
-- **Configure Internal Boot Config**: Copies unlock files to the dedicated partition and registers a temporary BCD entry titled `GPU Headless UNLOCK - EXPERIMENTAL`.
+- **Configure Internal Boot Config**: Copies unlock files to the dedicated partition and registers a temporary BCD entry titled `GPU Headless UNLOCK`.
 - **Restore Windows Boot Priority**: Re-establishes stock Windows Boot Manager as priority #1.
 
 ---

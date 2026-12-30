@@ -166,7 +166,7 @@ Without an action switch, `Headless.ps1 -Assets '.\assets'` only stages files.
 Configuration and build do not register a boot entry.
 
 1. Save work and fully power off. On the tested ASUS firmware, select
-   **F8 → GPU Headless UNLOCK - EXPERIMENTAL**.
+   **F8 → GPU Headless UNLOCK**.
 2. **Wait without T, U or Enter.** Initial Esc within five seconds skips release
    and unlock and boots Windows directly.
 3. The screen becomes black while the RTX GOP is removed. The child attempts

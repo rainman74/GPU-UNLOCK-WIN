@@ -93,7 +93,7 @@ Headless 설치는 별도 ESP에 `HEADLESS.EFI`와 `UNLOCK-HEADLESS.EFI`를 배�
 보존하고 공개 릴리스에 올리지 마세요.
 
 작업을 저장하고 완전히 종료한 뒤 전원을 켭니다. 시험한 ASUS에서는
-**F8 → GPU Headless UNLOCK - EXPERIMENTAL**을 선택합니다.
+**F8 → GPU Headless UNLOCK**을 선택합니다.
 **T·U·Enter 없이 기다리세요.** 언락과 Windows 사이에 리셋하지 않습니다.
 
 | 구간 | 예상 동작·Esc |

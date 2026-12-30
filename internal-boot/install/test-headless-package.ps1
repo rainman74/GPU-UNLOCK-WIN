@@ -191,6 +191,9 @@ Reject 'child full profile cannot silently become preserve profile' {Assert-Head
 foreach($kind in @('empty','duplicate','wrong-name','zero-length','bad-hash')){
  $f=NewFixture ('assets-'+$kind)
  $assets=@(ReadJson $f 'internal-boot/unlock/assets.json')
+ if($assets.Count -eq 1 -and $assets[0].Name -is [array]){
+  $flat=$assets[0];$assets=@(for($i=0;$i -lt $flat.Name.Count;$i++){[pscustomobject]@{Name=$flat.Name[$i];Bytes=[int64]$flat.Bytes[$i];Sha256=[string]$flat.Sha256[$i]}})
+ }
  switch($kind){
   'empty' {$assets=@()}
   'duplicate' {$assets[1].Name=$assets[0].Name}
