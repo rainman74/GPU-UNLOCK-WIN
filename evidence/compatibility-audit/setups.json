@@ -1649,7 +1649,8 @@
     {
       "number": 40,
       "url": "https://github.com/impacifist/Windows-GPU-UNLOCK/issues/40",
-      "title": "[Proposal] Discord Community for Contributors",
+      "title": "[Proposal] community discussion for contributors",
+      "title_redacted": true,
       "state_at_audit": "closed",
       "updated_at": "2026-10-27T07:55:44Z",
       "comment_count": 0,

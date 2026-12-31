@@ -50,8 +50,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 26893,
-      "sha256": "927eb3121e93f5ed280d2772097d502809bb820ef7657ff5e8bc5e3f2559120a"
+      "bytes": 26705,
+      "sha256": "d8eab4726ade5eea919683606f81040d54694e2065b0e3615162163682adb4bf"
     },
     {
       "path": "RELEASE-NOTES.md",
@@ -3574,11 +3574,6 @@
       "sha256": "b498515767f9078ed12dfcb61aa8033fc9580719d9d17d073e572361a5de3ec3"
     },
     {
-      "path": "docs/DISCORD-RULES.md",
-      "bytes": 1791,
-      "sha256": "80777a8c25a385269c4adefca87355dcd91d60e9d35c767edf8d93b91b00174a"
-    },
-    {
       "path": "docs/DMA-BOUNDARY-TEST.md",
       "bytes": 2063,
       "sha256": "a14e7e196a10bc203ab34de3cec7e5be88afae952078fad0e76d1e8452c4ecc4"
@@ -3805,8 +3800,8 @@
     },
     {
       "path": "evidence/compatibility-audit/setups.json",
-      "bytes": 136154,
-      "sha256": "93202126d452c48f24a96c287427a74feee23465459d5dcd11083553f2c48262"
+      "bytes": 136187,
+      "sha256": "42e7aaedac33f78163248212e03174ca35cbb9660e8d52d4764e4664ad322113"
     },
     {
       "path": "evidence/h610m-3060-usb/README.md",

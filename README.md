@@ -11,8 +11,7 @@ reviewed evidence for exact hardware.
 [USB stick assistant](tools/usb-stick/README.md) ·
 [GPU families](docs/GPU-FAMILIES.md) ·
 [Headless guide](docs/HEADLESS.md) ·
-[Current release](RELEASE-NOTES.md) ·
-[Discord community](https://discord.gg/WjKsjEqxF)
+[Current release](RELEASE-NOTES.md)
 
 > [!WARNING]
 > A marketing name is not a write permission. Every writable build is tied to
@@ -489,10 +488,8 @@ hashes and provenance.
 
 ## Community and contributing
 
-Join the [Discord community](https://discord.gg/WjKsjEqxF) for work-in-progress
-findings. Keep reproducible reports, reviews and decisions in GitHub issues and
-pull requests. Read the [community rules](docs/DISCORD-RULES.md) and
-[contributing guide](docs/CONTRIBUTING.md).
+Keep reproducible reports, reviews and decisions in GitHub issues and pull
+requests. Read the [contributing guide](docs/CONTRIBUTING.md).
 
 The Windows-only hardware inventory is read-only and needs no reboot or unlock:
 
