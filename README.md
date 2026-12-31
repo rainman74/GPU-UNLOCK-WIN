@@ -36,7 +36,8 @@ The source tree contains:
   the automatic/published tier and are not interchangeable.
 - **LOCAL USB profiles**: generated from two read-only captures of your own PC,
   followed by the required host checks and a supervised physical run. They are
-  experimental, USB-only and stay local to that machine.
+  experimental and USB-only until a validated profile is promoted to a named
+  fixed profile; they stay local to that machine.
 - **A generic read-only family probe** for all known desktop RTX 30 device IDs.
   It captures evidence but never enables a write.
 
@@ -60,11 +61,17 @@ This branch develops the family layer:
   hardware before the LOCAL assistant does any work;
 - the LOCAL envelope also admits the RTX 3080 10 GB LHR `2216` tuple with
   `0x2800` MiB and nvgop `6000a` (this LOCAL admission is branch work, not part
-  of v0.4.1).
+  of v0.4.1);
+- a validated LOCAL profile can be promoted with
+  `research/profile/promote-local.ps1` to a named fixed profile that uses the
+  existing fixed build, installer and automatic-boot route. The already
+  validated Z590/RTX 3080 profile is the manual reference for this workflow.
 
 The family selector and policy catalog are currently **diagnostic only**. They
-are not linked into the write runtime. Fixed profiles and `gpu-family.h` remain
-unchanged; the LOCAL write envelope now includes the separate `2216` tuple.
+are not linked into the write runtime. The eight reviewed static profiles and
+`gpu-family.h` remain unchanged; the new promotion path adds generated
+fixed-profile entries, and the LOCAL write envelope now includes the separate
+`2216` tuple.
 
 ## How the family layer works
 
@@ -89,6 +96,7 @@ the current model and tests.
 | Route | Scope | Write status |
 |---|---|---|
 | Fixed machine profile | one exact recorded board/BIOS/GPU/PROM/display/firmware configuration | Automatic/published tier; use only the matching machine |
+| Promoted fixed profile | one validated LOCAL-USB machine, frozen into a named fixed profile | Named internal fixed route; first fixed build stays `HardwareTested=false` until that package is validated |
 | LOCAL USB profile | your own PC with a GPU ID admitted by `research/profile/proven.json` | Experimental; USB-only; host tests and supervised hardware validation required |
 | Read-only family capture | all 30 known desktop RTX 30 device IDs | Never writes; produces evidence for review |
 
@@ -152,6 +160,24 @@ stage an unlock). The assistant stops automatically for `FIXED` and
    is per-boot. LOCAL is intentionally **USB-only** in the supported tooling:
    internal ESP staging and automatic firmware boot are reserved for reviewed
    fixed profiles; the LOCAL generator does not install there.
+7. **Optional: promote the validated LOCAL profile to a fixed profile.** After
+   the supervised LOCAL USB validation, the same validated profile can be
+   registered as a named fixed profile:
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\research\profile\promote-local.ps1 `
+     -ConfirmLocalUsbValidated -Operator "Your Name" `
+     -ValidationStatement "Supervised LOCAL USB unlock passed; Windows/display returned; logs inspected."
+   ```
+
+   The command requires the current 22-job host evidence and refuses on a
+   `FIXED`-routed machine. It writes a generated `promoted-...` header/evidence
+   and a registry entry. The already validated Z590/RTX 3080 profile is the
+   manual reference for this path and needs no promotion. See
+   [Promotion](docs/NEW-MACHINE.md#promote-a-validated-local-profile-to-a-fixed-profile).
+   The first fixed build remains `HardwareTested=false`; use the internal fixed
+   route and the normal supervised run before enabling automatic boot. The LOCAL
+   USB stick remains as evidence and rollback.
 
 Refusals such as `outside_scope`, `driver_scope`, `topology_scope` or a failed
 host test are final for that workflow. Do not force or bypass them. The
@@ -174,6 +200,13 @@ The source contains eight exact-machine profiles:
 | `b660plus-3060` | ASUS PRIME B660-PLUS D4 / RTX 3060 12 GB (GA104) |
 | `h610m-3060` | Gigabyte H610M H / RTX 3060 12 GB (GA106) |
 
+Validated LOCAL profiles promoted with the command above appear as generated
+entries in `internal-boot/unlock/promoted-profiles.json`. The build, installer
+and route-check consume that registry. These profiles use the same fixed
+build/install route, but they are not additional published hardware-verified
+profiles. The Z590 row was added manually before the promotion command existed
+and remains the reference process.
+
 Exact board, BIOS, GPU, PROM, display and firmware evidence is in
 [Compatibility](docs/COMPATIBILITY.md). Use
 [Internal headless](docs/HEADLESS.md) or
@@ -182,9 +215,9 @@ Exact board, BIOS, GPU, PROM, display and firmware evidence is in
 fixed-profile installation; it is not a generic image.
 
 `tools/route-check.ps1` matches the exact board product, BIOS version, GPU device
-and subsystem against this table. A match stops the LOCAL assistant and points
-to the matching fixed-profile route; it does not require a new LOCAL capture or
-measurement.
+and subsystem against this table and the promoted registry. A match stops the
+LOCAL assistant and points to the matching fixed-profile route; it does not
+require a new LOCAL capture or measurement.
 
 ## Read-only family capture
 
@@ -242,6 +275,7 @@ exact-profile or LOCAL hardware evidence.
 |---|---|
 | `tools/route-check.ps1` | Read-only route classifier: fixed-profile candidate, LOCAL candidate or read-only/incomplete |
 | `tools/usb-stick/make-stick.ps1` | Recommended LOCAL USB assistant: read-only probe, captures, profile + host checks, USB package |
+| `research/profile/promote-local.ps1` | Promote the current validated LOCAL profile to a named fixed profile using its 22 host results and confirmed physical evidence |
 | `research/profile/new-machine.ps1` | Explicit resumable LOCAL pipeline underneath the assistant |
 | `tools/pinned-probe/` | Manual read-only probe, pinned LLVM fetch, capture listing |
 | `internal-boot/Configure.ps1` and `research/headless/build-unlock.ps1` | Exact fixed-profile internal/headless build |

@@ -17,6 +17,15 @@ for exactly one reviewed profile selected at build time in
 other GPUs or platforms cannot use those fixed profiles. Experimental LOCAL
 generation and its separate contributor reports are described below.
 
+In addition to the static profiles below, a validated LOCAL profile can be
+promoted with `research/profile/promote-local.ps1` into
+`internal-boot/unlock/promoted-profiles.json`. The route check, internal
+installer and internal build route accept these generated `promoted-...` fixed
+profiles; they do not change the static profile list or `research/profile/proven.json`.
+The first promoted fixed build stays `HardwareTested=false` until that package is
+validated. The validated Z590/RTX 3080 profile was created through the manual
+equivalent of this workflow.
+
 | Build profile | Exact platform / CPU | Recorded headless route |
 |---|---|---|
 | `b650m-3090fe` | ASUS TUF GAMING B650M-PLUS WIFI BIOS 3057 / Ryzen 7 7800X3D / RTX 3090 FE | Internal; original maintainer's run |

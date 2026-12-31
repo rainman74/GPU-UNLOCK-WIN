@@ -25,6 +25,13 @@
 #define GU_PROFILE_B650M_3090FE 1
 #endif
 
+/* A promoted fixed profile keeps the exact 22-host-job-tested LOCAL compile
+ * semantics and every captured macro. Only the generated header selector
+ * differs; it never becomes an independent, untested runtime profile path. */
+#if defined(GU_PROMOTED_LOCAL_HEADER) && !defined(GU_PROFILE_LOCAL)
+#error Promoted fixed profiles must use the captured LOCAL runtime path
+#endif
+
 /* Per-build validation marker. This exact Gigabyte Z590 / RTX 3080 LHR
  * profile has owner-confirmed hardware runs and benchmarks. Only this
  * profile's manifests and report text use the tested wording; other
@@ -80,7 +87,14 @@
  * unless research/profile/test-profile.ps1 passed against exactly this header and
  * this machine's PROM/capture fixtures. Console topology comes from generated
  * metadata and requires its own topology-specific release replay evidence. */
+#if defined(GU_PROMOTED_LOCAL_HEADER)
+/* Registry-backed fixed clone of a validated LOCAL profile. The generated
+ * selector includes exactly one promoted header whose macros are identical to
+ * the tested LOCAL header. */
+#include "promoted-profile.h"
+#else
 #include "profile-local.h"
+#endif
 #if !defined(GU_LOCAL_PROFILE_GENERATOR)
 #error profile-local.h must come from research/profile/make-profile.py
 #endif

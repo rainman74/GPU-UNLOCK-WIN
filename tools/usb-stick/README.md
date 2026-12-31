@@ -178,6 +178,15 @@ Check the result:
   TF32 36 → 65; FP32 was unchanged. Games and most apps do not change. Only FP16/BF16/TF32 tensor
   math (AI training and inference) does.
 
+If this was a LOCAL profile and you want to leave the USB-only route, it can be
+promoted to a named fixed profile with `research/profile/promote-local.ps1`. It
+requires the current 22-job host evidence and refuses when route-check already
+reports `FIXED`. The command writes a fixed-profile header/evidence and registry
+entry; it does **not** copy this USB EFI to an internal ESP. Build and install
+the new fixed profile with the internal fixed route. The validated Z590/RTX 3080
+profile is already fixed and needs no promotion. See
+[Promotion](../../docs/NEW-MACHINE.md#promote-a-validated-local-profile-to-a-fixed-profile).
+
 ## 6. Daily use
 
 - **Shut down → power on** gives a cold GPU, and item 1 unlocks it.

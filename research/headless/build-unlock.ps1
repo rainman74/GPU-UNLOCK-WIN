@@ -1,20 +1,25 @@
 # GPL-2.0-only. Isolated exact-platform headless unlock wrapper/child package.
-param([string]$Clang='clang',[string]$LldLink='lld-link',[string]$Python='python',[ValidateSet('b650m-3090fe','b660m-3070ti','b660m-3090ti','b760m-3080lhr','z590-ud-ac-3080lhr')][string]$HardwareProfile='b650m-3090fe',[string]$SplashAsset)
-$hwDefine=switch($HardwareProfile){
- 'b660m-3070ti'{'-DGU_PROFILE_B660M_3070TI'}
- 'b660m-3090ti'{'-DGU_PROFILE_B660M_3090TI'}
- 'b760m-3080lhr'{'-DGU_PROFILE_B760M_3080LHR'}
- 'z590-ud-ac-3080lhr'{'-DGU_PROFILE_Z590_UD_AC_3080LHR'}
- default{'-DGU_PROFILE_B650M_3090FE'}}
-$hwName=switch($HardwareProfile){
- 'b660m-3070ti'{'ASUS-TUF-GAMING-B660M-E-D4-4003-RTX3070TI'}
- 'b660m-3090ti'{'ASUS-TUF-GAMING-B660M-E-D4-4003-RTX3090TI'}
- 'b760m-3080lhr'{'MAXSUN-MS-TERMINATOR-B760M-D4-H7.8G-RTX3080LHR'}
- 'z590-ud-ac-3080lhr'{'GIGABYTE-Z590-UD-AC-F11B-RTX3080LHR-1458-403F'}
- default{'ASUS-TUF-B650M-PLUS-WIFI-3057-RTX3090-FE'}}
+param([string]$Clang='clang',[string]$LldLink='lld-link',[string]$Python='python',[string]$HardwareProfile='b650m-3090fe',[string]$SplashAsset)
 $ErrorActionPreference='Stop'
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 . (Join-Path $repo 'internal-boot/install/headless-package.ps1')
+. (Join-Path $repo 'internal-boot/unlock/promoted-profiles.ps1')
+$reviewed=@{
+ 'b650m-3090fe'=@{Define='-DGU_PROFILE_B650M_3090FE';Name='ASUS-TUF-B650M-PLUS-WIFI-3057-RTX3090-FE'}
+ 'b660m-3070ti'=@{Define='-DGU_PROFILE_B660M_3070TI';Name='ASUS-TUF-GAMING-B660M-E-D4-4003-RTX3070TI'}
+ 'b660m-3090ti'=@{Define='-DGU_PROFILE_B660M_3090TI';Name='ASUS-TUF-GAMING-B660M-E-D4-4003-RTX3090TI'}
+ 'b760m-3080lhr'=@{Define='-DGU_PROFILE_B760M_3080LHR';Name='MAXSUN-MS-TERMINATOR-B760M-D4-H7.8G-RTX3080LHR'}
+ 'z590-ud-ac-3080lhr'=@{Define='-DGU_PROFILE_Z590_UD_AC_3080LHR';Name='GIGABYTE-Z590-UD-AC-F11B-RTX3080LHR-1458-403F'}
+}
+if($reviewed.ContainsKey($HardwareProfile)){
+ $hwDefines=@($reviewed[$HardwareProfile].Define)
+ $hwName=$reviewed[$HardwareProfile].Name
+} else {
+ $promoted=Get-GuPromotedProfileById -Repo $repo -Id $HardwareProfile
+ if(!$promoted){throw ('Unknown internal headless hardware profile: '+$HardwareProfile)}
+ $hwDefines=@((ConvertTo-GuPromotedBuildProfile $promoted).Define)
+ $hwName=$promoted.Name
+}
 $null=Assert-HeadlessLocalConfig $repo
 $beforeInputs=Get-HeadlessInputInventory $repo
 if($SplashAsset){$SplashAsset=(Resolve-Path -LiteralPath $SplashAsset).Path}
@@ -24,7 +29,7 @@ if(!$?){throw 'Headless child build failed'}
 $child=Join-Path $unlock 'build/experimental/entryLatchedSs1Full/internal/automatic/headless-research/RTX3090-EXPERIMENTAL-entryLatchedSs1Full-INTERNAL-AUTO-HEADLESS-RESEARCH.EFI'
 $cm=Get-Content (Join-Path (Split-Path $child) 'build-manifest.json') -Raw | ConvertFrom-Json
 $hash=(Get-FileHash -LiteralPath $child).Hash.ToLowerInvariant()
-if($cm.Mode -ne 'headless-research-automatic-internal-exact-card-unlock' -or $cm.EfiSha256 -ne $hash -or $cm.StockProfile -ne 'entryLatchedSs1Full' -or !$cm.CanArm){throw 'Headless child contract mismatch'}
+if($cm.Mode -ne 'headless-research-automatic-internal-exact-card-unlock' -or $cm.EfiSha256 -ne $hash -or $cm.StockProfile -ne 'entryLatchedSs1Full' -or !$cm.CanArm -or $cm.HardwareProfile -ne $hwName){throw 'Headless child contract mismatch'}
 Push-Location (Join-Path $repo 'internal-boot/boot')
 try {
  [void][IO.Directory]::CreateDirectory((Join-Path $PWD 'build/headless'))
@@ -43,7 +48,7 @@ try {
  foreach($source in $sources) {
   $opt=if($source -eq 'boot-splash.c'){'-O2'}else{'-Os'}
   $obj='build/headless/'+[IO.Path]::GetFileNameWithoutExtension($source)+'.obj'
-  & $Clang -target x86_64-pc-windows-msvc -std=c11 -ffreestanding -fno-builtin -fno-stack-protector -mno-red-zone -fshort-wchar $opt -Wall -Wextra -Werror -DGU_HEADLESS_RESEARCH -DGU_SINGLE_RTX_CONSOLE -DGU_FULL_UNLOCK -DGU_AUTOMATIC_BOOT @splashDefines $hwDefine -I ../../deps/edk2/MdePkg/Include -I ../../deps/edk2/MdePkg/Include/X64 -c $source -o $obj
+  & $Clang -target x86_64-pc-windows-msvc -std=c11 -ffreestanding -fno-builtin -fno-stack-protector -mno-red-zone -fshort-wchar $opt -Wall -Wextra -Werror -DGU_HEADLESS_RESEARCH -DGU_SINGLE_RTX_CONSOLE -DGU_FULL_UNLOCK -DGU_AUTOMATIC_BOOT @splashDefines @hwDefines -I ../../deps/edk2/MdePkg/Include -I ../../deps/edk2/MdePkg/Include/X64 -c $source -o $obj
   if($LASTEXITCODE -ne 0){throw "Headless wrapper compile failed: $source"};$objects+=$obj
  }
  & $LldLink /nologo /nodefaultlib /subsystem:efi_application /entry:efi_main /machine:x64 /base:0 /dynamicbase /nxcompat /timestamp:0 /opt:ref /opt:icf /map:build/headless/HEADLESS.map /out:build/headless/HEADLESS.EFI @objects

@@ -27,6 +27,12 @@ B660M/3090 Ti internal profiles and the validated Z590 target. Pass the exact
 `-HardwareProfile` to both Configure and build-unlock and see the
 [configuration and evidence limits](COMPATIBILITY.md). The default stays B650M.
 
+The internal route also accepts promoted fixed profiles created by
+[`research/profile/promote-local.ps1`](../research/profile/promote-local.ps1)
+from a validated LOCAL profile. Pass their `promoted-...` id to the same two
+commands. They keep the tested LOCAL runtime path; their first fixed build
+remains `HardwareTested=false` until that package is validated.
+
 - Exact documented GPU/PROM, board, BIOS and PCI profile; Windows 11 x64 UEFI,
   Secure Boot disabled, Windows C: fully decrypted and BitLocker protection off.
   The tools do not change encryption.

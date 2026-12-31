@@ -6,15 +6,17 @@
 #   3 = read-only only (no fixed profile and GPU ID not admitted to LOCAL)
 #   1 = incomplete/ambiguous identity (no route decision)
 #
-# The board/BIOS/GPU/subsystem table mirrors the reviewed fixed profiles in
-# internal-boot/unlock/build.ps1 and docs/COMPATIBILITY.md. Update it together
-# with those sources. A fixed match is an identity match; the fixed-profile
-# package and runtime still perform their exact PROM/firmware/topology gates.
+# The reviewed board/BIOS/GPU/subsystem table below mirrors
+# internal-boot/unlock/build.ps1 and docs/COMPATIBILITY.md. Promoted fixed
+# profiles are loaded from internal-boot/unlock/promoted-profiles.json. A
+# fixed match is an identity match; the fixed-profile package and runtime
+# still perform their exact PROM/firmware/topology gates.
 [CmdletBinding()]
 param()
 $ErrorActionPreference='Stop'
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $provenPath=Join-Path $repo 'research\profile\proven.json'
+. (Join-Path $repo 'internal-boot\unlock\promoted-profiles.ps1')
 
 $fixedProfiles=@(
  @{Profile='b650m-3090fe';Board='TUF GAMING B650M-PLUS WIFI';Bios='3057';Device='220410de';Subsystem='145410de'}
@@ -31,6 +33,12 @@ function Stop-Incomplete([string]$Reason) {
  Write-Output 'ROUTE=INCOMPLETE'
  Write-Output ('REASON='+$Reason)
  exit 1
+}
+
+try { $promotedProfiles=Get-GuPromotedProfileIndex -Repo $repo }
+catch { Stop-Incomplete ('promoted profile store invalid: '+$_.Exception.Message) }
+foreach($entry in $promotedProfiles.Values){
+ $fixedProfiles+=@{Profile=$entry.Id;Board=$entry.Board;Bios=$entry.Bios;Device=$entry.TargetPci;Subsystem=$entry.Subsystem}
 }
 
 try {

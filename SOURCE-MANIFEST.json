@@ -50,8 +50,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 16328,
-      "sha256": "73cc2d74271c15eb21b6a1a619e42d0dd56a848c912bff2a033bc371ab0b4b1b"
+      "bytes": 18645,
+      "sha256": "a64c36dc9f165d2d8e987a01530bebdf5d594bcab911e16534b4e924f4d8a5a8"
     },
     {
       "path": "RELEASE-NOTES.md",
@@ -3535,8 +3535,8 @@
     },
     {
       "path": "docs/COMPATIBILITY.md",
-      "bytes": 22246,
-      "sha256": "a3f99c16d0d3c2869b51d500a2c9858fda436227fdd8987f69c0f19c091d5480"
+      "bytes": 22807,
+      "sha256": "d9d2c442ff92e4571a4ad4d3ef0003da367a9ce2abad260fad3a456ee711c201"
     },
     {
       "path": "docs/CONFIRMED-SETUPS.md",
@@ -3605,8 +3605,8 @@
     },
     {
       "path": "docs/HEADLESS.md",
-      "bytes": 8841,
-      "sha256": "c3a51e3f3643501d7bc36e9ab18320092f6c6119c25b2892dbff2ec6d093f095"
+      "bytes": 9203,
+      "sha256": "68192ea150a1d1a225836ab01d9a99941b25535ede4d999db3194659bb5c4a0e"
     },
     {
       "path": "docs/INTERNAL-BOOT.md",
@@ -3640,8 +3640,8 @@
     },
     {
       "path": "docs/NEW-MACHINE.md",
-      "bytes": 20799,
-      "sha256": "08b0cff89cbdd4deb85581557a71126836380618b9073d85ce92cf6d139c934a"
+      "bytes": 24561,
+      "sha256": "752047460ea1fe15daaf5f40319043a9d67634a767f46e0afc8694f7abd3e1c8"
     },
     {
       "path": "docs/PCI-STATUS-REVIEW.md",
@@ -3945,13 +3945,13 @@
     },
     {
       "path": "internal-boot/Configure.ps1",
-      "bytes": 3054,
-      "sha256": "cf448aecc46eea5f8dad847c1e8423c44619e72d2c55ce76e42300a7c710f4d6"
+      "bytes": 3337,
+      "sha256": "8ae62b00ec4090e361d8bd6012f0eb6c44aa04b50ad2745627d644eee6668006"
     },
     {
       "path": "internal-boot/Headless.ps1",
-      "bytes": 14124,
-      "sha256": "d110e3a55a48609cfb386e98d6604cab505c5fa6152d7809e5adaf0c03099ce5"
+      "bytes": 14136,
+      "sha256": "ead66608d58361af950187e8948a85929e5d39cd144dc47f024c543496b7aada"
     },
     {
       "path": "internal-boot/Install.ps1",
@@ -4295,8 +4295,8 @@
     },
     {
       "path": "internal-boot/install/headless-package.ps1",
-      "bytes": 8561,
-      "sha256": "771bbe16b54b00c4b29fe5e9a1ad430b0e1fb68be9e20e78de6e81993abbc2a2"
+      "bytes": 9862,
+      "sha256": "b2c0839ef5bc6b042989a84f5fc9fd2c25294aebb9f89218821e4422e9b2e18a"
     },
     {
       "path": "internal-boot/install/test-automatic-policy.ps1",
@@ -4340,8 +4340,8 @@
     },
     {
       "path": "internal-boot/unlock/build.ps1",
-      "bytes": 10247,
-      "sha256": "47408164a994249d9d538ce562fade83f5ee63940e8a62523b64545b0f8ec0e6"
+      "bytes": 11103,
+      "sha256": "c593d6342ba24d0f56121462cddb572c1a1eb0eef78c4d03f83917b3984d9969"
     },
     {
       "path": "internal-boot/unlock/checks.c",
@@ -4535,8 +4535,8 @@
     },
     {
       "path": "internal-boot/unlock/machine-profile.h",
-      "bytes": 19110,
-      "sha256": "547819b5a11e1cc4499b29b964e5dc7532b7a8ac9a77f8e36b132092ce1d840d"
+      "bytes": 19754,
+      "sha256": "2fa69515f5d8c727356d54b885c1cd3d04d37a3f0f3c22413efd532baacfbbb6"
     },
     {
       "path": "internal-boot/unlock/ownership.c",
@@ -4557,6 +4557,21 @@
       "path": "internal-boot/unlock/port.h",
       "bytes": 5021,
       "sha256": "d915bfcb3093967f72b8b25ef9351a40ee8d978d72461ce720c913bb8252047e"
+    },
+    {
+      "path": "internal-boot/unlock/promoted-profile.h",
+      "bytes": 522,
+      "sha256": "bde19f0511a25b15a42786d1b1f44298edb09134c1e59374ce8e37ce32506bfe"
+    },
+    {
+      "path": "internal-boot/unlock/promoted-profiles.json",
+      "bytes": 36,
+      "sha256": "1ac5f7ffc9c3b0db33e63c823586f21944e7d5dad87f1db636fc98363be8f42f"
+    },
+    {
+      "path": "internal-boot/unlock/promoted-profiles.ps1",
+      "bytes": 28113,
+      "sha256": "11578dfb4d85b84f057880f29078f93b778bebf4f6976a1d6cb907dcb4f02b06"
     },
     {
       "path": "internal-boot/unlock/runtime.c",
@@ -4950,8 +4965,8 @@
     },
     {
       "path": "research/headless/build-unlock.ps1",
-      "bytes": 5571,
-      "sha256": "8d5dab035998ec0d2795eabb59b66b9692a9727a526cdd730bac7c6b431868eb"
+      "bytes": 5910,
+      "sha256": "6f2dbbaf2142dc7b85a5655ccec156de22a180eb9ffce86c397e2931acf68285"
     },
     {
       "path": "research/headless/build-usb.ps1",
@@ -5307,6 +5322,11 @@
       "path": "research/profile/probe-manifest.ps1",
       "bytes": 4247,
       "sha256": "879ca3a05fbc0eba044f5b84014ec070ffca2e7f02832d8e29fcb6c22c889c6f"
+    },
+    {
+      "path": "research/profile/promote-local.ps1",
+      "bytes": 15404,
+      "sha256": "80affd2a3bc8ac7ca248e6be188f7d92081991b72db816d03d5205c1960de2a9"
     },
     {
       "path": "research/profile/proven.json",
@@ -5800,8 +5820,8 @@
     },
     {
       "path": "tools/route-check.ps1",
-      "bytes": 4666,
-      "sha256": "5d3eac8bbb1e63595eaa1c83d4e6af53fbc14919a0bc138d6bbeb98d26e931a2"
+      "bytes": 5085,
+      "sha256": "4bbc36a51e51fb1b10bf8352747ba2f62ef69042fde775253cd08de9df97acb9"
     },
     {
       "path": "tools/test-collector.ps1",
@@ -5825,8 +5845,8 @@
     },
     {
       "path": "tools/usb-stick/README.md",
-      "bytes": 17167,
-      "sha256": "9bbfe2ccece41cb94cf21c5f6d8eef6752fdafb4ddd796add4ffb8956dbf952d"
+      "bytes": 17794,
+      "sha256": "39c2c37d9e530ffc291268fe7fbb10482eacc464c064273a90b53262a79911c6"
     },
     {
       "path": "tools/usb-stick/build-menu.ps1",

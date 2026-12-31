@@ -268,16 +268,92 @@ local captures instead of deleting them.
 valid topology metadata. Never commit it, `research/profile/local/` or any capture: they
 identify your hardware and contain your PROM. Both paths are in `.gitignore`.
 
+## Promote a validated LOCAL profile to a fixed profile
+
+After the supervised LOCAL USB run, the validated profile can become a named
+fixed profile for that exact machine. The already validated
+[Z590 / RTX 3080 profile](Z590-UD-AC-3080LHR.md) is the manual reference
+for this workflow; the promote command automates the generated source entries
+for future machines.
+
+Prerequisites:
+
+- the current `profile-local.h`, generated `profile.json`, fixtures and passing
+  `research/profile/local/test-results.json` for all 22 host jobs, bound to the
+  current source tree;
+- a supervised LOCAL USB boot on this same machine that unlocked the GPU and
+  returned to Windows with working display output;
+- a `tools/route-check.ps1` result of `LOCAL`. A `FIXED` result means the
+  machine already has a fixed profile and needs no promotion. This is why the
+  Z590/RTX 3080 machine is not promoted again;
+- the LOCAL capture's SMBIOS board product/BIOS version must match the current
+  Windows identity. Recapture with the current read-only probe if the capture
+  predates that SMBIOS output.
+
+Run from the repository root in Windows PowerShell:
+
+```powershell
+.\research\profile\promote-local.ps1 `
+  -ConfirmLocalUsbValidated `
+  -Operator "Your Name" `
+  -ValidationStatement "Supervised LOCAL USB unlock passed; Windows/display returned; logs inspected."
+```
+
+`-ConfirmLocalUsbValidated` is an operator attestation; the command does not
+run hardware tests or re-run the 22 host jobs. It verifies the existing host
+evidence and then writes:
+
+- `internal-boot/unlock/promoted-profiles/<id>.h`, a generated fixed-profile
+  header whose compile macros are identical to the validated LOCAL header;
+- `internal-boot/unlock/promoted-profiles/<id>.json`, the evidence snapshot
+  (profile report, all 22 host results, SMBIOS identity and physical
+  validation statement);
+- a new entry in `internal-boot/unlock/promoted-profiles.json` and the
+  generated selector in `internal-boot/unlock/promoted-profile.h`.
+
+The build scripts, internal installer and route-check read this registry. The
+profile compiles through the already tested LOCAL runtime path; its fixed
+identity is the new `promoted-...` name. The command does not build, stage or
+boot an EFI and does not change firmware settings. It refuses a machine that
+route-check already classifies as `FIXED`.
+
+After success, use the normal internal fixed route:
+
+```powershell
+.\internal-boot\Configure.ps1 -UnlockDriveLetter Z `
+  -WindowsEspGuid 'YOUR-WINDOWS-ESP-GUID' -HardwareProfile 'promoted-...'
+.\research\headless\build-unlock.ps1 -HardwareProfile 'promoted-...' `
+  -Clang $clang -LldLink $lld -Python python
+.\internal-boot\Headless.ps1 -Assets '.\assets' -Register
+```
+
+The first promoted fixed build remains `HardwareTested=false`. After the
+supervised internal boot, Windows/display recovery and measurement have passed,
+the installer still requires `-ConfirmedSuccess` before enabling automatic
+boot. The LOCAL USB stick and its profile remain usable as evidence and
+rollback. Adding the promoted files makes the old LOCAL host-test tree digest
+stale by design; the promotion evidence file preserves its exact snapshot.
+
+The generated `promoted-profiles/` fixed artifacts are intended source files
+for review and commit. They contain hashes and machine identity, not the PROM
+bytes. The raw `profile-local.h`, captures, fixtures and `research/profile/local/`
+remain private and git-ignored.
+
 ## When something changes
 
 Regenerate (start again from step 1) after a BIOS update, a different or reflashed card, a
 slot change or a Windows reinstall (new ESP). The boot-time checks would refuse anyway, but the
 profile no longer describes the machine.
 
+A promoted fixed profile is pinned to the same board/BIOS/GPU identity. After a
+BIOS update or other hardware change, route-check no longer selects the old
+entry; recapture and rerun the LOCAL host tests before promoting a new profile.
+
 ## Reporting a result
 
 After a supervised run, the per-boot log and before/after benchmarks are what a reviewed
 profile needs. Open a compatibility report ([CONTRIBUTING](CONTRIBUTING.md)) with the
 `profile.json` values, the boot log and benchmark results, never the PROM or firmware assets.
-A reviewed profile then moves your constants into `machine-profile.h` with that evidence,
-and `proven.json` can widen for the next machine.
+A validated LOCAL profile can also be promoted locally with `promote-local.ps1`.
+A reviewed static profile moves the constants into `machine-profile.h` with that
+evidence, and `proven.json` can widen for the next machine.

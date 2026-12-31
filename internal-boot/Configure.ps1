@@ -1,6 +1,7 @@
 # GPL-2.0-only. Read-only disk inspection; writes only ignored local build config.
-param([Parameter(Mandatory)][ValidatePattern('^[D-Zd-z]$')][string]$UnlockDriveLetter,[Parameter(Mandatory)][guid]$WindowsEspGuid,[ValidateSet('b650m-3090fe','b660m-3070ti','b660m-3090ti','b760m-3080lhr','z590-ud-ac-3080lhr')][string]$HardwareProfile='b650m-3090fe')
+param([Parameter(Mandatory)][ValidatePattern('^[D-Zd-z]$')][string]$UnlockDriveLetter,[Parameter(Mandatory)][guid]$WindowsEspGuid,[string]$HardwareProfile='b650m-3090fe')
 $ErrorActionPreference='Stop'
+$repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $unlock=Get-Partition -DriveLetter $UnlockDriveLetter
 $windows=@(Get-Partition | Where-Object {$_.Guid -and [guid]$_.Guid -eq $WindowsEspGuid})
 $uv=$unlock | Get-Volume
@@ -9,13 +10,22 @@ $wv=$windows[0] | Get-Volume
 if($unlock.IsSystem -or [guid]$unlock.Guid -eq $WindowsEspGuid -or $unlock.GptType -ne '{c12a7328-f81f-11d2-ba4b-00a0c93ec93b}' -or $unlock.Size -lt 1GB -or $uv.FileSystem -ne 'FAT32' -or !$uv.Path -or !$wv.Path){throw 'Use a separate existing FAT32 EFI partition, at least 1 GiB; never the Windows ESP'}
 if(!(Test-Path -LiteralPath (Join-Path $wv.Path 'EFI\Microsoft\Boot\bootmgfw.efi'))){throw 'Windows Boot Manager missing from selected ESP'}
 . (Join-Path $PSScriptRoot 'install/headless-package.ps1')
-$hwName=switch($HardwareProfile){
- 'b660m-3070ti'{'ASUS-TUF-GAMING-B660M-E-D4-4003-RTX3070TI'}
- 'b660m-3090ti'{'ASUS-TUF-GAMING-B660M-E-D4-4003-RTX3090TI'}
- 'b760m-3080lhr'{'MAXSUN-MS-TERMINATOR-B760M-D4-H7.8G-RTX3080LHR'}
- 'z590-ud-ac-3080lhr'{'GIGABYTE-Z590-UD-AC-F11B-RTX3080LHR-1458-403F'}
- default{'ASUS-TUF-B650M-PLUS-WIFI-3057-RTX3090-FE'}}
-$identity=Get-HeadlessProfileIdentity $hwName
+$reviewed=@{
+ 'b650m-3090fe'='ASUS-TUF-B650M-PLUS-WIFI-3057-RTX3090-FE'
+ 'b660m-3070ti'='ASUS-TUF-GAMING-B660M-E-D4-4003-RTX3070TI'
+ 'b660m-3090ti'='ASUS-TUF-GAMING-B660M-E-D4-4003-RTX3090TI'
+ 'b760m-3080lhr'='MAXSUN-MS-TERMINATOR-B760M-D4-H7.8G-RTX3080LHR'
+ 'z590-ud-ac-3080lhr'='GIGABYTE-Z590-UD-AC-F11B-RTX3080LHR-1458-403F'
+}
+if($reviewed.ContainsKey($HardwareProfile)){
+ $hwName=$reviewed[$HardwareProfile]
+ $identity=Get-HeadlessProfileIdentity $hwName -Repo $repo
+} else {
+ $promoted=Get-GuPromotedProfileById -Repo $repo -Id $HardwareProfile
+ if(!$promoted){throw ('Unknown internal hardware profile: '+$HardwareProfile)}
+ $hwName=$promoted.Name
+ $identity=@{Board=$promoted.Board;Bios=$promoted.Bios}
+}
 $board=Get-CimInstance Win32_BaseBoard;$bios=Get-CimInstance Win32_BIOS
 if($board.Product -ne $identity.Board -or $bios.SMBIOSBIOSVersion -ne $identity.Bios){throw ('This driver profile is restricted to '+$identity.Board+' BIOS '+$identity.Bios)}
 function GuidC([guid]$Value){
