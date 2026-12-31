@@ -6,7 +6,6 @@ benchmark/results/
 benchmark/build-manifest.json
 benchmark/runtime-verification.json
 benchmark/packages-manifest.json
-assets/
 usb-package/
 *.bin
 *.BIN
@@ -47,3 +46,7 @@ benchmark/rtx3080/packages-manifest.json*
 diagnostics/
 diagnostic-captures/
 synthetic-captures/
+
+# The five reviewed GA102 firmware inputs are part of the public source tree.
+# Other binary artifacts remain covered by the ignore rules above.
+!assets/*

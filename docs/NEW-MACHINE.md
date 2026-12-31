@@ -148,7 +148,7 @@ Needs: LLVM (`clang`, `lld-link`), MSVC build tools, Python 3.10+, the five firm
 
 ```powershell
 # Windows ESP GUID: Get-Partition | Where-Object IsSystem | Select Guid
-.\research\profile\new-machine.ps1 -Drive D -WindowsEspGuid 'YOUR-WINDOWS-ESP-GUID' -Assets 'C:\LOCAL-FIRMWARE\assets'
+.\research\profile\new-machine.ps1 -Drive D -WindowsEspGuid 'YOUR-WINDOWS-ESP-GUID' -Assets '.\assets'
 ```
 
 Run the same command repeatedly; each run does the next step.
@@ -230,7 +230,7 @@ They do not reconcile real PCI attributes or authorize the research pre-step.
 The asset-free fixture regression can be run from an MSVC developer environment:
 
 ```powershell
-python -I research/profile/test_capture_fixtures.py --clang C:\TOOLS\LLVM20\bin\clang.exe --mutations --output research/profile/build/your-new-fixture-run
+python -I research/profile/test_capture_fixtures.py --clang .\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\clang.exe --mutations --output research/profile/build/your-new-fixture-run
 ```
 
 Use a new output directory. It runs setup/port mocks and synthetic SHA inputs,

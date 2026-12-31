@@ -30,7 +30,7 @@ EFI locally for your own partition GUIDs; there is no universal automatic EFI do
   or mouse may pause during reviewed driver release.
 - A **separate existing FAT32 EFI System Partition, at least 1 GiB**, with a drive
   letter such as U:. Never delete/format the Windows system ESP or recovery partition.
-- Five locally owned [firmware assets](ASSETS.md), Python 3.9+, Git and
+- The five reviewed [firmware assets](ASSETS.md) under `assets/`, Python 3.9+, Git and
   [clang/lld-link 20.1.8](https://github.com/llvm/llvm-project/releases/tag/llvmorg-20.1.8).
 - MSVC/Windows SDK and private fixtures only if running host tests yourself.
 
@@ -56,7 +56,7 @@ your own values. Configuration writes only ignored local files; no boot changes.
 git clone https://github.com/impacifist/Windows-GPU-UNLOCK.git
 cd Windows-GPU-UNLOCK
 .\internal-boot\Configure.ps1 -UnlockDriveLetter U -WindowsEspGuid 'WINDOWS-ESP-GUID-HERE'
-.\internal-boot\Build.ps1 -Clang 'C:\TOOLS\LLVM20\bin\clang.exe' -LldLink 'C:\TOOLS\LLVM20\bin\lld-link.exe'
+.\internal-boot\Build.ps1 -Clang '.\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\clang.exe' -LldLink '.\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\lld-link.exe'
 ```
 
 For your own machine, do not publish `local-config.json`, `boot/platform-config.h`,
@@ -66,12 +66,12 @@ explicit owner decision.
 
 ## Stage, then register a manual test
 
-Prepare the five exact assets in a local directory; `unlock/assets.json` lists
+The five reviewed assets are tracked under `assets/`; `unlock/assets.json` lists
 names, sizes and SHA256. Existing different files are refused instead of overwritten.
 
 ```powershell
-.\internal-boot\Install.ps1 -Assets 'C:\LOCAL-FIRMWARE\assets'
-.\internal-boot\Install.ps1 -Assets 'C:\LOCAL-FIRMWARE\assets' -RegisterManual
+.\internal-boot\Install.ps1 -Assets '.\assets'
+.\internal-boot\Install.ps1 -Assets '.\assets' -RegisterManual
 ```
 
 Windows stays first. BCD backups are under
@@ -88,7 +88,7 @@ Only after personally confirming the manual unlock, direct handoff and Tensor
 performance, explicitly attest that result:
 
 ```powershell
-.\internal-boot\Install.ps1 -Assets 'C:\LOCAL-FIRMWARE\assets' -EnableAutomaticBoot -ConfirmedManualSuccess
+.\internal-boot\Install.ps1 -Assets '.\assets' -EnableAutomaticBoot -ConfirmedManualSuccess
 ```
 
 This switches the registered entry to AUTO.EFI, places it before Windows and sets

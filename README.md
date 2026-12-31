@@ -18,8 +18,9 @@ reviewed evidence for exact hardware.
 > A marketing name is not a write permission. Every writable build is tied to
 > one exact GPU, subsystem ID, VBIOS/PROM, motherboard, BIOS, PCI topology,
 > display path and firmware tuple. Unknown, ambiguous or unreviewed hardware
-> stays read-only. Never copy another machine's EFI, local profile, captures,
-> firmware assets or partition data to your PC.
+> stays read-only. Use only the five reviewed firmware inputs in `assets/`.
+> Never copy another machine's local EFI, profile, captures or partition data
+> to your PC.
 
 > [!IMPORTANT]
 > The procedure does not boot Linux, does not flash the VBIOS/PROM and does not
@@ -30,8 +31,18 @@ reviewed evidence for exact hardware.
 ## Start here: choose Fixed or LOCAL
 
 The exact board, BIOS, GPU and subsystem identity determines the route. You do
-not choose it freely. Run the read-only check from the repository root in
-Windows PowerShell:
+not choose it freely. The complete local readiness check is read-only and runs
+the route classifier. Run it from the repository root in an elevated Windows
+PowerShell:
+
+```powershell
+.\tools\check-setup.ps1
+```
+
+It also checks platform/security settings, the toolchain, firmware assets and
+the route-specific ESP/USB/install setup. See
+[Local setup check](docs/SETUP-CHECK.md). If you only want the route result,
+run:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\route-check.ps1
@@ -61,6 +72,8 @@ The source tree contains:
   fixed profile; they stay local to that machine.
 - **A generic read-only family probe** for all known desktop RTX 30 device IDs.
   It captures evidence but never enables a write.
+- **Five reviewed firmware inputs** under `assets/`, with sizes and SHA-256
+  hashes in [`unlock/assets.json`](unlock/assets.json).
 
 ### Family layer in v0.4.2
 
@@ -79,7 +92,9 @@ v0.4.2 provides this family layer:
   line for known catalog entries;
 - the read-only route preflight (`tools/route-check.ps1`) distinguishes an
   exact fixed-profile identity, a LOCAL candidate and refused/incomplete
-  hardware before the LOCAL assistant does any work;
+  hardware before the LOCAL assistant does any work; the complete read-only
+  `tools/check-setup.ps1` runs it and validates the local prerequisites and
+  route-specific setup;
 - the LOCAL envelope also admits the RTX 3080 10 GB LHR `2216` tuple with
   `0x2800` MiB and nvgop `6000a` (new in v0.4.2; it was not part of v0.4.1);
 - a validated LOCAL profile can be promoted with
@@ -149,8 +164,9 @@ work and stops for `FIXED`, `READ_ONLY` or `INCOMPLETE`.
    - Secure Boot disabled for the unsigned experimental EFI;
    - BitLocker protection off, or suspended with the recovery key at hand;
    - a **FAT32 USB data volume**, not the Windows ESP or an installation medium;
-   - the five firmware assets in `unlock/assets.json`, Python, MSVC Build Tools
-     and LLVM 20.1.8; see [Prepare firmware assets](docs/ASSETS.md);
+   - the five firmware assets in `assets/` with hashes in
+     `unlock/assets.json`, Python, MSVC Build Tools and LLVM 20.1.8; see
+     [Prepare firmware assets](docs/ASSETS.md);
    - BIOS: CSM/Legacy off, primary display PCIe/PEG, and the integrated GPU not
      driving a screen. Connect all monitors to the RTX.
 3. **Run the USB assistant.** In a Windows PowerShell at the repository root,
@@ -231,10 +247,16 @@ This is the route for the B650M, B660M 3070 Ti, B660M 3090 Ti, B760M and Z590
 profiles, and for every promoted `promoted-...` profile. Use an elevated
 PowerShell at the repository root. You need a separate existing GPT FAT32 ESP
 of at least 1 GiB (never C: or the Windows ESP), the Windows ESP GUID, the five
-firmware assets, Python, MSVC Build Tools and LLVM 20.1.8. Secure Boot must be
+reviewed firmware assets in `assets/`, Python, MSVC Build Tools and LLVM
+20.1.8. Secure Boot must be
 off, BitLocker protection off or suspended with the recovery key at hand, and
 the monitors must be connected to the RTX. The complete storage, BIOS, log and
 recovery rules are in [Internal headless](docs/HEADLESS.md).
+
+LLVM 20.1.8 is discovered in the repository-relative pinned cache
+(`.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin`)
+or on `PATH`. Fetch it with
+`.\tools\pinned-probe\pinned-probe.ps1 -Action GetLlvm`.
 
 1. Copy the exact `PROFILE=` value from the route check and set your own ESP
    letter and Windows ESP GUID:
@@ -259,8 +281,8 @@ recovery rules are in [Internal headless](docs/HEADLESS.md).
    ```powershell
    .\research\headless\build-unlock.ps1 `
      -HardwareProfile $profileId `
-     -Clang 'C:\TOOLS\LLVM20\bin\clang.exe' `
-     -LldLink 'C:\TOOLS\LLVM20\bin\lld-link.exe' `
+     -Clang '.\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\clang.exe' `
+     -LldLink '.\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\lld-link.exe' `
      -Python python
    ```
 
@@ -270,7 +292,7 @@ recovery rules are in [Internal headless](docs/HEADLESS.md).
 4. Stage the package on the dedicated ESP and register the test entry:
 
    ```powershell
-   .\internal-boot\Headless.ps1 -Assets 'C:\LOCAL-FIRMWARE\assets' -Register
+   .\internal-boot\Headless.ps1 -Assets '.\assets' -Register
    ```
 
 5. Save work, fully shut down and power on. Open the firmware boot menu and
@@ -316,8 +338,8 @@ boot and recovery.
    .\research\headless\build-usb.ps1 `
      -WindowsEspGuid 'YOUR-WINDOWS-ESP-GUID' `
      -HardwareProfile 'x870-3090ti' `
-     -Clang 'C:\TOOLS\LLVM20\bin\clang.exe' `
-     -LldLink 'C:\TOOLS\LLVM20\bin\lld-link.exe'
+     -Clang '.\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\clang.exe' `
+     -LldLink '.\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\lld-link.exe'
    ```
 
    Replace the profile id with `x870-3090ti`, `b660plus-3060`, `h610m-3060`,
@@ -326,7 +348,7 @@ boot and recovery.
 2. Stage the package on the USB stick:
 
    ```powershell
-   .\research\headless\stage-usb.ps1 -Drive E -Assets 'C:\LOCAL-FIRMWARE\assets'
+   .\research\headless\stage-usb.ps1 -Drive E -Assets '.\assets'
    ```
 
 3. Fully shut down, power on and boot from the stick. Let the wrapper run
@@ -387,9 +409,10 @@ promote a card to write support because a read-only capture succeeded.
   firmware boot menu. Do not retry the unlock in the same boot.
 - Unknown, malformed, ambiguous or unreviewed hardware must be refused. Do not
   edit `proven.json`, copy a local header or reuse another machine's state.
-- Never publish raw PROM dumps, firmware assets, captures, partition IDs or
-  private machine configuration. The v0.4.1 machine bundle is a specific
-  owner-approved release decision, not a general template.
+- Never publish raw PROM dumps, captures, partition IDs, private machine
+  configuration or locally generated firmware. Use only the five reviewed
+  inputs in `assets/`. The v0.4.1 machine bundle is a specific owner-approved
+  release decision, not a general template.
 
 ## Measurement
 
@@ -404,6 +427,7 @@ exact-profile or LOCAL hardware evidence.
 
 | Entry point | Purpose |
 |---|---|
+| `tools/check-setup.ps1` | Complete read-only local setup check: route, platform/security, toolchain, firmware assets and route-specific ESP/BCD/install or USB/LOCAL state |
 | `tools/route-check.ps1` | Read-only route classifier: fixed-profile candidate, LOCAL candidate or read-only/incomplete |
 | `tools/usb-stick/make-stick.ps1` | Recommended LOCAL USB assistant: read-only probe, captures, profile + host checks, USB package |
 | `research/profile/promote-local.ps1` | Promote the current validated LOCAL profile to a named fixed profile using its 22 host results and confirmed physical evidence |
@@ -424,9 +448,10 @@ git-ignored. Do not copy another PC's local state or partition-specific EFI.
 [v0.4.2](https://github.com/rainman74/GPU-UNLOCK-WIN/releases/tag/v0.4.2) is the
 current family source release. It adds the GA10x family layer, the read-only
 family probe, route preflight, `2216` LOCAL admission and LOCAL-to-fixed
-promotion. It is source-only; no new hardware-specific binary bundle
-or compiled universal EFI is attached. Write admission remains limited to the
-reviewed fixed profiles and the admitted LOCAL envelope; see
+promotion. The five reviewed firmware inputs are tracked under `assets/`. The
+release has no separately attached binary assets; no new hardware-specific
+bundle or compiled universal EFI is attached. Write admission remains limited
+to the reviewed fixed profiles and the admitted LOCAL envelope; see
 [release notes](RELEASE-NOTES.md).
 
 [v0.4.1](https://github.com/rainman74/GPU-UNLOCK-WIN/releases/tag/v0.4.1) remains
@@ -435,8 +460,9 @@ NVIDIA 621.47 Windows driver, the five GA10x firmware files, the RTX 3080 PROM
 and a machine-local Z590 EFI/configuration bundle, `SHA256SUMS.txt`,
 `v0.4.1-artifacts.json` and the official LLVM 20.1.8 archive.
 
-The Z590 bundle is for that exact machine only. Firmware/PROM and local EFI
-files are not tracked in the Git source tree; see
+The Z590 bundle is for that exact machine only. The five reviewed firmware
+inputs are tracked under `assets/`; the RTX 3080 PROM and local EFI/configuration
+files remain v0.4.1 machine-bundle artifacts and are not tracked. See
 [Prepare firmware assets](docs/ASSETS.md) and
 [release/v0.4.1-artifacts.json](release/v0.4.1-artifacts.json) for the exact
 hashes and provenance.
@@ -444,6 +470,7 @@ hashes and provenance.
 ## Documentation
 
 - [Compatibility and fixed profiles](docs/COMPATIBILITY.md)
+- [Local setup check](docs/SETUP-CHECK.md)
 - [Bringing up a new machine / LOCAL pipeline](docs/NEW-MACHINE.md)
 - [USB stick assistant](tools/usb-stick/README.md)
 - [Manual read-only probe](tools/pinned-probe/README.md)
@@ -478,7 +505,8 @@ python -I .\tools\collect_compatibility.py
 ```
 
 A normal result can be `not-assessed` / `can_unlock: false`. Remove personal
-details, raw firmware, PROM dumps and private fixtures before sharing. The
+details, raw PROM dumps, locally generated firmware and private fixtures before
+sharing. The five reviewed firmware inputs are tracked under `assets/`; the
 v0.4.1 machine bundle is an explicit owner decision for the validated Z590
 machine, not a general publication of other users' data.
 

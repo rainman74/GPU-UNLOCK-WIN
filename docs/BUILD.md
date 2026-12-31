@@ -4,12 +4,18 @@
 
 Python 3.9+, LLVM/clang and lld-link are required. The successful-case EFI was built with **clang 20.1.8**. The default build is a read-only preflight and cannot run the unlock. It still contains exact-machine checks; it is not a generic hardware probe.
 
+Run the read-only `.\tools\check-setup.ps1` before building; it checks the
+route, toolchain, firmware assets and installed route state. See the
+[local setup check](SETUP-CHECK.md). LLVM 20.1.8 is discovered in the
+repository-relative `.cache\llvm\...` cache or on `PATH`; fetch it with
+`.\tools\pinned-probe\pinned-probe.ps1 -Action GetLlvm`.
+
 To build the experimental profile for the verified system:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\unlock\build.ps1 `
-  -Clang C:\TOOLS\LLVM20\bin\clang.exe `
-  -LldLink C:\TOOLS\LLVM20\bin\lld-link.exe `
+  -Clang .\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\clang.exe `
+  -LldLink .\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\lld-link.exe `
   -ExperimentalUnlock -StockProfile entryLatchedSs1Full
 ```
 
@@ -23,11 +29,11 @@ The build checks PE/COFF structure. During original public preparation, a rebuil
 
 ## Host mock checks
 
-These tests do not access a GPU. MSVC/Windows SDK are required; use `-VcVars` if your Visual Studio path differs. The full command below requires local fixtures from the owning PC. PROM, raw captures and firmware are not published.
+These tests do not access a GPU. MSVC/Windows SDK are required; use `-VcVars` if your Visual Studio path differs. The full command below requires local fixtures from the owning PC. PROM and raw captures are not published; the five reviewed firmware inputs are tracked under `assets/`.
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\unlock\test-all.ps1 `
-  -Clang C:\TOOLS\LLVM20\bin\clang.exe `
+  -Clang .\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\clang.exe `
   -VcVars 'C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat' `
   -WithLocalFixtures -ExperimentalUnlock -StockProfile entryLatchedSs1Full `
   -Assets C:\LOCAL-FIXTURES\assets `

@@ -46,9 +46,10 @@ performance benchmark or detailed child transaction report was collected for
 this follow-up, so the earlier TFLOPS table is not a measurement of v0.3.1.
 
 Raw boot captures, addresses, partition/boot-entry GUIDs, machine configuration,
-PROM, firmware and generated EFI images are not published. The JSON trial
-records contain only benchmark metadata and numerical results. The parser's
-offline result alone does not authenticate the captures or authorize execution.
+PROM and generated EFI images are not published. The five reviewed GA102
+firmware inputs are tracked under `assets/`. The JSON trial records contain only
+benchmark metadata and numerical results. The parser's offline result alone
+does not authenticate the captures or authorize execution.
 
 Each GEMM used matrix size 4096, 30 samples and two seconds of warmup; all
 reference checks passed. The benchmark runner's initial idle/memory/temperature

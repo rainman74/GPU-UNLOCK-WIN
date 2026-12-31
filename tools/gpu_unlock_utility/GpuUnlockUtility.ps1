@@ -56,6 +56,7 @@ $Script:AssetsJson = Join-Path $Script:RepoRoot 'unlock\assets.json'
 $Script:ProvenJson = Join-Path $Script:RepoRoot 'research\profile\proven.json'
 $Script:CheckerPy = Join-Path $Script:RepoRoot 'research\profile\check-compatibility.py'
 $Script:ComparatorPy = Join-Path $Script:RepoRoot 'research\profile\compare-compatibility.py'
+. (Join-Path $Script:RepoRoot 'tools\llvm-toolchain.ps1')
 
 # --- CORE ENGINE FUNCTIONS ---
 function Test-IsAdmin {
@@ -70,37 +71,11 @@ function Get-Sha256Hash([string]$Path) {
 }
 
 function Get-ClangToolchain {
-    $clangPath = $null
-    $lldLinkPath = $null
-
-    $candidates = @(
-        "C:\Program Files\LLVM\bin",
-        "C:\TOOLS\LLVM20\bin",
-        "C:\TOOLS\LLVM\bin"
-    )
-    foreach ($c in $candidates) {
-        $cClang = Join-Path $c "clang.exe"
-        $cLld = Join-Path $c "lld-link.exe"
-        if ((Test-Path -LiteralPath $cClang) -and (Test-Path -LiteralPath $cLld)) {
-            $clangPath = $cClang
-            $lldLinkPath = $cLld
-            break
-        }
-    }
-
-    if (-not $clangPath) {
-        $cmdClang = Get-Command clang.exe -ErrorAction SilentlyContinue
-        $cmdLld = Get-Command lld-link.exe -ErrorAction SilentlyContinue
-        if ($cmdClang -and $cmdLld) {
-            $clangPath = $cmdClang.Source
-            $lldLinkPath = $cmdLld.Source
-        }
-    }
-
+    $toolchain = Get-GuLlvmToolchain -Repo $Script:RepoRoot
     return @{
-        Available = (-not [string]::IsNullOrEmpty($clangPath))
-        Clang     = $clangPath
-        LldLink   = $lldLinkPath
+        Available = $toolchain.Available
+        Clang     = $toolchain.Clang
+        LldLink   = $toolchain.LldLink
     }
 }
 

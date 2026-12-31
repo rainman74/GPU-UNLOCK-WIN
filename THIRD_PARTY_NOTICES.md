@@ -8,10 +8,12 @@ restore/comparison, automatic Arming, installation and recovery code, and
 corresponding tests. The corresponding source for the original root `unlock/`
 and release is preserved. The same EDK2 headers use the root `deps/` directory
 and retain their license notices. The v0.4.1 release assets include the NVIDIA
-621.47 Windows driver installer, the five NVIDIA GA102 firmware assets, the
-RTX 3080 GPU PROM image and the validated machine-local EFI/configuration pair.
-They are not tracked in the Git source tree. Partition-specific EFI files can
-still be built locally by users from the public source.
+621.47 Windows driver installer, the five NVIDIA GA102 firmware assets, the RTX
+3080 GPU PROM image and the validated machine-local EFI/configuration pair. The
+five firmware assets are also tracked in the Git source tree under `assets/`.
+The driver installer, GPU PROM and machine-local EFI/configuration are not
+tracked. Partition-specific EFI files can still be built locally by users from
+the public source.
 
 ## Windows GPU UNLOCK — RTX 3090 port
 
@@ -27,8 +29,8 @@ that upstream history are historical and do not define current support.
 
 The repository owner has confirmed the redistribution rights for the NVIDIA
 firmware, GPU PROM and driver files attached to the v0.4.1 release; those files
-remain subject to their applicable NVIDIA license terms. The Git source tree
-itself does not include the five firmware files.
+remain subject to their applicable NVIDIA license terms. The five firmware
+files are now included under `assets/` in the Git source tree.
 
 ## GPU unlock core and UEFI port — GPL-2.0-only
 

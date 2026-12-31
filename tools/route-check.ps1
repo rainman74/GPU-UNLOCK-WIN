@@ -19,14 +19,14 @@ $provenPath=Join-Path $repo 'research\profile\proven.json'
 . (Join-Path $repo 'internal-boot\unlock\promoted-profiles.ps1')
 
 $fixedProfiles=@(
- @{Profile='b650m-3090fe';Board='TUF GAMING B650M-PLUS WIFI';Bios='3057';Device='220410de';Subsystem='145410de'}
- @{Profile='b660m-3070ti';Board='TUF GAMING B660M-E D4';Bios='4003';Device='248210de';Subsystem='50521462'}
- @{Profile='b660m-3090ti';Board='TUF GAMING B660M-E D4';Bios='4003';Device='220310de';Subsystem='13017377'}
- @{Profile='b760m-3080lhr';Board='MS-Terminator B760M D4';Bios='H7.8G';Device='221610de';Subsystem='20007377'}
- @{Profile='z590-ud-ac-3080lhr';Board='Z590 UD AC';Bios='F11b';Device='221610de';Subsystem='403f1458'}
- @{Profile='x870-3090ti';Board='X870 AORUS ELITE WIFI7';Bios='F13d';Device='220310de';Subsystem='88701043'}
- @{Profile='b660plus-3060';Board='PRIME B660-PLUS D4';Bios='3010';Device='248710de';Subsystem='153010de'}
- @{Profile='h610m-3060';Board='H610M H';Bios='FC';Device='250410de';Subsystem='40961458'}
+ @{Profile='b650m-3090fe';Board='TUF GAMING B650M-PLUS WIFI';Bios='3057';Device='220410de';Subsystem='145410de';Install='both'}
+ @{Profile='b660m-3070ti';Board='TUF GAMING B660M-E D4';Bios='4003';Device='248210de';Subsystem='50521462';Install='both'}
+ @{Profile='b660m-3090ti';Board='TUF GAMING B660M-E D4';Bios='4003';Device='220310de';Subsystem='13017377';Install='internal'}
+ @{Profile='b760m-3080lhr';Board='MS-Terminator B760M D4';Bios='H7.8G';Device='221610de';Subsystem='20007377';Install='internal'}
+ @{Profile='z590-ud-ac-3080lhr';Board='Z590 UD AC';Bios='F11b';Device='221610de';Subsystem='403f1458';Install='internal'}
+ @{Profile='x870-3090ti';Board='X870 AORUS ELITE WIFI7';Bios='F13d';Device='220310de';Subsystem='88701043';Install='usb'}
+ @{Profile='b660plus-3060';Board='PRIME B660-PLUS D4';Bios='3010';Device='248710de';Subsystem='153010de';Install='usb'}
+ @{Profile='h610m-3060';Board='H610M H';Bios='FC';Device='250410de';Subsystem='40961458';Install='usb'}
 )
 
 function Stop-Incomplete([string]$Reason) {
@@ -38,7 +38,7 @@ function Stop-Incomplete([string]$Reason) {
 try { $promotedProfiles=Get-GuPromotedProfileIndex -Repo $repo }
 catch { Stop-Incomplete ('promoted profile store invalid: '+$_.Exception.Message) }
 foreach($entry in $promotedProfiles.Values){
- $fixedProfiles+=@{Profile=$entry.Id;Board=$entry.Board;Bios=$entry.Bios;Device=$entry.TargetPci;Subsystem=$entry.Subsystem}
+ $fixedProfiles+=@{Profile=$entry.Id;Board=$entry.Board;Bios=$entry.Bios;Device=$entry.TargetPci;Subsystem=$entry.Subsystem;Install='internal'}
 }
 
 try {
@@ -70,6 +70,7 @@ if($hits.Count -eq 1) {
  Write-Output ('BIOS='+$biosName)
  Write-Output ('GPU=10de:'+$device.Substring(0,4))
  Write-Output ('SUBSYSTEM='+$subsystem)
+ Write-Output ('INSTALL='+$hits[0].Install)
  Write-Output 'NEXT=Use the matching fixed-profile build/install route. No new LOCAL capture/measurement is required; fixed-profile runtime gates still apply.'
  exit 2
 }

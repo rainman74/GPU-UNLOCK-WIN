@@ -22,7 +22,8 @@ Successful-case EFI SHA-256:
 f5cbf7ae2884d2707ee888589f725b18bbc8b0f9672a511e3467ada02af6b0f5
 ```
 
-Prepare the [five firmware files](ASSETS.md) in a local `assets/` directory, then run from the repository root:
+The [five reviewed firmware files](ASSETS.md) are tracked in `assets/`. Run from
+the repository root:
 
 ```powershell
 python .\tools\prepare_usb.py --assets .\assets --output .\usb-package

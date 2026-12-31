@@ -48,8 +48,8 @@ Z590 F11b values; the NVIDIA GOP code is the already-reviewed `0x6000a`
 
 The profile is headless-only and fixed. A read-only probe allowlist entry for
 `10de:2216` does not grant write admission on another machine. Do not copy the
-Z590 EFI files, local state, partition IDs, captures or firmware assets to
-another system.
+Z590 EFI files, local state, partition IDs or captures to another system. Use
+only the five reviewed firmware inputs in `assets/`.
 
 From an elevated PowerShell in the repository root, with the compiler and
 Windows ESP variables described in the README:

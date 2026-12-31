@@ -88,7 +88,9 @@ The utility orchestrates all components of the GPU unlock deployment lifecycle s
 - **NVIDIA Display Driver** with `nvidia-smi` available (standard with official NVIDIA drivers)
 - **LLVM / Clang Toolchain (Optional for Probe, Required for Custom Unlock Build)**:
   - Required if building a machine-specific unlock bootloader via **Build & Stage Custom Unlock Bootloader** (`clang.exe` and `lld-link.exe`).
-  - Automatically discovered in `C:\Program Files\LLVM\bin\` or `C:\TOOLS\LLVM20\bin\`.
+  - Automatically discovered in the repository-relative pinned cache
+    (`.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\`)
+    or on `PATH`.
   - Install via Windows Package Manager: `winget install LLVM.LLVM`.
   - *Note: Pre-compiled read-only diagnostic probes do NOT require LLVM.*
 
@@ -370,6 +372,11 @@ The utility supports full automation through the `-Cli` parameter. This is ideal
 .\tools\gpu_unlock_utility\GpuUnlockUtility.ps1 -Cli -Action Preflight
 ```
 *Evaluates Secure Boot, Fast Startup, BitLocker, and firmware asset integrity.*
+
+This is the utility's smaller general preflight. The complete read-only local
+setup check is `.\tools\check-setup.ps1`; it also validates the exact route and
+the route-specific ESP/BCD/install or USB/LOCAL state. See
+[the setup check guide](../../docs/SETUP-CHECK.md).
 
 #### 3. Inspect Connected USB Storage Devices
 ```powershell

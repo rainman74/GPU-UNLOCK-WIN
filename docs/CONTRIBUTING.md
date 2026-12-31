@@ -45,7 +45,7 @@ Open a [compatibility report issue](https://github.com/impacifist/Windows-GPU-UN
 - For existing authorized experiments only: exact EFI SHA-256/profile, sanitized final-stage logs, boot handoff and matching benchmark conditions. Do not run a new experiment merely to complete the form.
 - Tie each existing capture to its source commit, local diff, compiler version and display/BIOS settings. Separate diagnostic collection, transaction/cleanup, Windows recovery and performance evidence. For existing measurements include precision and accumulation, matrix size, library/driver versions and run counts; distinguish cold boot, restart, sleep and hibernation.
 
-Do not attach firmware assets, VBIOS/PROM dumps, BitLocker recovery keys, serials, device UUIDs or raw system reports. Check existing logs for personal paths before sharing. Nothing is uploaded automatically.
+Do not attach unreviewed firmware assets, VBIOS/PROM dumps, BitLocker recovery keys, serials, device UUIDs or raw system reports. Check existing logs for personal paths before sharing. Nothing is uploaded automatically.
 
 ## What counts as support
 

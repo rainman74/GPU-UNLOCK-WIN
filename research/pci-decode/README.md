@@ -52,7 +52,7 @@ behavior are outside this mock model.
 Run only the host model from an MSVC/Windows SDK developer environment:
 
 ```powershell
-python -I research/pci-decode/test-decode-sync.py --mutations --clang C:\TOOLS\LLVM20\bin\clang.exe --output research/pci-decode/build/your-new-run
+python -I research/pci-decode/test-decode-sync.py --mutations --clang .\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\clang.exe --output research/pci-decode/build/your-new-run
 ```
 
 Use a new output directory. Tests exercise failures/warnings/partial output,
@@ -241,7 +241,7 @@ hosted test define; freestanding compilation rejects that define and the linked
 image must contain no address-probe symbol.
 
 ```powershell
-python -I research/pci-decode/test-owned-image.py --clang C:\TOOLS\LLVM20\bin\clang.exe --lld-link C:\TOOLS\LLVM20\bin\lld-link.exe --stack-mutations --output research/pci-decode/build/your-new-owned-link
+python -I research/pci-decode/test-owned-image.py --clang .\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\clang.exe --lld-link .\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\lld-link.exe --stack-mutations --output research/pci-decode/build/your-new-owned-link
 ```
 
 This test retains the actual capture/claim/adapter/core code behind a volatile
@@ -346,7 +346,7 @@ Before connecting this code to a shipped diagnostic, validate its actual EFI lin
 not only COFF compilation. Run this from an ordinary host shell:
 
 ```powershell
-python -I research/pci-decode/test-readonly-image.py --clang C:\TOOLS\LLVM20\bin\clang.exe --lld-link C:\TOOLS\LLVM20\bin\lld-link.exe --stack-mutation --output research/pci-decode/build/your-new-readonly-link
+python -I research/pci-decode/test-readonly-image.py --clang .\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\clang.exe --lld-link .\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\lld-link.exe --stack-mutation --output research/pci-decode/build/your-new-readonly-link
 ```
 
 This builds a synthetic, invalid-target entry point with only the collector,
@@ -428,7 +428,7 @@ authenticate captures or establish freshness/atomicity. BAR/PROM/cold-state,
 driver release and final handoff checks remain independent requirements.
 
 ```powershell
-python -I research/pci-decode/test-stop-transition.py --clang C:\TOOLS\LLVM20\bin\clang.exe --mutations --output research/pci-decode/build/your-new-stop-transition
+python -I research/pci-decode/test-stop-transition.py --clang .\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\clang.exe --mutations --output research/pci-decode/build/your-new-stop-transition
 ```
 
 Run from a host shell with the existing MSVC headers/libraries available. The
@@ -467,8 +467,8 @@ or exclude changes after the last read. The code is not wired into the productio
 release lifecycle and has no physical qualification.
 
 ```powershell
-python -I research/pci-decode/test-post-stop-capture.py --clang C:\TOOLS\LLVM20\bin\clang.exe --mutations --output research/pci-decode/build/your-new-post-stop-capture
-python -I research/pci-decode/test-readonly-image.py --post-stop --clang C:\TOOLS\LLVM20\bin\clang.exe --lld-link C:\TOOLS\LLVM20\bin\lld-link.exe --stack-mutation --output research/pci-decode/build/your-new-post-stop-image
+python -I research/pci-decode/test-post-stop-capture.py --clang .\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\clang.exe --mutations --output research/pci-decode/build/your-new-post-stop-capture
+python -I research/pci-decode/test-readonly-image.py --post-stop --clang .\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\clang.exe --lld-link .\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\lld-link.exe --stack-mutation --output research/pci-decode/build/your-new-post-stop-image
 ```
 
 The host model runs the ordinary collector suite as well as the post-Stop cases,
@@ -527,8 +527,8 @@ storage and the shared workspace guard, including across fresh-context callbacks
 Pool alias checks cover that storage and the actual restoration report size.
 
 ```powershell
-python -I research/pci-decode/test-efi-restore.py --clang C:\TOOLS\LLVM20\bin\clang.exe --mutations --output research/pci-decode/build/your-new-restore-model
-python -I research/pci-decode/test-owned-image.py --restore --clang C:\TOOLS\LLVM20\bin\clang.exe --lld-link C:\TOOLS\LLVM20\bin\lld-link.exe --stack-mutations --output research/pci-decode/build/your-new-restore-link
+python -I research/pci-decode/test-efi-restore.py --clang .\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\clang.exe --mutations --output research/pci-decode/build/your-new-restore-model
+python -I research/pci-decode/test-owned-image.py --restore --clang .\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\clang.exe --lld-link .\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\lld-link.exe --stack-mutations --output research/pci-decode/build/your-new-restore-link
 ```
 
 The RAM model composes the real opt-in collector, held-claim restoration and final
@@ -645,7 +645,7 @@ is forbidden as device data. Command values with MEMORY disabled remain valid
 for the existing post-driver-release restoration checks.
 
 ```powershell
-python -I research/pci-decode/test-config-read.py --clang C:\TOOLS\LLVM20\bin\clang.exe --mutations --output research/pci-decode/build/config-read-check-1
+python -I research/pci-decode/test-config-read.py --clang .\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\clang.exe --mutations --output research/pci-decode/build/config-read-check-1
 ```
 
 The RAM model covers omitted location fields/bytes, inconsistent full reads,
@@ -683,7 +683,7 @@ Audit without this additional switch continues to refuse cache300 before any
 console release. This prototype does not invoke Disable(IO) or enable IO/BME.
 
 ```powershell
-python -I research/pci-decode/test-release-parent-audit.py --clang C:\TOOLS\LLVM20\bin\clang.exe --mismatch --mutations --output research/pci-decode/build/release-parent-check-1
+python -I research/pci-decode/test-release-parent-audit.py --clang .\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\clang.exe --mismatch --mutations --output research/pci-decode/build/release-parent-check-1
 ```
 
 With a configured host compiler environment, this replays the actual production

@@ -2,10 +2,13 @@
 
 ## v0.4.2 — Universal GA10x-Family-Unlock (2026-12-31)
 
-This is a source release: no new machine-specific binary bundle, universal EFI,
-firmware, driver or LLVM archive is attached. The
+This is a repository source release with no separately attached binary assets.
+It tracks the five reviewed NVIDIA GA102 firmware inputs under `assets/`; it
+does not include a machine-specific EFI/configuration bundle, NVIDIA driver
+installer or LLVM archive. The
 [README](README.md#start-here-choose-fixed-or-local) now starts with the
-read-only route check and documents the FIXED and LOCAL paths step by step.
+read-only local setup check and documents the FIXED and LOCAL paths step by
+step.
 
 - Adds shared GA10x GPU policy, card and platform records and a closed-world
   family selector. The selector and policy catalog remain diagnostic-only and
@@ -17,6 +20,15 @@ read-only route check and documents the FIXED and LOCAL paths step by step.
 - Adds the read-only [route preflight](tools/route-check.ps1): `FIXED`, `LOCAL`,
   `READ_ONLY` and `INCOMPLETE`. The LOCAL USB assistant stops for non-LOCAL
   machines.
+- Adds the complete read-only [local setup check](docs/SETUP-CHECK.md). It
+  validates the route, platform/security settings, LLVM/Python/MSVC toolchain,
+  firmware assets and route-specific internal ESP/BCD/install or USB/LOCAL
+  setup, and ends with `READY`, `ATTENTION`, `BLOCKED` or `READ_ONLY`. It
+  changes no files, boot settings or firmware.
+- Tracks the five reviewed firmware inputs in `assets/`, verified against
+  [`unlock/assets.json`](unlock/assets.json). Build, probe and USB tools now
+  discover LLVM 20.1.8 repo-relatively in `.cache\llvm\...` or on `PATH`
+  instead of using host-specific tool paths.
 - Admits the RTX 3080 10 GB LHR `2216` tuple (`0x2800` MiB, nvgop `6000a`) to
   the LOCAL envelope; it was already present in the exact B760M and Z590 fixed
   profiles.
@@ -39,10 +51,12 @@ and read-only coverage, not universal write authorization.
 
 ### Release assets
 
-v0.4.2 is source-only. GitHub provides the source archives for the tag. No new
-firmware, driver, LLVM or machine-specific bundle is attached to this release.
-The validated Z590 machine bundle, NVIDIA inputs and LLVM archive remain
-available with [v0.4.1](https://github.com/rainman74/GPU-UNLOCK-WIN/releases/tag/v0.4.1).
+v0.4.2 has no separately attached GitHub release assets. The tag source
+archives include the five reviewed firmware inputs under `assets/`. No new
+PROM, driver installer, LLVM archive or machine-specific bundle is attached to
+this release. The validated Z590 machine bundle, NVIDIA inputs and LLVM archive
+remain available with
+[v0.4.1](https://github.com/rainman74/GPU-UNLOCK-WIN/releases/tag/v0.4.1).
 The v0.4.1 machine bundle is for that exact Z590 system only.
 
 ## v0.4.1 — validated Z590 / RTX 3080 full release (2026-12-30)

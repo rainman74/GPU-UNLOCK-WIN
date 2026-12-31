@@ -16,7 +16,7 @@ B650M profile and does not qualify LOCAL or other boards/cards.
 Compile from a dedicated workspace configured for this exact machine:
 
 ```powershell
-.\research\amd-retained\build.ps1 -Clang 'C:\TOOLS\LLVM20\bin\clang.exe' -LldLink 'C:\TOOLS\LLVM20\bin\lld-link.exe'
+.\research\amd-retained\build.ps1 -Clang '.\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\clang.exe' -LldLink '.\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\lld-link.exe'
 ```
 
 This builds manual and automatic wrappers with the existing corresponding
@@ -74,8 +74,8 @@ separately, but its first physical boot remains unverified.
 With a host Clang/MSVC environment, run in fresh ignored output directories:
 
 ```powershell
-python -I research/amd-retained/test-child-display.py --clang C:\TOOLS\LLVM20\bin\clang.exe --mutations --output research/amd-retained/build/child-check-1
-python -I research/amd-retained/test-child-display.py --clang C:\TOOLS\LLVM20\bin\clang.exe --automatic-ui --output research/amd-retained/build/auto-check-1
+python -I research/amd-retained/test-child-display.py --clang .\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\clang.exe --mutations --output research/amd-retained/build/child-check-1
+python -I research/amd-retained/test-child-display.py --clang .\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\clang.exe --automatic-ui --output research/amd-retained/build/auto-check-1
 ```
 
 The tests compile the actual child display gate against RAM mocks, check path

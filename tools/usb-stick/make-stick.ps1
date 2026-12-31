@@ -29,6 +29,10 @@ $newMachine=Join-Path $repo 'research\profile\new-machine.ps1'
 if(!(Test-Path -LiteralPath $newMachine)){throw "Run this from a Windows-GPU-UNLOCK checkout (missing $newMachine)"}
 $prereqs=Join-Path $here 'prereqs.py'
 . (Join-Path $repo 'research\profile\probe-manifest.ps1')
+. (Join-Path $repo 'tools\llvm-toolchain.ps1')
+if($Clang -and ![IO.Path]::IsPathRooted($Clang)){$Clang=Join-Path $repo $Clang}
+if($LldLink -and ![IO.Path]::IsPathRooted($LldLink)){$LldLink=Join-Path $repo $LldLink}
+if($VcVars -and ![IO.Path]::IsPathRooted($VcVars)){$VcVars=Join-Path $repo $VcVars}
 function Sha([string]$p){(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant()}
 function Step([string]$t){Write-Host "`n== $t" -ForegroundColor Cyan}
 function Note([string]$t){Write-Host "   $t"}
@@ -90,7 +94,14 @@ if($fastStartup -eq 1){
 Step 'LLVM 20.1.8 and MSVC'
 function Test-Clang([string]$c){if(!$c -or !(Test-Path -LiteralPath $c)){return $false};return ((& $c --version) -join ' ') -match 'clang version 20\.1\.8'}
 if(!$Clang){
- foreach($c in @((Join-Path $WorkDir 'LLVM20\bin\clang.exe'),'C:\TOOLS\LLVM20\bin\clang.exe')){if(Test-Clang $c){$Clang=$c;break}}
+ $toolchain=Get-GuLlvmToolchain -Repo $repo
+ if($toolchain.Available -and (Test-Clang $toolchain.Clang)){
+  $Clang=$toolchain.Clang
+  if(!$LldLink){$LldLink=$toolchain.LldLink}
+ }
+}
+if(!$Clang){
+ foreach($c in @((Join-Path $WorkDir 'LLVM20\bin\clang.exe'))){if(Test-Clang $c){$Clang=$c;break}}
 }
 if(!$Clang){
  if($Check){Warn "LLVM 20.1.8 missing; a normal run downloads it into $WorkDir\LLVM20 (896 MiB)"}

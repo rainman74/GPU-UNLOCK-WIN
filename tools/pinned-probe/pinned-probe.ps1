@@ -81,6 +81,10 @@ function Get-SystemEspGuid {
 
 function Resolve-ToolPath([string]$Value, [string]$EnvA, [string]$EnvB, [string]$DefaultPath, [string]$CommandName) {
     if (-not [string]::IsNullOrWhiteSpace($Value)) {
+        if (-not [IO.Path]::IsPathRooted($Value)) {
+            $repoValue = Join-Path $RepoRoot $Value
+            if (Test-Path -LiteralPath $repoValue -PathType Leaf) { return [IO.Path]::GetFullPath($repoValue) }
+        }
         if (Test-Path -LiteralPath $Value -PathType Leaf) { return [IO.Path]::GetFullPath($Value) }
         throw ('Specified tool not found: ' + $Value)
     }
@@ -122,15 +126,11 @@ function Get-CachedLlvmTool([string]$Name) {
 }
 
 function Get-DefaultClangPath {
-    $cached = Get-CachedLlvmTool 'clang.exe'
-    if ($cached) { return $cached }
-    return 'C:\TOOLS\LLVM20\bin\clang.exe'
+    return Get-CachedLlvmTool 'clang.exe'
 }
 
 function Get-DefaultLldLinkPath {
-    $cached = Get-CachedLlvmTool 'lld-link.exe'
-    if ($cached) { return $cached }
-    return 'C:\TOOLS\LLVM20\bin\lld-link.exe'
+    return Get-CachedLlvmTool 'lld-link.exe'
 }
 
 function Resolve-Python {

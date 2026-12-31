@@ -12,6 +12,10 @@ child whose SHA256 it was built with.
 wrapper and child accept only the **USB** device they were loaded from. The Windows
 ESP GUID is still pinned, and the Windows Boot Manager is chain-loaded from it.
 
+Run the read-only `.\tools\check-setup.ps1` first. It reports the route, the
+toolchain, the firmware assets and whether the route's USB package is staged;
+see the [local setup check](SETUP-CHECK.md).
+
 ## Pre-release checks and fallback
 
 Two behaviours limit failures before driver release:
@@ -73,8 +77,8 @@ These hashes are local stale-input guards, not signatures for an untrusted host.
 ```powershell
 # Windows ESP GUID: Get-Partition | Where-Object IsSystem | Select Guid
 .\research\headless\build-usb.ps1 -WindowsEspGuid 'YOUR-WINDOWS-ESP-GUID' `
-  -HardwareProfile b650m-3090fe -Clang 'C:\TOOLS\LLVM20\bin\clang.exe' -LldLink 'C:\TOOLS\LLVM20\bin\lld-link.exe'
-.\research\headless\stage-usb.ps1 -Drive D -Assets 'C:\LOCAL-FIRMWARE\assets'
+  -HardwareProfile b650m-3090fe -Clang '.\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\clang.exe' -LldLink '.\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\lld-link.exe'
+.\research\headless\stage-usb.ps1 -Drive D -Assets '.\assets'
 ```
 
 `build-usb.ps1` writes `platform-config.h` only if there is none, or if the existing
@@ -128,7 +132,7 @@ Stick layout:
 |---|---|
 | `EFI\BOOT\BOOTX64.EFI` | headless wrapper (removable-media boot path) |
 | `EFI\WindowsGPUUnlock\UNLOCK-HEADLESS.EFI` | child, loaded only if its SHA256 matches |
-| `RTX3090-UNLOCK\ASSETS\` | the five firmware assets (included in the v0.4.1 release assets; verify hashes and license notices) |
+| `RTX3090-UNLOCK\ASSETS\` | the five firmware assets (tracked under `assets/`; verify hashes and license notices) |
 | `RTX3090-UNLOCK\HLSnnnnnn.TXT`, `AUTOnnnnnn\REPORT.TXT` | per-boot logs |
 
 ## Use

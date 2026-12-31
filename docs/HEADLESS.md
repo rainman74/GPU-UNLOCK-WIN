@@ -42,11 +42,11 @@ remains `HardwareTested=false` until that package is validated.
   with a drive letter such as U:. Keep the original Windows ESP and recovery
   partition. Never delete the existing 100 MiB Windows ESP to make room.
 - Python 3.9+, clang/lld-link 20.1.8, repository-pinned dependencies, and the
-  five [firmware assets](ASSETS.md). The v0.4.1 release assets include the
-  validated firmware files, the RTX 3080 GPU PROM image, the NVIDIA 621.47
-  driver installer and the machine-local EFI/configuration files; the v0.4.2
-  source release does not attach or replace them. The Git source tree does not
-  track those files.
+  five [firmware assets](ASSETS.md) tracked under `assets/`. LLVM 20.1.8 is
+  discovered in the repository-relative `.cache\llvm\...` cache or on `PATH`;
+  fetch it with `.\tools\pinned-probe\pinned-probe.ps1 -Action GetLlvm`. The
+  v0.4.1 release assets also include the RTX 3080 GPU PROM image, NVIDIA 621.47
+  driver installer and machine-local EFI/configuration files.
 - MSVC/Windows SDK and private fixtures if running the host integration tests.
 
 The scripts do not create, shrink, delete or format partitions. Prepare storage
@@ -74,6 +74,10 @@ git clone --branch v0.4.2 --depth 1 https://github.com/rainman74/GPU-UNLOCK-WIN.
 cd GPU-UNLOCK-WIN
 ```
 
+Run the read-only `.\tools\check-setup.ps1` before the first configuration or
+build. See the [local setup check](SETUP-CHECK.md) for its checks and result
+meanings.
+
 If you do not yet have a dedicated ESP, follow only the storage preparation
 section of the [legacy internal guide](INTERNAL-BOOT.md), then return here for
 the headless build/install commands. Storage preparation is manual.
@@ -99,8 +103,8 @@ In an administrator PowerShell at the repository root:
 .\internal-boot\Configure.ps1 -UnlockDriveLetter U `
   -WindowsEspGuid 'YOUR-WINDOWS-ESP-GUID'
 .\research\headless\build-unlock.ps1 `
-  -Clang 'C:\TOOLS\LLVM20\bin\clang.exe' `
-  -LldLink 'C:\TOOLS\LLVM20\bin\lld-link.exe'
+  -Clang '.\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\clang.exe' `
+  -LldLink '.\.cache\llvm\toolchain-20.1.8\clang+llvm-20.1.8-x86_64-pc-windows-msvc\bin\lld-link.exe'
 ```
 
 Replace placeholders. Configuration writes ignored local files; build creates a

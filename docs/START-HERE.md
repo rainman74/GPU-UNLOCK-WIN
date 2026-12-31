@@ -69,7 +69,7 @@ Exit code `2` is expected for a non-candidate result; it does not automatically 
 5. Mention the source commit if known; otherwise say you used the main ZIP and give the download date. Include the command and error text if something failed.
 
 > [!IMPORTANT]
-> Share the reviewed **text report**, not `PROM.BIN`, `IMGnn.BIN`, firmware assets or raw system dumps. Remove personal paths, serials, UUIDs, recovery keys and anything you do not want public. No upload happens automatically.
+> Share the reviewed **text report**, not `PROM.BIN`, `IMGnn.BIN`, unreviewed firmware assets or raw system dumps. Remove personal paths, serials, UUIDs, recovery keys and anything you do not want public. No upload happens automatically.
 
 <details>
 <summary><strong>Optional · Save the displayed report as a text file</strong></summary>

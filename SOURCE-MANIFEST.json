@@ -1,7 +1,7 @@
 {
   "project": "Windows GPU UNLOCK",
   "format": 1,
-  "note": "Public v0.4.2 source inventory; v0.4.2 is a source release. The earlier v0.4.1 release remains the published machine-specific binary and NVIDIA/LLVM asset source described in release/v0.4.1-artifacts.json. Machine-specific backups are excluded.",
+  "note": "Public v0.4.2 source inventory; tracks the five reviewed NVIDIA GA102 firmware inputs under assets/. v0.4.2 has no separately attached release assets; the earlier v0.4.1 release remains the published machine-specific binary bundle, NVIDIA driver and LLVM asset source described in release/v0.4.1-artifacts.json. Machine-specific backups are excluded.",
   "files": [
     {
       "path": ".gitattributes",
@@ -20,8 +20,8 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 1207,
-      "sha256": "cf614d86ede1d4b7dd23587ce1d0385c0ee4db0ac0aae2e6a22847adeb421c46"
+      "bytes": 1355,
+      "sha256": "b60d567e5f08b032c07c54155ebba3370fbaca934625cf62dac7a959bc4a60b6"
     },
     {
       "path": "LICENSE",
@@ -50,18 +50,43 @@
     },
     {
       "path": "README.md",
-      "bytes": 25465,
-      "sha256": "0894989f2d97e6b8bdcdf10e4a11353f50ef9b934effcf216ebfac9ad4588a0a"
+      "bytes": 27112,
+      "sha256": "59a903e87832e5e3d2786aa5ca7837472f2475052b91c46f302ea889249e436c"
     },
     {
       "path": "RELEASE-NOTES.md",
-      "bytes": 7044,
-      "sha256": "d6d20f1125597d31da610a0bc2f0d3c9566d4f3df535528d9168fdd123b79650"
+      "bytes": 7884,
+      "sha256": "a145782089881a5030a3cf1dbd594b7538275db3bc31c24d43a1552d99066bb6"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "bytes": 3664,
-      "sha256": "012a33a68f4477bbb53bf4c036c1290360707947a385ab7cb73a5c6544e58d27"
+      "bytes": 3797,
+      "sha256": "4a471348e12af4a6b6c7e6f957c41ebe5e482609a76ab7006283acccd813f712"
+    },
+    {
+      "path": "assets/booter_load_ga102.bin",
+      "bytes": 61256,
+      "sha256": "056cbc064a888f80717726c54d7f64fcd68044d123870c95a74f37f4975dcaa4"
+    },
+    {
+      "path": "assets/gsp_boot_desc_ga102.bin",
+      "bytes": 84,
+      "sha256": "cc5a3fc1f4c47f2fe107b1b68f0176d8a448e6dec84b575e5560ccef5262bf15"
+    },
+    {
+      "path": "assets/gsp_boot_ga102.bin",
+      "bytes": 24576,
+      "sha256": "3df651acb174fd5f5561a1996965b192f50c5d763168446ed0d4ead19d895768"
+    },
+    {
+      "path": "assets/gsp_ga10x.bin",
+      "bytes": 84277400,
+      "sha256": "572373620a37418f24dc16b5031c39338778c3257e48e8408de9a57291b24f3a"
+    },
+    {
+      "path": "assets/v67-ga102-610.43.03.bin",
+      "bytes": 64000,
+      "sha256": "2a0aa1f86d0b6afff5214d641d87d46dc98ef06ed908ff05d0ddbad5ffb7e197"
     },
     {
       "path": "benchmark/build.ps1",
@@ -3485,8 +3510,8 @@
     },
     {
       "path": "docs/ASSETS.md",
-      "bytes": 2832,
-      "sha256": "322bf43b267104f7eeefbbeff7dda14368828d8c7e607790648a632296f791ef"
+      "bytes": 2912,
+      "sha256": "533b03bbe295e3227af3b9b7e18530e0d57c796fb7edee5d128a32b09c2e8076"
     },
     {
       "path": "docs/B450-PRO4-3090TI-EVIDENCE.md",
@@ -3500,8 +3525,8 @@
     },
     {
       "path": "docs/BUILD.md",
-      "bytes": 2747,
-      "sha256": "1c61392dd88bd532a183cb27b3927b0ad4f14a1d90525e1f9cbf80dab10be57b"
+      "bytes": 3312,
+      "sha256": "1a9ce189de7f1aa26c1996809571bb3b5f2a0dc206994de721f5dc0009f96560"
     },
     {
       "path": "docs/CHECK-COMPATIBILITY.md",
@@ -3545,8 +3570,8 @@
     },
     {
       "path": "docs/CONTRIBUTING.md",
-      "bytes": 5505,
-      "sha256": "c23f55d9eaa77677fa834c8a437341e7f271e9cb10d4bd206c9eb5fd927a346f"
+      "bytes": 5516,
+      "sha256": "b498515767f9078ed12dfcb61aa8033fc9580719d9d17d073e572361a5de3ec3"
     },
     {
       "path": "docs/DISCORD-RULES.md",
@@ -3570,8 +3595,8 @@
     },
     {
       "path": "docs/ENTRYPOINT-PLAN.md",
-      "bytes": 5741,
-      "sha256": "94077c4c543bbd12223f107bbe2813029a3fca666e3ad906d3eaa11e01d89524"
+      "bytes": 5890,
+      "sha256": "8ca3fcdf41c4856a4f7ccebdf23544da6256ddbab175302faa75444afb412bdd"
     },
     {
       "path": "docs/EVIDENCE-REPORT.md",
@@ -3595,23 +3620,23 @@
     },
     {
       "path": "docs/GUIDE.md",
-      "bytes": 4489,
-      "sha256": "19a89da5c455d0ed3d74213bf75b9317cee37f32650576f97bbce07b2ae738d3"
+      "bytes": 4479,
+      "sha256": "b0c5771381dc394968e0611eb71579c275cff6293ecffe05bed71d5737df08ec"
     },
     {
       "path": "docs/HEADLESS-USB.md",
-      "bytes": 8938,
-      "sha256": "663960dba96f8188abf6a1e093f80c7f8d9d2d9e2f9a3a68298d0dde24d2c69b"
+      "bytes": 9221,
+      "sha256": "f84eb80e42cd3c783b0d1fa95aa7ef52240bba0280f10145cb02db6854e33047"
     },
     {
       "path": "docs/HEADLESS.md",
-      "bytes": 9298,
-      "sha256": "ab67a4998e1ac7725453cdf0bed3944d3f3ce285bcd66a31fcb0d123e6bef3d3"
+      "bytes": 9622,
+      "sha256": "16f992270d3400f566e2e8261ad0a47461aa8f84102af9d38bcbce9cfbeb5a0e"
     },
     {
       "path": "docs/INTERNAL-BOOT.md",
-      "bytes": 6665,
-      "sha256": "13ab2c87ca40c79f16cb4a1cdd97094118b4c2560b7505a51834b02a563cdcb0"
+      "bytes": 6746,
+      "sha256": "de62e22e82427bb3b94a47e3b040ee84d1cf578436a49cd19f72deba4f5b8c81"
     },
     {
       "path": "docs/ISSUE-AUDIT.md",
@@ -3640,8 +3665,8 @@
     },
     {
       "path": "docs/NEW-MACHINE.md",
-      "bytes": 24561,
-      "sha256": "752047460ea1fe15daaf5f40319043a9d67634a767f46e0afc8694f7abd3e1c8"
+      "bytes": 24601,
+      "sha256": "6df8111f3bf0c4c9ea2de3d3ada4e7b642e4546c23fefe134bac81dd50ed37d7"
     },
     {
       "path": "docs/PCI-STATUS-REVIEW.md",
@@ -3669,14 +3694,19 @@
       "sha256": "8f533b9659ee40e236fcdb4309286188482ac2e4e351769338ca4da45591a482"
     },
     {
+      "path": "docs/SETUP-CHECK.md",
+      "bytes": 4973,
+      "sha256": "8af43cb1c28346e02cc7a347fe7e8b3c7e8ca92404247a484a293323012472cc"
+    },
+    {
       "path": "docs/STAGE3-HANDOFF-REVIEW.md",
       "bytes": 2233,
       "sha256": "6225350bfcac9f1eda396fc486d765296fb1d89bdca1de964bc67dfc85edb5fd"
     },
     {
       "path": "docs/START-HERE.md",
-      "bytes": 6900,
-      "sha256": "8fea2cdc0ed4690ead91a24c23a22e4a1de6a905709cf60c28d2557d68363dd1"
+      "bytes": 6911,
+      "sha256": "6e109dd51da770b5931416f7b013afe56438f5770fc5e049fd74ac3b59d06369"
     },
     {
       "path": "docs/TURING-LAYOUT-RESEARCH.md",
@@ -3705,18 +3735,13 @@
     },
     {
       "path": "docs/Z590-UD-AC-3080LHR.md",
-      "bytes": 10463,
-      "sha256": "47a71b641d43a4a02cdee9281e9c2187b9654511c713b36ffb1e0c216caf35f2"
+      "bytes": 10503,
+      "sha256": "81de5f76b0757d1a3fc3d66417ba5ded264fb788695caaabedfa322de1598f97"
     },
     {
       "path": "docs/ZOTAC-GA106-CAPTURE.md",
       "bytes": 5310,
       "sha256": "46df0cf68a27eb40abaef20dfebe05563dbf36c730259f47282b6b3285227811"
-    },
-    {
-      "path": "efi_runtime.c",
-      "bytes": 490,
-      "sha256": "8949b6cacbdf2f41c7248a4b290c6c2bb7c19cb1a231699fd310d1e526e2d3f4"
     },
     {
       "path": "evidence/b550-3080-12gb-local/README.md",
@@ -3800,8 +3825,8 @@
     },
     {
       "path": "evidence/headless-handoff/README.md",
-      "bytes": 3644,
-      "sha256": "9181930803c114aa2ea82477be9e8e589b966f30df1287368ccc93e6762e744c"
+      "bytes": 3703,
+      "sha256": "3035f73b570d9477c2a4aa0e2b26fbc3a795137e5f4b2395e8fb1373d1ea9417"
     },
     {
       "path": "evidence/headless-handoff/summary.json",
@@ -4910,8 +4935,8 @@
     },
     {
       "path": "research/amd-retained/README.md",
-      "bytes": 6241,
-      "sha256": "0fb72bb07aa0767ac46b83da4ea834ef14a54cc0178aaf183c1e90cb3e61fe6c"
+      "bytes": 6465,
+      "sha256": "82db482721d7629ac11684e3d6c0676c2cd41110e148afbc1ab8f04b499ccc4b"
     },
     {
       "path": "research/amd-retained/build.ps1",
@@ -5050,8 +5075,8 @@
     },
     {
       "path": "research/pci-decode/README.md",
-      "bytes": 55339,
-      "sha256": "0b853e3047482d0df2ca97efe9d05c7f2c4fb16ad6d35bbd624e8c5aa60943d3"
+      "bytes": 56123,
+      "sha256": "5a7aed20a4f47196635fa0805ed96025dd95d332c6cb5d37f24f24bac47194ee"
     },
     {
       "path": "research/pci-decode/WINDOWS-HOST.md",
@@ -5724,6 +5749,11 @@
       "sha256": "ac03d8d78dd7b9cfea4479f5073fd6ce77f52a7257eef2a76afbb1a9f4b296f4"
     },
     {
+      "path": "tools/check-setup.ps1",
+      "bytes": 32508,
+      "sha256": "08163e54db3763f18c01dba86f6df6be6dad6cba2359a1b649025e6d252d2712"
+    },
+    {
       "path": "tools/collect_compatibility.py",
       "bytes": 6816,
       "sha256": "1c25e3195222a586108ce8f2b60fa42750f56e927a6c3f4c58839eb8df212a2e"
@@ -5740,13 +5770,13 @@
     },
     {
       "path": "tools/gpu_unlock_utility/GpuUnlockUtility.ps1",
-      "bytes": 179323,
-      "sha256": "031166e289d7a75fb5badf06edcfd08eeab190241a30c3fd2859c9f28251d35e"
+      "bytes": 178642,
+      "sha256": "fac0a10124fa0a7d8199ba7b2bbe4ed4f9184802e8afa6b0412d4454591abc2d"
     },
     {
       "path": "tools/gpu_unlock_utility/README.md",
-      "bytes": 36453,
-      "sha256": "e60319dbb64ddb4965b8eef1cf53bd09a69cc144d7305c51944af7f6373386a5"
+      "bytes": 36805,
+      "sha256": "28f12c8c63e467f12be86eab488be754772fbcadf01f285a8402ea3badf47053"
     },
     {
       "path": "tools/gpu_unlock_utility/download_assets.py",
@@ -5767,6 +5797,11 @@
       "path": "tools/gpu_unlock_utility/test_usb_staging.ps1",
       "bytes": 7687,
       "sha256": "497d4a1bbc759726a57c12ccb6ca8d5503ae4ad4688fcc55bdb916156a52bc38"
+    },
+    {
+      "path": "tools/llvm-toolchain.ps1",
+      "bytes": 3293,
+      "sha256": "3241112c76bc3e44512df579f4d2f725ac4d9782e154a3c60253c93e1442c282"
     },
     {
       "path": "tools/package-collector.py",
@@ -5810,8 +5845,8 @@
     },
     {
       "path": "tools/pinned-probe/pinned-probe.ps1",
-      "bytes": 21560,
-      "sha256": "d910374ba47191ccc0f7a7a7526844cac64c6c821f992cd94b5feb1fa242b253"
+      "bytes": 21619,
+      "sha256": "aa51da61fa4329dcefe4ae415c9d2692a497fc57064d4c7b4c7227ba852e072d"
     },
     {
       "path": "tools/prepare_usb.py",
@@ -5820,8 +5855,8 @@
     },
     {
       "path": "tools/route-check.ps1",
-      "bytes": 5085,
-      "sha256": "4bbc36a51e51fb1b10bf8352747ba2f62ef69042fde775253cd08de9df97acb9"
+      "bytes": 5277,
+      "sha256": "ee0b781de29f0fe06516c6f3e5fc740607671818b5945b11ebd19c21e6f800f6"
     },
     {
       "path": "tools/test-collector.ps1",
@@ -5855,8 +5890,8 @@
     },
     {
       "path": "tools/usb-stick/make-stick.ps1",
-      "bytes": 15232,
-      "sha256": "db0d9d7ff1d588fb0025a7a06b0e7801a20c7cec22e24e69483eaaab27b29443"
+      "bytes": 15694,
+      "sha256": "009ca64c6e7fc8b6197b2aa6b84dd367d77c057e16d793d043791d943b5fb852"
     },
     {
       "path": "tools/usb-stick/menu.c",
