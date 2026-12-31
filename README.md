@@ -49,7 +49,7 @@ and USB, or USB-only. Promoted `promoted-...` profiles use the internal route.
 
 ## Current status
 
-Current release: **[v0.4.1](RELEASE-NOTES.md)**.
+Current release: **[v0.4.2](RELEASE-NOTES.md)** — Universal GA10x-Family-Unlock.
 
 The source tree contains:
 
@@ -62,9 +62,9 @@ The source tree contains:
 - **A generic read-only family probe** for all known desktop RTX 30 device IDs.
   It captures evidence but never enables a write.
 
-### Branch status: `GA10x-Family-Unlock`
+### Family layer in v0.4.2
 
-This branch develops the family layer:
+v0.4.2 integrates this family work into `main`:
 
 - shared GPU policies, card records and platform records are separated from
   explicit bindings under `internal-boot/unlock/ga10x-family*`;
@@ -81,8 +81,7 @@ This branch develops the family layer:
   exact fixed-profile identity, a LOCAL candidate and refused/incomplete
   hardware before the LOCAL assistant does any work;
 - the LOCAL envelope also admits the RTX 3080 10 GB LHR `2216` tuple with
-  `0x2800` MiB and nvgop `6000a` (this LOCAL admission is branch work, not part
-  of v0.4.1);
+  `0x2800` MiB and nvgop `6000a` (new in v0.4.2; it was not part of v0.4.1);
 - a validated LOCAL profile can be promoted with
   `research/profile/promote-local.ps1` to a named fixed profile that uses the
   existing fixed build, installer and automatic-boot route. The already
@@ -367,7 +366,7 @@ machine:
 All current desktop RTX 30 capture IDs are defined in
 `internal-boot/boot/probe-readonly-identities.h`. Mobile and engineering-sample
 IDs are excluded. The RTX 3080 10 GB LHR identity `2216` is discoverable without
-an exact pin and is also admitted to LOCAL generation on this branch with
+an exact pin and is also admitted to LOCAL generation in v0.4.2 with
 `0x2800` MiB and nvgop `6000a`. The fixed B760M/Z590 profiles remain separate
 exact-machine routes.
 
@@ -422,10 +421,18 @@ git-ignored. Do not copy another PC's local state or partition-specific EFI.
 
 ## Releases and machine assets
 
-[v0.4.1](https://github.com/rainman74/GPU-UNLOCK-WIN/releases/tag/v0.4.1) is the
-current normal full release. Its assets include the official NVIDIA 621.47
-Windows driver, the five GA10x firmware files, the RTX 3080 PROM and a
-machine-local Z590 EFI/configuration bundle, `SHA256SUMS.txt`,
+[v0.4.2](https://github.com/rainman74/GPU-UNLOCK-WIN/releases/tag/v0.4.2) is the
+current family source release. It merges the GA10x family layer, the read-only
+family probe, route preflight, `2216` LOCAL admission and LOCAL-to-fixed
+promotion into `main`. It is source-only; no new hardware-specific binary bundle
+or compiled universal EFI is attached. Write admission remains limited to the
+reviewed fixed profiles and the admitted LOCAL envelope; see
+[release notes](RELEASE-NOTES.md).
+
+[v0.4.1](https://github.com/rainman74/GPU-UNLOCK-WIN/releases/tag/v0.4.1) remains
+the validated Z590 / RTX 3080 binary release. Its assets include the official
+NVIDIA 621.47 Windows driver, the five GA10x firmware files, the RTX 3080 PROM
+and a machine-local Z590 EFI/configuration bundle, `SHA256SUMS.txt`,
 `v0.4.1-artifacts.json` and the official LLVM 20.1.8 archive.
 
 The Z590 bundle is for that exact machine only. Firmware/PROM and local EFI

@@ -4,8 +4,8 @@
 
 **2026-10-29 issue audit:** [reported setups and profile decisions](CONFIRMED-SETUPS.md) · [all 105 issues](ISSUE-AUDIT.md). The six fixed profiles below are not the full list of reported LOCAL successes.
 
-The current source contains seven exact-machine profiles with recorded hardware
-results: four internal headless configurations and three headless USB configurations.
+The current source contains eight exact-machine profiles with recorded hardware
+results: five internal headless configurations and three headless USB configurations.
 The original B650M run was performed by the maintainer; B660M, X870 and B660-PLUS evidence
 comes from contributors ([PR #5](https://github.com/impacifist/Windows-GPU-UNLOCK/pull/5),
 [PR #10](https://github.com/impacifist/Windows-GPU-UNLOCK/pull/10),
@@ -37,11 +37,13 @@ equivalent of this workflow.
 | `b760m-3080lhr` | Maxsun MS-Terminator B760M D4 BIOS H7.8G / i5-12490F (no iGPU) / Maxsun RTX 3080 10 GB LHR | Internal; contributor report (issue #28) |
 | `z590-ud-ac-3080lhr` | Gigabyte Z590 UD AC BIOS F11b / i9-11900K (no iGPU GOP in capture) / Gigabyte RTX 3080 10 GB LHR (1458:403f) | Internal headless; owner-confirmed manual and automatic hardware validation |
 
-The current release is v0.4.1; it includes the USB route, the X870 profile and
-the validated Z590 / RTX 3080 target. Hardware reports describe their recorded
-builds. Current cold-precheck hardening has host/build validation but no new
-physical boot/recovery result; compiling a profile is not a new hardware
-verification. See each report's provenance and limitations below.
+The current release is v0.4.2; it includes the USB route, the X870 profile, the
+validated Z590 / RTX 3080 target and the merged GA10x family layer (generic
+read-only capture, route preflight, `2216` LOCAL admission and LOCAL-to-fixed
+promotion). Hardware reports describe their recorded builds. Current
+cold-precheck hardening has host/build validation but no new physical
+boot/recovery result; compiling a profile is not a new hardware verification.
+See each report's provenance and limitations below.
 
 ## Profile 1: ASUS TUF B650M / RTX 3090 FE (original)
 

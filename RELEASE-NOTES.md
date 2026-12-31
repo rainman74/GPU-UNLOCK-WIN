@@ -1,5 +1,51 @@
 # Windows GPU UNLOCK — release notes
 
+## v0.4.2 — Universal GA10x-Family-Unlock (2026-12-31)
+
+This release merges the `GA10x-Family-Unlock` development line into `main`. It
+is a source release: no new machine-specific binary bundle, universal EFI,
+firmware, driver or LLVM archive is attached. The
+[README](README.md#start-here-choose-fixed-or-local) now starts with the
+read-only route check and documents the FIXED and LOCAL paths step by step.
+
+- Adds shared GA10x GPU policy, card and platform records and a closed-world
+  family selector. The selector and policy catalog remain diagnostic-only and
+  are not linked into the write runtime.
+- Extends generic read-only capture to all 30 known desktop RTX 30 device IDs
+  across GA102, GA103, GA104, GA106 and GA107, including RTX 3050 and every
+  RTX 3060 variant. Captures record SMBIOS Baseboard Product and System BIOS
+  Version, BAR/PROM/driver images and an optional bounded parent-bridge baseline.
+- Adds the read-only [route preflight](tools/route-check.ps1): `FIXED`, `LOCAL`,
+  `READ_ONLY` and `INCOMPLETE`. The LOCAL USB assistant stops for non-LOCAL
+  machines.
+- Admits the RTX 3080 10 GB LHR `2216` tuple (`0x2800` MiB, nvgop `6000a`) to
+  the LOCAL envelope; it was already present in the exact B760M and Z590 fixed
+  profiles.
+- Adds [LOCAL-to-fixed promotion](research/profile/promote-local.ps1). A LOCAL
+  USB profile with its 22 passing host jobs and confirmed supervised hardware
+  validation can become a named `promoted-...` fixed profile. The generated
+  header keeps the tested LOCAL runtime/compile path; the route checker, internal
+  installer, build wrapper and automatic-boot path consume the new registry.
+  Promoted profiles start with `HardwareTested=false`.
+- Without a promoted profile, LOCAL remains USB-only. The eight reviewed fixed
+  profiles, `gpu-family.h` and the Z590 `HardwareTested=true` evidence are
+  unchanged.
+
+This release adds no new physical hardware-validation claim for the family
+layer. The Z590 / RTX 3080 fixed profile remains the owner-validated
+`HardwareTested=true` target from v0.4.1. Read-only coverage is wider than write
+admission; other cards remain limited to the reviewed LOCAL envelope or
+read-only capture. "Universal" in the release title refers to the family model
+and read-only coverage, not universal write authorization.
+
+### Release assets
+
+v0.4.2 is source-only. GitHub provides the source archives for the tag. No new
+firmware, driver, LLVM or machine-specific bundle is attached to this release.
+The validated Z590 machine bundle, NVIDIA inputs and LLVM archive remain
+available with [v0.4.1](https://github.com/rainman74/GPU-UNLOCK-WIN/releases/tag/v0.4.1).
+The v0.4.1 machine bundle is for that exact Z590 system only.
+
 ## v0.4.1 — validated Z590 / RTX 3080 full release (2026-12-30)
 
 This is the next release after upstream v0.3.1 and the first normal

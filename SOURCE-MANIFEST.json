@@ -1,7 +1,7 @@
 {
   "project": "Windows GPU UNLOCK",
   "format": 1,
-  "note": "Public v0.4.1 source inventory; attached binary and machine release assets are described in release/v0.4.1-artifacts.json. Machine-specific backups are excluded.",
+  "note": "Public v0.4.2 source inventory; v0.4.2 is a source release. The earlier v0.4.1 release remains the published machine-specific binary and NVIDIA/LLVM asset source described in release/v0.4.1-artifacts.json. Machine-specific backups are excluded.",
   "files": [
     {
       "path": ".gitattributes",
@@ -50,13 +50,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 24978,
-      "sha256": "6a7fd1c2f41f2fae915648226e66c669fb2f0f413ca1a3b6bb4836dfebcc2e31"
+      "bytes": 25492,
+      "sha256": "7363ded9e904bbbfc01f4786f7a1f681430fb27945b6a9a21e015f3a810a512d"
     },
     {
       "path": "RELEASE-NOTES.md",
-      "bytes": 4404,
-      "sha256": "f2d8778a7a664966c703a387185d261058df6587d06aa816821e3b908a6b409e"
+      "bytes": 7118,
+      "sha256": "58e81e1d654dc33c7cceb4c99ee1f2f46bd59ae9fa43ebe151ae1e2587889dda"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -3485,8 +3485,8 @@
     },
     {
       "path": "docs/ASSETS.md",
-      "bytes": 2669,
-      "sha256": "a6e7b587dbf48c705b782a04b4428ad8cfa948f49c571915d08502deed7b7e1c"
+      "bytes": 2832,
+      "sha256": "322bf43b267104f7eeefbbeff7dda14368828d8c7e607790648a632296f791ef"
     },
     {
       "path": "docs/B450-PRO4-3090TI-EVIDENCE.md",
@@ -3535,8 +3535,8 @@
     },
     {
       "path": "docs/COMPATIBILITY.md",
-      "bytes": 22807,
-      "sha256": "d9d2c442ff92e4571a4ad4d3ef0003da367a9ce2abad260fad3a456ee711c201"
+      "bytes": 22936,
+      "sha256": "84ff8c724225897e29b8ad9e4cdc7f68e0a9d3a5c4c78388fbeadd2d5b48e357"
     },
     {
       "path": "docs/CONFIRMED-SETUPS.md",
@@ -3570,8 +3570,8 @@
     },
     {
       "path": "docs/ENTRYPOINT-PLAN.md",
-      "bytes": 5726,
-      "sha256": "d2f735f7683cd9c7d7cbb011dca728bba9edba66965126ffd527bd5e3ee627f3"
+      "bytes": 5741,
+      "sha256": "94077c4c543bbd12223f107bbe2813029a3fca666e3ad906d3eaa11e01d89524"
     },
     {
       "path": "docs/EVIDENCE-REPORT.md",
@@ -3605,8 +3605,8 @@
     },
     {
       "path": "docs/HEADLESS.md",
-      "bytes": 9203,
-      "sha256": "68192ea150a1d1a225836ab01d9a99941b25535ede4d999db3194659bb5c4a0e"
+      "bytes": 9298,
+      "sha256": "ab67a4998e1ac7725453cdf0bed3944d3f3ce285bcd66a31fcb0d123e6bef3d3"
     },
     {
       "path": "docs/INTERNAL-BOOT.md",
@@ -6314,5 +6314,5 @@
       "sha256": "012e0dbbf406818182a88828ae9be86ea09f55ee8091fe19ddc56e44cd65e328"
     }
   ],
-  "release": "v0.4.1"
+  "release": "v0.4.2"
 }

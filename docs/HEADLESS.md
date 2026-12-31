@@ -9,8 +9,8 @@ before release and none afterward; the automatic child completed one guarded
 transaction and Windows display recovery was observed.
 [Evidence](../evidence/headless-handoff/README.md).
 
-The current v0.4.1 full release also contains the validated Gigabyte
-Z590 UD AC / RTX 3080 10 GB LHR target. For that exact machine use the
+The current v0.4.2 source release and the v0.4.1 full release include the
+validated Gigabyte Z590 UD AC / RTX 3080 10 GB LHR target. For that exact machine use the
 [Z590 machine record](Z590-UD-AC-3080LHR.md) and the build/stage procedure
 below. The B650M evidence and limits below remain specific to that original
 system.
@@ -44,8 +44,9 @@ remains `HardwareTested=false` until that package is validated.
 - Python 3.9+, clang/lld-link 20.1.8, repository-pinned dependencies, and the
   five [firmware assets](ASSETS.md). The v0.4.1 release assets include the
   validated firmware files, the RTX 3080 GPU PROM image, the NVIDIA 621.47
-  driver installer and the machine-local EFI/configuration files; the Git
-  source tree does not track them.
+  driver installer and the machine-local EFI/configuration files; the v0.4.2
+  source release does not attach or replace them. The Git source tree does not
+  track those files.
 - MSVC/Windows SDK and private fixtures if running the host integration tests.
 
 The scripts do not create, shrink, delete or format partitions. Prepare storage
@@ -65,11 +66,11 @@ The Windows ESP GUID is the GUID of the current system EFI partition containing
 
 ## Configure and build
 
-Extract the [v0.4.1 source ZIP](https://github.com/rainman74/GPU-UNLOCK-WIN/releases/tag/v0.4.1)
+Extract the [v0.4.2 source ZIP](https://github.com/rainman74/GPU-UNLOCK-WIN/releases/tag/v0.4.2)
 or clone the tagged release:
 
 ```powershell
-git clone --branch v0.4.1 --depth 1 https://github.com/rainman74/GPU-UNLOCK-WIN.git
+git clone --branch v0.4.2 --depth 1 https://github.com/rainman74/GPU-UNLOCK-WIN.git
 cd GPU-UNLOCK-WIN
 ```
 
@@ -149,7 +150,7 @@ Only after personally confirming the F8 headless trial, run:
 This changes firmware priority to headless first and Windows Boot Manager second,
 and sets Fast Startup off. Registering the test entry alone does neither.
 It does not reboot. Do not treat host test success as confirmation of your F8 trial.
-Publishing v0.4.1 does not promote the research PC's current boot settings.
+Publishing a release does not promote the research PC's current boot settings.
 
 ## Recovery
 
