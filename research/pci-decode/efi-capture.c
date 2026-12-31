@@ -3,6 +3,9 @@
  * allocation, MMIO, PCI writes, logging, boot or device correction capability. */
 #include "efi-capture.h"
 #include "efi-path.h"
+#if defined(GU_DS_GENERIC_PARENT_CAPTURE) && (!defined(GU_DIAGNOSTIC_ONLY) || !defined(GU_DIAGNOSTIC_PROBE) || !defined(GU_PROBE_GENERIC) || !defined(GU_PROBE_PARENT_BASELINE) || defined(GU_FULL_UNLOCK) || defined(GU_EXPERIMENTAL_3090) || defined(GU_UEFI_PORT) || defined(GU_DS_POST_STOP_CAPTURE) || defined(GU_DS_POST_STOP_RESTORE))
+#error GU_DS_GENERIC_PARENT_CAPTURE is only for the generic read-only parent diagnostic
+#endif
 #ifdef GU_DS_POST_STOP_CAPTURE
 #include "stop-transition.h"
 static GU_DS_SNAPSHOT ActiveBefore;
@@ -140,7 +143,11 @@ static EFI_STATUS Capture(GU_DS_CAPTURE *c,EFI_BOOT_SERVICES *boot,const GU_DS_C
       if(!GuDsReleaseSnapshotValid(v))goto done;
     } else
 #endif
+#ifdef GU_DS_GENERIC_PARENT_CAPTURE
+    if(!GuDsReadOnlySnapshotValid(v))goto done;
+#else
     if(!GuDecodeSnapshotValid(v))goto done;
+#endif
   }
   if(!Caps(w) || !GuDecodeSnapshotMatches(&snapshots[1],&snapshots[0],FALSE))goto done;
   for(UINTN i=0;i<w->Count;i++)c->Bindings[i]=w->Devices[i].Pin;

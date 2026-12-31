@@ -1,5 +1,11 @@
 /* GPL-2.0-only. Pure PCI snapshot predicates. No protocol or actuator calls. */
 #include "snapshot.h"
+#if defined(GU_DS_GENERIC_PARENT_CAPTURE) && (!defined(GU_DIAGNOSTIC_ONLY) || !defined(GU_DIAGNOSTIC_PROBE) || !defined(GU_PROBE_GENERIC) || !defined(GU_PROBE_PARENT_BASELINE) || defined(GU_FULL_UNLOCK) || defined(GU_EXPERIMENTAL_3090) || defined(GU_UEFI_PORT) || defined(GU_DS_POST_STOP_CAPTURE) || defined(GU_DS_POST_STOP_RESTORE))
+#error GU_DS_GENERIC_PARENT_CAPTURE is only for the generic read-only parent diagnostic
+#endif
+#ifdef GU_DS_GENERIC_PARENT_CAPTURE
+#include "../../internal-boot/boot/probe-readonly-identities.h"
+#endif
 
 /* Exact MSI PCI envelope, not firmware eligibility or ownership. */
 static BOOLEAN GuDsMsi3080Ti(const GU_DS_SNAPSHOT *s) {
@@ -26,7 +32,7 @@ static BOOLEAN Separate(const GU_DS_DEVICE *a,const GU_DS_DEVICE *b) {
   return !Location(a,b) && a->Handle!=b->Handle && a->Interface!=b->Interface &&
     a->Handle!=b->Interface && a->Interface!=b->Handle;
 }
-static BOOLEAN SnapshotValid(const GU_DS_SNAPSHOT *s,UINT32 command) {
+static BOOLEAN SnapshotLayoutValid(const GU_DS_SNAPSHOT *s,UINT32 command) {
   if(!s)return FALSE;
   const GU_DS_DEVICE *g=&s->Gpu;
   if(s->Complete!=TRUE || !s->ParentCount || s->ParentCount>GU_DS_MAX_PARENTS || !Bounded(g) ||
@@ -35,11 +41,6 @@ static BOOLEAN SnapshotValid(const GU_DS_SNAPSHOT *s,UINT32 command) {
      !g->Config[4] || (g->Config[4]&0xffffffU) ||
      !g->Config[11] || g->Config[11]==0xffffffffU || g->Supported==~0ULL || !(g->Supported&GU_DS_IO) ||
      (g->Attributes!=GU_DS_MEMORY && g->Attributes!=(GU_DS_IO|GU_DS_MEMORY)))return FALSE;
-  switch(g->Config[0]) {
-    case 0x220410deU:case 0x220310deU:case 0x248410deU:case 0x248710deU:case 0x250410deU:break;
-    case 0x220810deU:if(!GuDsMsi3080Ti(s))return FALSE;break;
-    default:return FALSE;
-  }
   for(UINTN i=0;i<s->ParentCount;i++) {
     const GU_DS_DEVICE *p=&s->Parents[i];
     UINT32 buses=p->Config[6],secondary=(buses>>8)&255U,subordinate=(buses>>16)&255U;
@@ -56,6 +57,27 @@ static BOOLEAN SnapshotValid(const GU_DS_SNAPSHOT *s,UINT32 command) {
   }
   return TRUE;
 }
+static BOOLEAN SnapshotIdentityValid(const GU_DS_SNAPSHOT *s) {
+  switch(s->Gpu.Config[0]) {
+    case 0x220410deU:case 0x220310deU:case 0x248410deU:case 0x248710deU:case 0x250410deU:break;
+    case 0x220810deU:if(!GuDsMsi3080Ti(s))return FALSE;break;
+    default:return FALSE;
+  }
+  return TRUE;
+}
+static BOOLEAN SnapshotValid(const GU_DS_SNAPSHOT *s,UINT32 command) {
+  return SnapshotLayoutValid(s,command) && SnapshotIdentityValid(s);
+}
+#ifdef GU_DS_GENERIC_PARENT_CAPTURE
+#define GU_DS_GENERIC_ID(id) || s->Gpu.Config[0]==(id)
+static BOOLEAN SnapshotGenericIdentity(const GU_DS_SNAPSHOT *s) {
+  return FALSE GU_GA10X_DESKTOP_READONLY_IDS(GU_DS_GENERIC_ID);
+}
+#undef GU_DS_GENERIC_ID
+BOOLEAN GuDsReadOnlySnapshotValid(const GU_DS_SNAPSHOT *s) {
+  return s && SnapshotLayoutValid(s,2U) && SnapshotGenericIdentity(s);
+}
+#endif
 BOOLEAN GuDecodeSnapshotValid(const GU_DS_SNAPSHOT *s) {
   return SnapshotValid(s,2U);
 }

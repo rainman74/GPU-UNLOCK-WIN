@@ -77,7 +77,7 @@ the absence of a spare GPU, or establish pre-boot firmware topology.
 
 ## Comparison with current documentation
 
-At the inspected revision, the [README GPU support table](../../README.md#6-existing-hardware-routes-and-limits)
+At the inspected revision, the [README GPU support table](../../README.md#supported-routes-at-a-glance)
 lists no dedicated RTX 3080 profile. The five configurations in
 [COMPATIBILITY.md](../../docs/COMPATIBILITY.md) cover RTX 3090 FE,
 RTX 3070 Ti, RTX 3090 Ti and two RTX 3060 variants. None describes this

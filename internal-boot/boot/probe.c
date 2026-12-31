@@ -11,6 +11,12 @@
 #include "../unlock/sha256.h"
 #include "probe.h"
 #include "probe-pin.h"
+#ifdef GU_PROBE_GENERIC
+#include "probe-readonly-identities.h"
+#include "../unlock/ga10x-family.h"
+#include <Guid/SmBios.h>
+#include <IndustryStandard/SmBios.h>
+#endif
 #ifdef GU_PROBE_PARENT_BASELINE
 #include "probe-parent.h"
 #if !defined(GU_PROBE_GENERIC) || !defined(GU_DIAGNOSTIC_ONLY) || !defined(GU_DIAGNOSTIC_PROBE) || defined(GU_FULL_UNLOCK) || defined(GU_EXPERIMENTAL_3090)
@@ -61,6 +67,116 @@ VOID Problem(CAPTURE *c,const char *where,EFI_STATUS s);
 #if !defined(GU_DIAGNOSTIC_ONLY) || !defined(GU_DIAGNOSTIC_PROBE) || defined(GU_FULL_UNLOCK) || defined(GU_EXPERIMENTAL_3090)
 #error GU_PROBE_GENERIC is a read-only diagnostic build only
 #endif
+#define GU_SMBIOS_MAX_TABLE (4U * 1024U * 1024U)
+static BOOLEAN SmbiosGuidEqual(const EFI_GUID *a,const EFI_GUID *b) {
+  return a && b && a->Data1==b->Data1 && a->Data2==b->Data2 && a->Data3==b->Data3 &&
+    a->Data4[0]==b->Data4[0] && a->Data4[1]==b->Data4[1] &&
+    a->Data4[2]==b->Data4[2] && a->Data4[3]==b->Data4[3] &&
+    a->Data4[4]==b->Data4[4] && a->Data4[5]==b->Data4[5] &&
+    a->Data4[6]==b->Data4[6] && a->Data4[7]==b->Data4[7];
+}
+static UINT16 SmbiosRead16(const UINT8 *p) {
+  return (UINT16)(p[0]|((UINT16)p[1]<<8));
+}
+static UINT32 SmbiosRead32(const UINT8 *p) {
+  return (UINT32)p[0]|((UINT32)p[1]<<8)|((UINT32)p[2]<<16)|((UINT32)p[3]<<24);
+}
+static UINT64 SmbiosRead64(const UINT8 *p) {
+  return (UINT64)SmbiosRead32(p)|((UINT64)SmbiosRead32(p+4)<<32);
+}
+static BOOLEAN SmbiosChecksum(const UINT8 *p,UINTN n) {
+  UINT8 sum=0;for(UINTN i=0;i<n;i++)sum=(UINT8)(sum+p[i]);return sum==0;
+}
+static BOOLEAN SmbiosAnchor(const UINT8 *p,const char *s,UINTN n) {
+  for(UINTN i=0;i<n;i++)if(p[i]!=(UINT8)s[i])return FALSE;
+  return TRUE;
+}
+static BOOLEAN SmbiosTable(const VOID *entry,BOOLEAN v3,const UINT8 **table,UINTN *bytes) {
+  const UINT8 *e=entry;UINTN length;
+  if(!e)return FALSE;
+  if(v3) {
+    length=e[6];if(!SmbiosAnchor(e,"_SM3_",5)||length!=0x18||!SmbiosChecksum(e,length))return FALSE;
+    UINT32 max=SmbiosRead32(e+12);UINT64 address=SmbiosRead64(e+16);
+    if(!address||max<4||max>GU_SMBIOS_MAX_TABLE)return FALSE;
+    *table=(const UINT8 *)(UINTN)address;*bytes=max;return TRUE;
+  }
+  length=e[5];if(!SmbiosAnchor(e,"_SM_",4)||length!=0x1f||!SmbiosAnchor(e+16,"_DMI_",5)||
+     !SmbiosChecksum(e,length)||!SmbiosChecksum(e+0x10,0x0f))return FALSE;
+  UINT32 address=SmbiosRead32(e+24);UINTN tableLength=SmbiosRead16(e+22);
+  if(!address||tableLength<4||tableLength>GU_SMBIOS_MAX_TABLE)return FALSE;
+  *table=(const UINT8 *)(UINTN)address;*bytes=tableLength;return TRUE;
+}
+static BOOLEAN SmbiosString(const UINT8 *r,UINTN remaining,UINT8 index,const UINT8 **value,UINTN *length) {
+  if(!r||remaining<5||r[1]<4||index==0||(UINTN)r[1]>=remaining)return FALSE;
+  UINTN at=r[1];
+  for(UINTN n=1;n<index;n++) {
+    while(at<remaining&&r[at])at++;
+    if(at>=remaining)return FALSE;
+    at++;
+  }
+  if(at>=remaining||!r[at])return FALSE;
+  UINTN start=at;while(at<remaining&&r[at])at++;
+  if(at>=remaining)return FALSE;
+  *value=r+start;*length=at-start;return TRUE;
+}
+static UINTN SmbiosNext(const UINT8 *r,UINTN remaining) {
+  if(!r||remaining<5||r[1]<4||(UINTN)r[1]+1>=remaining)return 0;
+  UINTN at=r[1];while(at+1<remaining) {
+    if(!r[at]&&!r[at+1])return at+2;
+    at++;
+  }
+  return 0;
+}
+static VOID SmbiosQuoted(CAPTURE *c,const char *key,const UINT8 *value,UINTN length) {
+  Text(c,key);Text(c,"=\"");
+  for(UINTN i=0;i<length;i++) {
+    UINT8 ch=value[i];
+    if(ch=='"'||ch=='\\')Text(c,"\\");
+    if(ch>=0x20&&ch<0x7f) { char one[2]={(char)ch,0};Text(c,one); }
+    else Text(c,"?");
+  }
+  Text(c,"\"");End(c);
+}
+static VOID ProbeSmbios(CAPTURE *c,EFI_SYSTEM_TABLE *t) {
+  if(!t||!t->ConfigurationTable||!t->NumberOfTableEntries)return;
+  static const EFI_GUID SmbiosGuid=SMBIOS_TABLE_GUID,Smbios3Guid=SMBIOS3_TABLE_GUID;
+  const UINT8 *table=NULL;UINTN bytes=0;
+  for(UINTN i=0;i<t->NumberOfTableEntries&&!table;i++) {
+    const EFI_CONFIGURATION_TABLE *e=&t->ConfigurationTable[i];
+    if(e->VendorTable&&SmbiosGuidEqual(&e->VendorGuid,&Smbios3Guid))SmbiosTable(e->VendorTable,TRUE,&table,&bytes);
+  }
+  for(UINTN i=0;i<t->NumberOfTableEntries&&!table;i++) {
+    const EFI_CONFIGURATION_TABLE *e=&t->ConfigurationTable[i];
+    if(e->VendorTable&&SmbiosGuidEqual(&e->VendorGuid,&SmbiosGuid))SmbiosTable(e->VendorTable,FALSE,&table,&bytes);
+  }
+  if(!table)return;
+  const UINT8 *biosValue=NULL;UINTN biosLength=0;
+  const UINT8 *boardValue[4]={0};UINTN boardLength[4]={0};UINTN boardCount=0;
+  UINTN at=0;BOOLEAN complete=FALSE;
+  while(at+4<=bytes) {
+    const UINT8 *r=table+at;UINT8 type=r[0],formatted=r[1];
+    if(type==127) { if(formatted==4)complete=TRUE;break; }
+    if(formatted<4||formatted>bytes-at)break;
+    UINTN next=SmbiosNext(r,bytes-at);if(!next)break;
+    if(type==0&&!biosValue&&formatted>5) {
+      const UINT8 *value=NULL;UINTN length=0;
+      if(SmbiosString(r,bytes-at,r[5],&value,&length)&&length<GU_GA10X_MAX_BIOS_VERSION) {
+        biosValue=value;biosLength=length;
+      }
+    } else if(type==2&&boardCount<sizeof(boardValue)/sizeof(boardValue[0])&&formatted>5) {
+      const UINT8 *value=NULL;UINTN length=0;
+      if(SmbiosString(r,bytes-at,r[5],&value,&length)&&length<GU_GA10X_MAX_BOARD_PRODUCT) {
+        boardValue[boardCount]=value;boardLength[boardCount]=length;boardCount++;
+      }
+    }
+    at+=next;
+  }
+  if(!complete) {
+    Text(c,"smbios status=malformed");End(c);return;
+  }
+  if(biosValue)SmbiosQuoted(c,"smbios-bios version",biosValue,biosLength);
+  for(UINTN i=0;i<boardCount;i++)SmbiosQuoted(c,"smbios-board product",boardValue[i],boardLength[i]);
+}
 static BOOLEAN ProbeTarget(EFI_PCI_IO_PROTOCOL *io,UINT32 id) {
   UINT32 cls=0;
   return (id&0xffffU)==0x10deU && io->Pci.Read(io,EfiPciIoWidthUint32,8,1,&cls)==EFI_SUCCESS && (cls>>24)==3;
@@ -171,29 +287,29 @@ static VOID DumpProm(CAPTURE *c,EFI_FILE_PROTOCOL *root,UINT8 *page) {
 
 #ifdef GU_CHECKED_PROBE
 /* Inventory never implies permission to read another GPU's register map.
- * Generic reads accept the reviewed GA102, GA104 and GA106 identities;
- * named probes pin their own
+ * Generic reads accept the desktop RTX 30 capture allowlist in
+ * probe-readonly-identities.h; named probes pin their own
  * PCI/subsystem and require the same 16 MiB, MEM1/BME0 resource envelope.
  * All allocation/protocol calls finish before the final identity/config recheck. */
 static BOOLEAN ProbeEnvelope(CAPTURE *c,EFI_PCI_IO_PROTOCOL *io,const UINT32 *cfg) {
 #ifdef GU_PROBE_GENERIC
+#define GU_PROBE_MATCH_DEVICE(id) || cfg[0]==(id)
 #ifdef GU_PROBE_EXPECTED_ID
-  /* Exact-pinned read-only research. Reviewed GA10x device identities may be
-   * captured through an explicit compile-time target, including the RTX 3080
-   * 10GB LHR 0x221610de already proven by the B760M profile. This expands
+  /* Exact-pinned read-only research. Any allowlisted desktop RTX 30 identity
+   * may be captured through an explicit compile-time target, including the
+   * RTX 3080 10GB LHR 0x221610de already proven by the B760M profile. This expands
    * read-only capture only: it is not profile, write or local-envelope admission,
    * and the runtime bus/resource/ownership guards below still precede MMIO. */
-  BOOLEAN identity=cfg[0]==0x220410deU || cfg[0]==0x220310deU ||
-    cfg[0]==0x248710deU || cfg[0]==0x250410deU || cfg[0]==0x248410deU ||
-    cfg[0]==0x24c910deU || cfg[0]==0x220a10deU || cfg[0]==0x221610deU;
+  BOOLEAN identity=FALSE
+    GU_GA10X_DESKTOP_READONLY_IDS(GU_PROBE_MATCH_DEVICE);
   /* Additional restriction only: the exact device/subsystem pins still apply. */
   identity=identity && cfg[0]==GU_PROBE_EXPECTED_ID && cfg[11]==GU_PROBE_EXPECTED_SUBSYSTEM;
 #else
-  /* Unpinned generic builds retain the original auto-discovery identity list;
-   * 0x221610de is deliberately available only to exact-pinned captures. */
-  BOOLEAN identity=cfg[0]==0x220410deU || cfg[0]==0x220310deU ||
-    cfg[0]==0x248710deU || cfg[0]==0x250410deU || cfg[0]==0x248410deU || cfg[0]==0x24c910deU || cfg[0]==0x220a10deU;
+  /* Unpinned generic builds auto-discover the same shared desktop allowlist,
+   * including the RTX 3080 10GB LHR identity. */
+  BOOLEAN identity=FALSE GU_GA10X_DESKTOP_READONLY_IDS(GU_PROBE_MATCH_DEVICE);
 #endif
+#undef GU_PROBE_MATCH_DEVICE
 #else
   BOOLEAN identity=cfg[0]==GU_BOARD_ID && cfg[11]==GU_BOARD_SUBSYSTEM;
 #ifdef GU_BAR0_BASE
@@ -372,6 +488,7 @@ EFI_STATUS GuProbeGpu(EFI_SYSTEM_TABLE *t,CAPTURE *c) {
 #endif
   EFI_FILE_PROTOCOL *root=c->DumpRoot;
   if(root && !root->Open){Problem(c,"dump-volume",EFI_INVALID_PARAMETER);root=NULL;}
+  ProbeSmbios(c,t);
   EFI_BOOT_SERVICES *bs=t->BootServices;EFI_HANDLE *hs=NULL;UINTN n=0,found=0,cfgFailed=0;
   EFI_STATUS cfgError=EFI_SUCCESS;
   EFI_STATUS s=bs->LocateHandleBuffer(ByProtocol,&PciGuidL,NULL,&n,&hs);
@@ -451,6 +568,11 @@ EFI_STATUS GuProbeGpu(EFI_SYSTEM_TABLE *t,CAPTURE *c) {
     expectedBus=targetBus;
     expectedSegment=targetSegment;
     targetValidated=TRUE;
+    const GU_GA10X_GPU_POLICY *policy=GuGa10xGpuPolicyForDevice(cfg[0]);
+    if(policy) {
+      Text(c,"gpu-policy name=");Text(c,policy->Name);
+      Text(c," family=0x");Hex(c,policy->GpuFamily,2);End(c);
+    }
 #endif
 #ifdef GU_CHECKED_PROBE
     GU_PROBE_PIN original;

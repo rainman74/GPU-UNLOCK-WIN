@@ -11,9 +11,9 @@ transaction and Windows display recovery was observed.
 
 The current v0.4.1 full release also contains the validated Gigabyte
 Z590 UD AC / RTX 3080 10 GB LHR target. For that exact machine use the
-[Z590 installation section](../README.md#2-rtx-3080--gigabyte-z590--complete-installation)
-and the [machine record](Z590-UD-AC-3080LHR.md). The B650M evidence and limits
-below remain specific to that original system.
+[Z590 machine record](Z590-UD-AC-3080LHR.md) and the build/stage procedure
+below. The B650M evidence and limits below remain specific to that original
+system.
 
 The CPU was a Ryzen 7 7800X3D, which contains an iGPU. No active AMD GOP was used.
 This does not verify CPUs without an iGPU or other systems.
@@ -26,6 +26,12 @@ The current source also contains contributor-reported B660M/3070 Ti and
 B660M/3090 Ti internal profiles and the validated Z590 target. Pass the exact
 `-HardwareProfile` to both Configure and build-unlock and see the
 [configuration and evidence limits](COMPATIBILITY.md). The default stays B650M.
+
+The internal route also accepts promoted fixed profiles created by
+[`research/profile/promote-local.ps1`](../research/profile/promote-local.ps1)
+from a validated LOCAL profile. Pass their `promoted-...` id to the same two
+commands. They keep the tested LOCAL runtime path; their first fixed build
+remains `HardwareTested=false` until that package is validated.
 
 - Exact documented GPU/PROM, board, BIOS and PCI profile; Windows 11 x64 UEFI,
   Secure Boot disabled, Windows C: fully decrypted and BitLocker protection off.

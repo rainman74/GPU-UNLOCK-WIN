@@ -20,14 +20,14 @@ try {
  New-Item -ItemType Directory -Path build/probe-pinned-tests -Force | Out-Null
  $flags=@('-DGU_DIAGNOSTIC_ONLY','-DGU_DIAGNOSTIC_PROBE','-DGU_PROBE_GENERIC')
  $includes=@('-I','../../deps/edk2/MdePkg/Include','-I','../../deps/edk2/MdePkg/Include/X64')
- foreach($test in @('generic','pinned','x570','lenovo','evga','z590-3080lhr','unreviewed-3080')){
+ foreach($test in @('generic','pinned','x570','lenovo','evga','z590-3080lhr','unreviewed-gpu')){
   $extra=if($test -eq 'pinned'){@('-DGU_PROBE_EXPECTED_ID=0x250410deU','-DGU_PROBE_EXPECTED_SUBSYSTEM=0x263019daU')}elseif($test -eq 'x570'){@('-DGU_PROBE_EXPECTED_ID=0x220410deU','-DGU_PROBE_EXPECTED_SUBSYSTEM=0x147d10deU','-DGU_PROBE_BUS=8U')}elseif($test -eq 'lenovo'){@('-DGU_PROBE_EXPECTED_ID=0x250410deU','-DGU_PROBE_EXPECTED_SUBSYSTEM=0x881d1043U')}else{@()}
   if($test -eq 'evga'){$extra=@('-DGU_PROBE_EXPECTED_ID=0x221610deU','-DGU_PROBE_EXPECTED_SUBSYSTEM=0x48973842U','-DGU_PROBE_BUS=1U')}
   if($test -eq 'z590-3080lhr'){$extra=@('-DGU_PROBE_EXPECTED_ID=0x221610deU','-DGU_PROBE_EXPECTED_SUBSYSTEM=0x403f1458U','-DGU_PROBE_BUS=1U')}
-  if($test -eq 'unreviewed-3080'){$extra=@('-DGU_PROBE_EXPECTED_ID=0x220610deU','-DGU_PROBE_EXPECTED_SUBSYSTEM=0x403f1458U','-DGU_PROBE_BUS=1U')}
+  if($test -eq 'unreviewed-gpu'){$extra=@('-DGU_PROBE_EXPECTED_ID=0x268410deU','-DGU_PROBE_EXPECTED_SUBSYSTEM=0x403f1458U','-DGU_PROBE_BUS=1U')}
   $source=if($test -ne 'generic'){'test_probe_pinned.c'}else{'test_probe_generic.c'}
-  if($test -eq 'unreviewed-3080'){$source='test_probe_research_refusal.c'}
-  & $Clang -std=c11 -O1 -Wall -Wextra -Werror -D_CRT_SECURE_NO_WARNINGS @flags @extra @includes $source probe.c ../unlock/sha256.c -o "build/probe-pinned-tests/$test.exe"
+  if($test -eq 'unreviewed-gpu'){$source='test_probe_research_refusal.c'}
+  & $Clang -std=c11 -O1 -Wall -Wextra -Werror -D_CRT_SECURE_NO_WARNINGS @flags @extra @includes $source probe.c ../unlock/sha256.c ../unlock/ga10x-family-policies.c -o "build/probe-pinned-tests/$test.exe"
   if($LASTEXITCODE -ne 0){throw "Mock compile failed: $test"}
   & "./build/probe-pinned-tests/$test.exe"
   if($LASTEXITCODE -ne 0){throw "Mock test failed: $test"}

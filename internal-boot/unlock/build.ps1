@@ -9,7 +9,7 @@ param(
  [switch]$HeadlessResearch,
  [switch]$UsbMedia,
  [ValidateSet('original03100062','observed03000062','entryLatchedSs1Preserve','entryLatchedSs1Full')][string]$StockProfile,
- [ValidateSet('b650m-3090fe','b660m-3070ti','b660m-3090ti','b760m-3080lhr','z590-ud-ac-3080lhr','x870-3090ti','b660plus-3060','h610m-3060','local')][string]$HardwareProfile='b650m-3090fe'
+ [string]$HardwareProfile='b650m-3090fe'
 )
 # Reviewed single-machine profiles; mirrors internal-boot/unlock/machine-profile.h.
 # A profile is fixed provenance: it selects constants compiled into the EFI,
@@ -27,8 +27,15 @@ $hwTable=@{
 }
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'local-profile.ps1')
+. (Join-Path $PSScriptRoot 'promoted-profiles.ps1')
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
-$hw=if($HardwareProfile -eq 'local'){Get-LocalProfile $repo}else{$hwTable[$HardwareProfile]}
+$promoted=Get-GuPromotedProfileIndex -Repo $repo
+foreach($entry in $promoted.Values){
+ if($hwTable.ContainsKey($entry.Id)){throw ('Promoted profile id collides with a reviewed profile: '+$entry.Id)}
+ $hwTable[$entry.Id]=ConvertTo-GuPromotedBuildProfile $entry
+}
+$hw=if($HardwareProfile -eq 'local'){Get-LocalProfile $repo}elseif($hwTable.ContainsKey($HardwareProfile)){$hwTable[$HardwareProfile]}else{throw ('Unknown hardware profile: '+$HardwareProfile)}
+$hwDefines=@($hw.Define)
 $evidence=$null
 Push-Location -LiteralPath $PSScriptRoot
 try {
@@ -58,7 +65,7 @@ try {
  $objects=@()
  foreach($source in $sources) {
   $object="$out/"+($source -replace '/','_')+'.obj'
-  & $Clang -target x86_64-pc-windows-msvc -std=c11 -ffreestanding -fno-builtin -fno-stack-protector -mno-red-zone -fshort-wchar -Os -Wall -Wextra -Werror -Wno-unused-parameter -D__KERNEL__ -DGU_UEFI_PORT "-DGU_TARGET_PCI_ID=0x$($hw.TargetPci)U" @defines $hw.Define -I compat -I ../../deps/edk2/MdePkg/Include -I ../../deps/edk2/MdePkg/Include/X64 -c "$source.c" -o $object
+  & $Clang -target x86_64-pc-windows-msvc -std=c11 -ffreestanding -fno-builtin -fno-stack-protector -mno-red-zone -fshort-wchar -Os -Wall -Wextra -Werror -Wno-unused-parameter -D__KERNEL__ -DGU_UEFI_PORT "-DGU_TARGET_PCI_ID=0x$($hw.TargetPci)U" @defines @hwDefines -I compat -I ../../deps/edk2/MdePkg/Include -I ../../deps/edk2/MdePkg/Include/X64 -c "$source.c" -o $object
   if($LASTEXITCODE -ne 0){throw "Compile failed: $source"};$objects+=$object
  }
  & $LldLink /nologo /nodefaultlib /subsystem:efi_application /entry:efi_main /machine:x64 /base:0 /dynamicbase /nxcompat /timestamp:0 /opt:ref /opt:icf "/map:$out/$name.map" "/out:$out/$name.EFI" @objects
@@ -84,6 +91,13 @@ try {
    if($afterEvidence.TreeSha256 -cne $evidence.TreeSha256 -or (Get-LocalProfile $repo).HeaderSha256 -cne $hw.HeaderSha256){throw 'Local inputs changed while building; rerun tests and rebuild'}
   }
   $manifest.LocalProfile=[ordered]@{HeaderSha256=$hw.HeaderSha256;Evidence=$(if($evidence){[ordered]@{TreeSha256=$evidence.TreeSha256;TestedUtc=$evidence.TestedUtc}}else{'none: diagnostic build'})}
+ }
+ if($hw.PromotedProfile){
+  $current=Get-GuPromotedProfileIndex -Repo $repo
+  $after=$null
+  foreach($entry in $current.Values){if($entry.Id -ieq $HardwareProfile){$after=$entry;break}}
+  if(!$after -or $after.HeaderSha256 -cne $hw.HeaderSha256 -or $after.EvidenceSha256 -cne $hw.EvidenceSha256){throw 'Promoted profile changed while building; rerun promotion and rebuild'}
+  $manifest.PromotedProfile=[ordered]@{Id=$HardwareProfile;Header=$hw.Header;HeaderSha256=$hw.HeaderSha256;Evidence=$hw.Evidence;EvidenceSha256=$hw.EvidenceSha256;HardwareTested=$false}
  }
  $manifest | ConvertTo-Json -Depth 5 | Set-Content -Encoding UTF8 -LiteralPath "$out/build-manifest.json"
  "Built $name.EFI; ExperimentalUnlock=$([bool]$ExperimentalUnlock); hardware $(if([bool]$hw.HardwareTested){'tested'}else{'untested'})."

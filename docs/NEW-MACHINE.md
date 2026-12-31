@@ -19,8 +19,8 @@ reviewed profiles have proven on hardware. There is no override flag. Today that
 
 | Requirement | Why |
 |---|---|
-| RTX 3090 / 3090 Ti `220410de` / `220310de`, RTX 3060 12GB `248710de` / `250410de`, RTX 3060 Ti 8GB `24c910de`, RTX 3070 8GB `248410de`, or RTX 3080 12GB `220a10de` | exact reviewed PCI-ID/chip/VRAM combinations are required |
-| GA102 `b72000a1` with `220410de` / `220310de` + `6000` / `5ff4` MiB or `220a10de` + `3000` MiB; GA104 `b74000a1` with `248710de` + `3000` MiB or `248410de` / `24c910de` + `2000` MiB; GA106 `b76000a1` with `250410de` + `3000` MiB | these are coupled tuples, not independent choices; class/revision remains `030000a1` |
+| RTX 3090 / 3090 Ti `220410de` / `220310de`, RTX 3060 12GB `248710de` / `250410de`, RTX 3060 Ti 8GB `24c910de`, RTX 3070 8GB `248410de`, RTX 3080 12GB `220a10de`, or RTX 3080 10GB LHR `221610de` | exact reviewed PCI-ID/chip/VRAM combinations are required |
+| GA102 `b72000a1` with `220410de` / `220310de` + `6000` / `5ff4` MiB, `220a10de` + `3000` MiB or `221610de` + `2800` MiB; GA104 `b74000a1` with `248710de` + `3000` MiB or `248410de` / `24c910de` + `2000` MiB; GA106 `b76000a1` with `250410de` + `3000` MiB | these are coupled tuples, not independent choices; class/revision remains `030000a1` |
 | exactly one NVIDIA display controller, at a captured 16-bit PCI segment, device 0, function 0 on a nonzero PCI bus (reviewed profiles: segment `0000`, bus `01`) | PCI identity and the captured segment/bus remain independently verified; other segments are experimental |
 | ACPI PNP0A03 or PNP0A08 root, a captured root UID, 1–16 legal PCI path nodes ending at `Pci(0,0)`, one ADR and an end node | LOCAL pins the complete ancestry; display paths are bounded to 120 bytes and the PCI parent must consume exactly the controller prefix |
 | at most one integrated (non-NVIDIA) display controller; the RTX owns the only physical GOP | a recognized pathless, zero-framebuffer AMI aggregate GOP is allowed; a second physical GOP is refused |
@@ -41,6 +41,9 @@ and physical validation; generation is not another success report. The GA106
 evidence is one non-aggregate H610M success. Other boards and current builds still
 need their own host replay and physical validation. RTX 3070 `2484` / `2000` MiB uses
 the existing `60009` code hash, based on the [contributor's exact build and success report](https://github.com/impacifist/Windows-GPU-UNLOCK/issues/113).
+RTX 3080 10GB LHR `2216` / `2800` MiB requires the existing `6000a` code hash;
+the Z590 and B760M fixed-profile evidence is recorded in [proven.json](../research/profile/proven.json)
+and the [Z590 machine record](Z590-UD-AC-3080LHR.md).
 GA104 requires a complete `pci_nvgop` map: 3060 `2487` remains `60010`-only and 3070
 `2484` is `60009`-only. RTX 3060 Ti `24c9` / `2000` MiB is `60015`-only,
 with `.text` SHA-256 `645a2f416940211e09023838ac03f4b45453f95f457eab2de49628d57e9deb95`,
@@ -155,17 +158,21 @@ Run the same command repeatedly; each run does the next step.
    `EFI\BOOT\BOOTX64.EFI`, keeping any previous loader in `RTX3090-UNLOCK\backup\` and earlier
    capture files in `RTX3090-UNLOCK\old-*\`. Shut down fully, choose the stick in the firmware
    boot menu, and let it start Windows. Do this twice. The probe only reads: PCI config,
-   loaded driver images, and for a single eligible RTX 3090 / 3090 Ti, RTX 3060 12GB, RTX 3060 Ti `24c9` or RTX 3070 `2484` identity,
-   or an exact-pinned reviewed RTX 3080 10GB LHR `2216` identity,
-   16 BAR0 registers and the 1 MiB PROM window. The deep read requires MEM1/BME0,
+   loaded driver images, and, for a single eligible desktop RTX 30 identity from
+   the shared allowlist (including RTX 3050, all RTX 3060 variants and
+   RTX 3080 10 GB LHR `2216`), 16 BAR0 registers and the 1 MiB PROM window.
+   The deep read requires MEM1/BME0,
    the reviewed class/revision, the selected captured segment/bus at device 0/function 0, a 32-bit aligned 16 MiB BAR resource
    and unchanged handle/interface/config after resource queries and allocation. The bus is
    discovered automatically and the generator records it as `GU_TARGET_BUS`. An optional
    `-TargetBus 0x2b` on `new-machine.ps1` or `build-probe.ps1` constrains discovery to that
    exact bus, without fallback. On resume, `new-machine.ps1` rejects existing captures
    with a different or ambiguous target before copying them or generating a package.
-   The exact-pinned `2216` read-only admission does not add `2216` to
-   `research/profile/proven.json` or to automatic local-profile generation.
+   All listed desktop identities, including `2216`, are discoverable without an
+   exact pin. The separate LOCAL envelope now admits the `2216` / `0x2800` /
+   nvgop `6000a` tuple as well; read-only discovery itself never grants a write.
+   Exact-pinned probe mode remains available as an optional additional
+   restriction.
    The probe also records the PciIo
    attribute cache (Get only), which the generator compares with the PCI command register.
    Unknown devices and multiple NVIDIA displays receive inventory only; they cannot
@@ -198,10 +205,11 @@ The generic read-only probe now attempts an optional parent PCI baseline. It log
 `parent-baseline` status/availability and distinct `parent-baseline-device` /
 `parent-baseline-config` records, without adding another target config snapshot.
 This captures up to 15 parent bridges through exact controller prefixes. Current
-observation scope is command `2` and the research 2204/2203/2484/2487/2504 IDs;
-command `3`, 24c9 and unsupported paths can remain `available=0` while the ordinary
-diagnostic still completes. Parent availability never grants profile or correction
-approval. Target/capability drift instead stops before further GPU deep reads.
+observation scope is command `2` and the shared desktop RTX 30 capture allowlist
+(including 2216, RTX 3050 and all RTX 3060 variants); command `3` and unsupported
+paths can remain `available=0` while the ordinary diagnostic still completes.
+Parent availability never grants profile or correction approval. Target/capability
+drift instead stops before further GPU deep reads.
 Named diagnostic profiles do not request this extra collection.
 
 Generic build/staging validates the exact diagnostic flags, bus constraint, EFI hash
@@ -260,16 +268,92 @@ local captures instead of deleting them.
 valid topology metadata. Never commit it, `research/profile/local/` or any capture: they
 identify your hardware and contain your PROM. Both paths are in `.gitignore`.
 
+## Promote a validated LOCAL profile to a fixed profile
+
+After the supervised LOCAL USB run, the validated profile can become a named
+fixed profile for that exact machine. The already validated
+[Z590 / RTX 3080 profile](Z590-UD-AC-3080LHR.md) is the manual reference
+for this workflow; the promote command automates the generated source entries
+for future machines.
+
+Prerequisites:
+
+- the current `profile-local.h`, generated `profile.json`, fixtures and passing
+  `research/profile/local/test-results.json` for all 22 host jobs, bound to the
+  current source tree;
+- a supervised LOCAL USB boot on this same machine that unlocked the GPU and
+  returned to Windows with working display output;
+- a `tools/route-check.ps1` result of `LOCAL`. A `FIXED` result means the
+  machine already has a fixed profile and needs no promotion. This is why the
+  Z590/RTX 3080 machine is not promoted again;
+- the LOCAL capture's SMBIOS board product/BIOS version must match the current
+  Windows identity. Recapture with the current read-only probe if the capture
+  predates that SMBIOS output.
+
+Run from the repository root in Windows PowerShell:
+
+```powershell
+.\research\profile\promote-local.ps1 `
+  -ConfirmLocalUsbValidated `
+  -Operator "Your Name" `
+  -ValidationStatement "Supervised LOCAL USB unlock passed; Windows/display returned; logs inspected."
+```
+
+`-ConfirmLocalUsbValidated` is an operator attestation; the command does not
+run hardware tests or re-run the 22 host jobs. It verifies the existing host
+evidence and then writes:
+
+- `internal-boot/unlock/promoted-profiles/<id>.h`, a generated fixed-profile
+  header whose compile macros are identical to the validated LOCAL header;
+- `internal-boot/unlock/promoted-profiles/<id>.json`, the evidence snapshot
+  (profile report, all 22 host results, SMBIOS identity and physical
+  validation statement);
+- a new entry in `internal-boot/unlock/promoted-profiles.json` and the
+  generated selector in `internal-boot/unlock/promoted-profile.h`.
+
+The build scripts, internal installer and route-check read this registry. The
+profile compiles through the already tested LOCAL runtime path; its fixed
+identity is the new `promoted-...` name. The command does not build, stage or
+boot an EFI and does not change firmware settings. It refuses a machine that
+route-check already classifies as `FIXED`.
+
+After success, use the normal internal fixed route:
+
+```powershell
+.\internal-boot\Configure.ps1 -UnlockDriveLetter Z `
+  -WindowsEspGuid 'YOUR-WINDOWS-ESP-GUID' -HardwareProfile 'promoted-...'
+.\research\headless\build-unlock.ps1 -HardwareProfile 'promoted-...' `
+  -Clang $clang -LldLink $lld -Python python
+.\internal-boot\Headless.ps1 -Assets '.\assets' -Register
+```
+
+The first promoted fixed build remains `HardwareTested=false`. After the
+supervised internal boot, Windows/display recovery and measurement have passed,
+the installer still requires `-ConfirmedSuccess` before enabling automatic
+boot. The LOCAL USB stick and its profile remain usable as evidence and
+rollback. Adding the promoted files makes the old LOCAL host-test tree digest
+stale by design; the promotion evidence file preserves its exact snapshot.
+
+The generated `promoted-profiles/` fixed artifacts are intended source files
+for review and commit. They contain hashes and machine identity, not the PROM
+bytes. The raw `profile-local.h`, captures, fixtures and `research/profile/local/`
+remain private and git-ignored.
+
 ## When something changes
 
 Regenerate (start again from step 1) after a BIOS update, a different or reflashed card, a
 slot change or a Windows reinstall (new ESP). The boot-time checks would refuse anyway, but the
 profile no longer describes the machine.
 
+A promoted fixed profile is pinned to the same board/BIOS/GPU identity. After a
+BIOS update or other hardware change, route-check no longer selects the old
+entry; recapture and rerun the LOCAL host tests before promoting a new profile.
+
 ## Reporting a result
 
 After a supervised run, the per-boot log and before/after benchmarks are what a reviewed
 profile needs. Open a compatibility report ([CONTRIBUTING](CONTRIBUTING.md)) with the
 `profile.json` values, the boot log and benchmark results, never the PROM or firmware assets.
-A reviewed profile then moves your constants into `machine-profile.h` with that evidence,
-and `proven.json` can widen for the next machine.
+A validated LOCAL profile can also be promoted locally with `promote-local.ps1`.
+A reviewed static profile moves the constants into `machine-profile.h` with that
+evidence, and `proven.json` can widen for the next machine.

@@ -2,6 +2,7 @@
 #define main FixedProbeMain
 #include "test_probe.c"
 #undef main
+#include "probe-readonly-identities.h"
 #include <IndustryStandard/Acpi.h>
 #ifndef GU_PROBE_BUS
 #define GU_PROBE_BUS 1U /* must match probe.c; -DGU_PROBE_BUS=0x2bU exercises a non-default bus */
@@ -195,12 +196,6 @@ int main(void) {
   Check(GuCaptureGraphOnVolume(&Table,&LogFile,&RootFile)==EFI_NOT_READY,"consistent unknown NVIDIA identity is inventory only");
   Check(S.RegReads==0 && S.PromReads==0 && !AttributeOthers,"auto discovery never enables unknown GPU register-map access");
   Check(!Logged("capture-complete=1"),"unknown deep-read identity cannot claim complete capture");
-  GenericSetup(G_OK);TestId=0x221610deU;TestSubsystem=0x48973842U;
-  Check(GuCaptureGraphOnVolume(&Table,&LogFile,&RootFile)==EFI_NOT_READY,"pinned-only 2216 identity is unavailable to an unpinned generic build");
-  Check(!S.RegReads && !S.PromReads,"generic 2216 refusal occurs before MMIO/PROM");
-  GenericSetup(G_OK);TestId=0x221610deU;TestSubsystem=0x403f1458U;
-  Check(GuCaptureGraphOnVolume(&Table,&LogFile,&RootFile)==EFI_NOT_READY,"unpinned generic build refuses the exact-pinned 2216/403f1458 tuple");
-  Check(!S.RegReads && !S.PromReads,"unpinned 2216/403f1458 refusal occurs before MMIO/PROM");
 #endif
   Check(GenericRun(G_OK,TRUE)==EFI_SUCCESS,"reviewed generic envelope succeeds");
   Check(Logged("pci-bar0-resource raw=8a2b00000000"),"validated BAR descriptor bytes are recorded before the final target recheck");
@@ -244,11 +239,13 @@ int main(void) {
     Check(!S.RegReads && !S.PromReads,"bad inventory permits no deep reads");
     Check(!Logged("capture-complete=1"),"bad inventory cannot claim a complete capture");
   }
-  const UINT32 reviewedIds[]={0x220310deU,0x248710deU,0x250410deU,0x248410deU,0x24c910deU,0x220a10deU};
-  for(UINTN i=0;i<sizeof(reviewedIds)/sizeof(reviewedIds[0]);i++) {
-    GenericSetup(G_OK);TestId=reviewedIds[i];
-    Check(GuCaptureGraphOnVolume(&Table,&LogFile,&RootFile)==EFI_SUCCESS,"reviewed GA10x capture identity succeeds");
-    Check(S.RegReads==16 && S.PromReads==PROM_DWORDS,"each reviewed identity retains bounded deep reads");
+  #define GU_TEST_CAPTURE_ID(id) (id),
+  const UINT32 captureIds[]={GU_GA10X_DESKTOP_READONLY_IDS(GU_TEST_CAPTURE_ID)};
+  #undef GU_TEST_CAPTURE_ID
+  for(UINTN i=0;i<sizeof(captureIds)/sizeof(captureIds[0]);i++) {
+    GenericSetup(G_OK);TestId=captureIds[i];
+    Check(GuCaptureGraphOnVolume(&Table,&LogFile,&RootFile)==EFI_SUCCESS,"allowlisted GA10x desktop capture identity succeeds");
+    Check(S.RegReads==16 && S.PromReads==PROM_DWORDS,"each capture identity retains bounded deep reads");
   }
   const UINTN segments[]={1,0xffffU};
   for(UINTN i=0;i<sizeof(segments)/sizeof(segments[0]);i++) {

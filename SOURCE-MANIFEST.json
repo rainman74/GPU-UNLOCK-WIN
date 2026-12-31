@@ -50,8 +50,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 32392,
-      "sha256": "68c4be5c34bce8511aa8bf1f89a1e881435811d9271251cdafdbf98e5d33d98e"
+      "bytes": 24978,
+      "sha256": "6a7fd1c2f41f2fae915648226e66c669fb2f0f413ca1a3b6bb4836dfebcc2e31"
     },
     {
       "path": "RELEASE-NOTES.md",
@@ -3535,8 +3535,8 @@
     },
     {
       "path": "docs/COMPATIBILITY.md",
-      "bytes": 22246,
-      "sha256": "a3f99c16d0d3c2869b51d500a2c9858fda436227fdd8987f69c0f19c091d5480"
+      "bytes": 22807,
+      "sha256": "d9d2c442ff92e4571a4ad4d3ef0003da367a9ce2abad260fad3a456ee711c201"
     },
     {
       "path": "docs/CONFIRMED-SETUPS.md",
@@ -3590,8 +3590,8 @@
     },
     {
       "path": "docs/GPU-FAMILIES.md",
-      "bytes": 4990,
-      "sha256": "71f574ce220b60899e9e424edb5cbac2420a4593d49c54327736ec93744840fd"
+      "bytes": 8091,
+      "sha256": "a70a4d8dfc20c3935d4e8abde4526a4de72a20ea5c0eae525fad382f80d27fbc"
     },
     {
       "path": "docs/GUIDE.md",
@@ -3605,8 +3605,8 @@
     },
     {
       "path": "docs/HEADLESS.md",
-      "bytes": 8899,
-      "sha256": "203e726a3fbedf22a02171791ea3c7346827bfac20c1d414ba8b4331f38d8faf"
+      "bytes": 9203,
+      "sha256": "68192ea150a1d1a225836ab01d9a99941b25535ede4d999db3194659bb5c4a0e"
     },
     {
       "path": "docs/INTERNAL-BOOT.md",
@@ -3620,8 +3620,8 @@
     },
     {
       "path": "docs/ISSUE173-RESOURCE-PREPARATION.md",
-      "bytes": 4327,
-      "sha256": "0aaf8646c0ac055e7cd395bd3dbbce6d9c9e69bac7824ba49308329d41f31d17"
+      "bytes": 4242,
+      "sha256": "4ff18f3f86af1c327141dd90ac75a818f43e9dc84e2038fdf075b3564586389d"
     },
     {
       "path": "docs/ISSUE38-SOURCE-PROVENANCE.md",
@@ -3640,8 +3640,8 @@
     },
     {
       "path": "docs/NEW-MACHINE.md",
-      "bytes": 20296,
-      "sha256": "3cbb4762065a030a619ed882a4b16fd033cb8b18ccd51441c878f9e755919c5b"
+      "bytes": 24561,
+      "sha256": "752047460ea1fe15daaf5f40319043a9d67634a767f46e0afc8694f7abd3e1c8"
     },
     {
       "path": "docs/PCI-STATUS-REVIEW.md",
@@ -3705,8 +3705,8 @@
     },
     {
       "path": "docs/Z590-UD-AC-3080LHR.md",
-      "bytes": 10529,
-      "sha256": "c0a42ad976df1ddf5262ed4f1670581562cd498575327501ed840795afdf45ca"
+      "bytes": 10463,
+      "sha256": "47a71b641d43a4a02cdee9281e9c2187b9654511c713b36ffb1e0c216caf35f2"
     },
     {
       "path": "docs/ZOTAC-GA106-CAPTURE.md",
@@ -3945,13 +3945,13 @@
     },
     {
       "path": "internal-boot/Configure.ps1",
-      "bytes": 3054,
-      "sha256": "cf448aecc46eea5f8dad847c1e8423c44619e72d2c55ce76e42300a7c710f4d6"
+      "bytes": 3337,
+      "sha256": "8ae62b00ec4090e361d8bd6012f0eb6c44aa04b50ad2745627d644eee6668006"
     },
     {
       "path": "internal-boot/Headless.ps1",
-      "bytes": 14124,
-      "sha256": "d110e3a55a48609cfb386e98d6604cab505c5fa6152d7809e5adaf0c03099ce5"
+      "bytes": 14136,
+      "sha256": "ead66608d58361af950187e8948a85929e5d39cd144dc47f024c543496b7aada"
     },
     {
       "path": "internal-boot/Install.ps1",
@@ -4094,9 +4094,14 @@
       "sha256": "4fbd4b0d49dcc2273e74d2d7f9eea501de52848c279fbd4db8727652dde3f3e5"
     },
     {
+      "path": "internal-boot/boot/probe-readonly-identities.h",
+      "bytes": 1256,
+      "sha256": "c695789cb2308dd0cef05192efdf72d5b07fb5f939e47f8aea764c58e013a08e"
+    },
+    {
       "path": "internal-boot/boot/probe.c",
-      "bytes": 24567,
-      "sha256": "b9128ff227c4b74cc38e35d21bfd2bcb83fe80920d60d90b35700545e5afd059"
+      "bytes": 29752,
+      "sha256": "51d0dd4ef899a6da030c084b2dd61f79c1f96c7c5cc8eb29798d3e79d9cc7a63"
     },
     {
       "path": "internal-boot/boot/probe.h",
@@ -4140,8 +4145,8 @@
     },
     {
       "path": "internal-boot/boot/test-diagnostic.ps1",
-      "bytes": 7790,
-      "sha256": "fcfdab7e4c54edbc19b92bbdbc32638aee0c050ae53d75390a0303869f02d71d"
+      "bytes": 7893,
+      "sha256": "2a763b6c12eb2fa4a007a95b857bc29d269ca2d8a9de6600ff3199446a6657b9"
     },
     {
       "path": "internal-boot/boot/test-full.ps1",
@@ -4230,13 +4235,13 @@
     },
     {
       "path": "internal-boot/boot/test_probe_generic.c",
-      "bytes": 18485,
-      "sha256": "d6c1621d89cf79105ad512deb01b9f0dc502001e87ee799b1954c892924fb969"
+      "bytes": 17969,
+      "sha256": "f28e05fa6645c1c686b9a1e1d5c2c1e86fe9a8fcee5c982bbe6b6d62b300413b"
     },
     {
       "path": "internal-boot/boot/test_probe_parent.c",
-      "bytes": 9723,
-      "sha256": "5009948291f1f70561dfb3fe3b29f3c321dc2172c37fd7aa524f3563d6e2d685"
+      "bytes": 9749,
+      "sha256": "6458e0fc24d58758a84b29f66d2a7662ab423e02fcb2e7c8c02c97eac8da2cef"
     },
     {
       "path": "internal-boot/boot/test_probe_pinned.c",
@@ -4290,8 +4295,8 @@
     },
     {
       "path": "internal-boot/install/headless-package.ps1",
-      "bytes": 8561,
-      "sha256": "771bbe16b54b00c4b29fe5e9a1ad430b0e1fb68be9e20e78de6e81993abbc2a2"
+      "bytes": 9862,
+      "sha256": "b2c0839ef5bc6b042989a84f5fc9fd2c25294aebb9f89218821e4422e9b2e18a"
     },
     {
       "path": "internal-boot/install/test-automatic-policy.ps1",
@@ -4335,8 +4340,8 @@
     },
     {
       "path": "internal-boot/unlock/build.ps1",
-      "bytes": 10247,
-      "sha256": "47408164a994249d9d538ce562fade83f5ee63940e8a62523b64545b0f8ec0e6"
+      "bytes": 11103,
+      "sha256": "c593d6342ba24d0f56121462cddb572c1a1eb0eef78c4d03f83917b3984d9969"
     },
     {
       "path": "internal-boot/unlock/checks.c",
@@ -4439,6 +4444,76 @@
       "sha256": "03b8c257be5f78462d006d8563cea9a623d7b6d5fe50e793e021ca9077330417"
     },
     {
+      "path": "internal-boot/unlock/ga10x-family-b650m.c",
+      "bytes": 1652,
+      "sha256": "cff83afd1b9066b22878aeafd86b5167c0ef7c2d11e29d99ae58e0546d3c3d0c"
+    },
+    {
+      "path": "internal-boot/unlock/ga10x-family-b660m-3070ti.c",
+      "bytes": 1630,
+      "sha256": "efb78d3a7918cc654bcdc6ca39984b4ca382566ef476b86c9006bc9abad3e54c"
+    },
+    {
+      "path": "internal-boot/unlock/ga10x-family-b660m-3090ti.c",
+      "bytes": 886,
+      "sha256": "3c3c4cddb6919225d41c3133159acf73f467b81787cf309c6707d651f089328a"
+    },
+    {
+      "path": "internal-boot/unlock/ga10x-family-b660plus.c",
+      "bytes": 1656,
+      "sha256": "d0918ed7c3e0781b234ea27cd7359249859b29b2f349b738e8eaa170c559ef91"
+    },
+    {
+      "path": "internal-boot/unlock/ga10x-family-b760m.c",
+      "bytes": 1640,
+      "sha256": "c74d3d6d246ecb85bfa3fc7b57d310d5a43a121958897c09dfe9695664875e5c"
+    },
+    {
+      "path": "internal-boot/unlock/ga10x-family-data.c",
+      "bytes": 1456,
+      "sha256": "d7df4bceca29e7414e10e3f207c645c13e748b3da24ef360839bb55bb901789d"
+    },
+    {
+      "path": "internal-boot/unlock/ga10x-family-h610m.c",
+      "bytes": 1605,
+      "sha256": "b5f0a8fea1b114f882102f7591262046a7444291445d3d9dd0d630faf8af5dda"
+    },
+    {
+      "path": "internal-boot/unlock/ga10x-family-policies.c",
+      "bytes": 4688,
+      "sha256": "3e9c14c3130c9c3966938946028b1c020163f1fde4d00ff2294eca4b5fba4a0b"
+    },
+    {
+      "path": "internal-boot/unlock/ga10x-family-profile.h",
+      "bytes": 1852,
+      "sha256": "e6ae9054db3e647d9bd6d119f6a74d90ecf4211603d87e4c05f7164bd451a78a"
+    },
+    {
+      "path": "internal-boot/unlock/ga10x-family-table.h",
+      "bytes": 1756,
+      "sha256": "859d2a979168874159ba03349de920f14f6b18b8bbfc808f35cd6dc813e3d9ea"
+    },
+    {
+      "path": "internal-boot/unlock/ga10x-family-x870.c",
+      "bytes": 1638,
+      "sha256": "ddbbdc652d5a1d6a0fb9b5d926942627498c4ecbcbe32ddddb8a845dbc5dd584"
+    },
+    {
+      "path": "internal-boot/unlock/ga10x-family-z590.c",
+      "bytes": 1602,
+      "sha256": "8e3c5e53d81c35f6f7016d83830a7bf60f0713dc83c32588d29401d6140de549"
+    },
+    {
+      "path": "internal-boot/unlock/ga10x-family.c",
+      "bytes": 9240,
+      "sha256": "b5ca914344b7ac79bc6c805564e07cbe80101a44c844ee29caa2dceb47ab6e56"
+    },
+    {
+      "path": "internal-boot/unlock/ga10x-family.h",
+      "bytes": 7306,
+      "sha256": "40aaa230412a2a3eb4d230ae596dc6946df1d6e725198f339f6feee89fd7bd08"
+    },
+    {
       "path": "internal-boot/unlock/gpu-family.h",
       "bytes": 3159,
       "sha256": "9167e2596d8e9707e98659139e8bad8021e5724ceb37283fff59388887065f03"
@@ -4460,8 +4535,8 @@
     },
     {
       "path": "internal-boot/unlock/machine-profile.h",
-      "bytes": 19110,
-      "sha256": "547819b5a11e1cc4499b29b964e5dc7532b7a8ac9a77f8e36b132092ce1d840d"
+      "bytes": 19754,
+      "sha256": "2fa69515f5d8c727356d54b885c1cd3d04d37a3f0f3c22413efd532baacfbbb6"
     },
     {
       "path": "internal-boot/unlock/ownership.c",
@@ -4482,6 +4557,21 @@
       "path": "internal-boot/unlock/port.h",
       "bytes": 5021,
       "sha256": "d915bfcb3093967f72b8b25ef9351a40ee8d978d72461ce720c913bb8252047e"
+    },
+    {
+      "path": "internal-boot/unlock/promoted-profile.h",
+      "bytes": 522,
+      "sha256": "bde19f0511a25b15a42786d1b1f44298edb09134c1e59374ce8e37ce32506bfe"
+    },
+    {
+      "path": "internal-boot/unlock/promoted-profiles.json",
+      "bytes": 36,
+      "sha256": "1ac5f7ffc9c3b0db33e63c823586f21944e7d5dad87f1db636fc98363be8f42f"
+    },
+    {
+      "path": "internal-boot/unlock/promoted-profiles.ps1",
+      "bytes": 28113,
+      "sha256": "11578dfb4d85b84f057880f29078f93b778bebf4f6976a1d6cb907dcb4f02b06"
     },
     {
       "path": "internal-boot/unlock/runtime.c",
@@ -4875,8 +4965,8 @@
     },
     {
       "path": "research/headless/build-unlock.ps1",
-      "bytes": 5571,
-      "sha256": "8d5dab035998ec0d2795eabb59b66b9692a9727a526cdd730bac7c6b431868eb"
+      "bytes": 5910,
+      "sha256": "6f2dbbaf2142dc7b85a5655ccec156de22a180eb9ffce86c397e2931acf68285"
     },
     {
       "path": "research/headless/build-usb.ps1",
@@ -4960,8 +5050,8 @@
     },
     {
       "path": "research/pci-decode/README.md",
-      "bytes": 55075,
-      "sha256": "671f75c1c04ed3ff273422cb48d79e1e083b5281073f0fed84a74002e595c914"
+      "bytes": 55339,
+      "sha256": "0b853e3047482d0df2ca97efe9d05c7f2c4fb16ad6d35bbd624e8c5aa60943d3"
     },
     {
       "path": "research/pci-decode/WINDOWS-HOST.md",
@@ -4995,8 +5085,8 @@
     },
     {
       "path": "research/pci-decode/efi-capture.c",
-      "bytes": 9356,
-      "sha256": "60fd87127dcf8581fbc39e461d5e7cb20c82fad5059bf049bc07c3b6dd6ad7f8"
+      "bytes": 9882,
+      "sha256": "4c07c204181145a66c4d67e69ab5d8dd7d96a47ebef8aa7b93dcd663f03c7b4a"
     },
     {
       "path": "research/pci-decode/efi-capture.h",
@@ -5020,13 +5110,13 @@
     },
     {
       "path": "research/pci-decode/snapshot.c",
-      "bytes": 4287,
-      "sha256": "116aea0bf375299b4ca6cb698e4aabf1ef4b9cd2a4cc07ad694938d1162051eb"
+      "bytes": 5444,
+      "sha256": "60a4a6770ff736809c154534672f873ae0d2b907af2d3f5fd75ab89f53c6e016"
     },
     {
       "path": "research/pci-decode/snapshot.h",
-      "bytes": 1307,
-      "sha256": "68f07a25fc835f40cb369841bb450b043258eee0842b4e5f2fc8d9a3997c2ee5"
+      "bytes": 1572,
+      "sha256": "86efcb2d0568fc200264d35f7546e292f6abf685e8f39b4fa73d7212690f9008"
     },
     {
       "path": "research/pci-decode/stop-transition.c",
@@ -5135,8 +5225,8 @@
     },
     {
       "path": "research/profile/build-probe.ps1",
-      "bytes": 5369,
-      "sha256": "40b2f4b5728e6e653b96fff189a641c4a318c3ca1d8a53ca38acc66b720f3577"
+      "bytes": 5438,
+      "sha256": "b8238169aa8be462890af281c42bf423a4352976a0aa291403807c88db52551a"
     },
     {
       "path": "research/profile/capture_graph.py",
@@ -5230,13 +5320,18 @@
     },
     {
       "path": "research/profile/probe-manifest.ps1",
-      "bytes": 4024,
-      "sha256": "c32d2a48de578aaa502982dbfed4daba28124f762d6cc610d0d7e8294aab5a13"
+      "bytes": 4247,
+      "sha256": "879ca3a05fbc0eba044f5b84014ec070ffca2e7f02832d8e29fcb6c22c889c6f"
+    },
+    {
+      "path": "research/profile/promote-local.ps1",
+      "bytes": 15404,
+      "sha256": "80affd2a3bc8ac7ca248e6be188f7d92081991b72db816d03d5205c1960de2a9"
     },
     {
       "path": "research/profile/proven.json",
-      "bytes": 4753,
-      "sha256": "25d1e3476406e597f6b7c210483f6b9af2f3d461e1189386a20a4f2fe1f5b203"
+      "bytes": 5001,
+      "sha256": "7958f69ead2b0f4aa5722e304effe205bb316451bebc59296d8c9b11c3bd7330"
     },
     {
       "path": "research/profile/report-evidence.py",
@@ -5410,8 +5505,8 @@
     },
     {
       "path": "research/profile/test-zotac-probe.ps1",
-      "bytes": 5022,
-      "sha256": "54e0248f5b5f67d02bcd8bd7384a8424a475725acdf8af25061a0a9a0de67394"
+      "bytes": 5053,
+      "sha256": "ebf041b94af27c32d2229620c21b413f613085e7501ab8626ea20a3514aa57d2"
     },
     {
       "path": "research/profile/test_aggregate_efi.py",
@@ -5480,8 +5575,8 @@
     },
     {
       "path": "research/profile/test_family_admission.py",
-      "bytes": 5217,
-      "sha256": "f25effe75c86239ef69394862ce95dbc7c43407b82e461c1bb3278d0fde3ad38"
+      "bytes": 5332,
+      "sha256": "2c020ef6095fa388cdd631cf7a1aea8438714920c635dca4c38d493344bccbe8"
     },
     {
       "path": "research/profile/test_gop_records.py",
@@ -5511,7 +5606,7 @@
     {
       "path": "research/profile/test_make_profile.py",
       "bytes": 13493,
-      "sha256": "4e6bc9cd69eb0ca667fae7618d4783a528a7f4e965478d720a0dd69dc7fa3739"
+      "sha256": "c10b4839324c2ff7563c2847986d8a12c9d74a1d3f765d18e6b86770e20015c4"
     },
     {
       "path": "research/profile/test_parent_baseline.py",
@@ -5520,8 +5615,8 @@
     },
     {
       "path": "research/profile/test_parent_probe.py",
-      "bytes": 8919,
-      "sha256": "0bb7c8cc4d49c264b73d716e907d152aa5b19d94efc221b49dc3cd04e5b41b1e"
+      "bytes": 9119,
+      "sha256": "8bb9969368ba75f3b3ba3fc620f7dd5673190336351150173dfc9900f3bf4da5"
     },
     {
       "path": "research/profile/test_pe_bounds.py",
@@ -5555,8 +5650,8 @@
     },
     {
       "path": "research/rtx3080/README.md",
-      "bytes": 9637,
-      "sha256": "051a0cb5ba6e5df2fb11feeeb6db006d995f23c051e3b144a98a4b4821d0b2c8"
+      "bytes": 9628,
+      "sha256": "6f282788021f283d3eec546883b61e1e963f38e4aa0f4450292b7f728f8f0874"
     },
     {
       "path": "research/rtx3080/SUPPORT-REVIEW.md",
@@ -5705,8 +5800,8 @@
     },
     {
       "path": "tools/pinned-probe/README.md",
-      "bytes": 5038,
-      "sha256": "10899aa1de0a1b6aa0e87c6975732807cf5d7c733de1b28a3fbfce26442cd024"
+      "bytes": 5893,
+      "sha256": "a19eb1b36620714fe58935262e76cc9170d17c6239858a320e1792fc888989c6"
     },
     {
       "path": "tools/pinned-probe/llvm-20.1.8.json",
@@ -5722,6 +5817,11 @@
       "path": "tools/prepare_usb.py",
       "bytes": 4804,
       "sha256": "789848a52efe4375185f756ffeeb53304260ca75c207ef02ca60b4219f5529b0"
+    },
+    {
+      "path": "tools/route-check.ps1",
+      "bytes": 5085,
+      "sha256": "4bbc36a51e51fb1b10bf8352747ba2f62ef69042fde775253cd08de9df97acb9"
     },
     {
       "path": "tools/test-collector.ps1",
@@ -5745,8 +5845,8 @@
     },
     {
       "path": "tools/usb-stick/README.md",
-      "bytes": 16674,
-      "sha256": "925b9dc79ec6a0acbf02760d4251e362ef10f40e10bad9f0d10804b712c7ef60"
+      "bytes": 17794,
+      "sha256": "39c2c37d9e530ffc291268fe7fbb10482eacc464c064273a90b53262a79911c6"
     },
     {
       "path": "tools/usb-stick/build-menu.ps1",
@@ -5755,8 +5855,8 @@
     },
     {
       "path": "tools/usb-stick/make-stick.ps1",
-      "bytes": 14231,
-      "sha256": "a96d67a3ba1663cd983d2722708a4b8a49218f37837ce1e7bce57b3e31485484"
+      "bytes": 15232,
+      "sha256": "db0d9d7ff1d588fb0025a7a06b0e7801a20c7cec22e24e69483eaaab27b29443"
     },
     {
       "path": "tools/usb-stick/menu.c",

@@ -9,8 +9,11 @@ function Get-GuGenericProbeFiles {
    'internal-boot/boot/probe.c','internal-boot/boot/probe-parent.c','internal-boot/unlock/sha256.c',
    'internal-boot/boot/diagnostic.h','internal-boot/boot/media.h','internal-boot/boot/probe.h',
    'internal-boot/boot/probe-parent.h','internal-boot/boot/probe-pin.h',
+   'internal-boot/boot/probe-readonly-identities.h',
    'internal-boot/unlock/machine-profile.h','internal-boot/unlock/gpu-family.h',
    'internal-boot/unlock/firmware-profile.h','internal-boot/unlock/gpu-path.h',
+   'internal-boot/unlock/ga10x-family.h','internal-boot/unlock/ga10x-family-table.h',
+   'internal-boot/unlock/ga10x-family-policies.c',
    'research/profile/build-probe.ps1','research/profile/probe-manifest.ps1',
    'research/profile/new-machine.ps1','internal-boot/unlock/local-profile.ps1')+@(Get-GuReadonlyCaptureFiles)
 }
@@ -19,7 +22,7 @@ function Assert-GuGenericProbeManifest([string]$Repo,$Manifest,[string]$Efi) {
   if($Manifest.$name -isnot [bool] -or $Manifest.$name){throw 'Generic probe manifest has invalid diagnostic flags'}
  }
  if($Manifest.Mode -isnot [string] -or $Manifest.Mode -cne 'generic-read-only-probe-then-windows-usb'){throw 'Generic probe manifest mode is stale'}
- $defines=@('-DGU_DIAGNOSTIC_ONLY','-DGU_DIAGNOSTIC_PROBE','-DGU_PROBE_GENERIC','-DGU_USB_PROBE','-DGU_PROBE_PARENT_BASELINE')
+ $defines=@('-DGU_DIAGNOSTIC_ONLY','-DGU_DIAGNOSTIC_PROBE','-DGU_PROBE_GENERIC','-DGU_USB_PROBE','-DGU_PROBE_PARENT_BASELINE','-DGU_DS_GENERIC_PARENT_CAPTURE')
  if($Manifest.ProbeBusMode -is [string] -and $Manifest.ProbeBusMode -ceq 'auto' -and $null -eq $Manifest.TargetBus){$defines+='-DGU_PROBE_AUTO_BUS'}
  elseif($Manifest.ProbeBusMode -is [string] -and $Manifest.ProbeBusMode -ceq 'explicit' -and
         ($Manifest.TargetBus -is [int] -or $Manifest.TargetBus -is [long]) -and $Manifest.TargetBus -ge 1 -and $Manifest.TargetBus -le 255){

@@ -44,18 +44,18 @@ try {
  & $Clang -target x86_64-pc-windows-msvc -std=c11 -ffreestanding -fshort-wchar -fsyntax-only -Wall -Wextra -Werror -DGU_DIAGNOSTIC_ONLY -DGU_DIAGNOSTIC_PROBE -DGU_USB_MEDIA -DGU_PROBE_DUMP_PROM -DGU_PROFILE_PROBE_H610M_3060 -I ../../deps/edk2/MdePkg/Include -I ../../deps/edk2/MdePkg/Include/X64 probe.c
  if($LASTEXITCODE -ne 0){throw 'PROM dump probe does not compile'}
  'PASS probe-only profile rejected by write-side and non-diagnostic builds'
- & $Clang -std=c11 -O1 -Wall -Wextra -Werror -D_CRT_SECURE_NO_WARNINGS -DGU_DIAGNOSTIC_ONLY -DGU_DIAGNOSTIC_PROBE -DGU_PROBE_GENERIC -I ../../deps/edk2/MdePkg/Include -I ../../deps/edk2/MdePkg/Include/X64 test_probe_generic.c probe.c ../unlock/sha256.c -o build/diagnostic/test-probe-generic.exe
+ & $Clang -std=c11 -O1 -Wall -Wextra -Werror -D_CRT_SECURE_NO_WARNINGS -DGU_DIAGNOSTIC_ONLY -DGU_DIAGNOSTIC_PROBE -DGU_PROBE_GENERIC -I ../../deps/edk2/MdePkg/Include -I ../../deps/edk2/MdePkg/Include/X64 test_probe_generic.c probe.c ../unlock/sha256.c ../unlock/ga10x-family-policies.c -o build/diagnostic/test-probe-generic.exe
  if($LASTEXITCODE -ne 0){throw 'Generic probe tests compile failed'}
  & ./build/diagnostic/test-probe-generic.exe
  if($LASTEXITCODE -ne 0){throw 'Generic probe tests failed'}
 # Non-default deep-read bus (e.g. AM4 boards with the CPU x16 slot on 0x2b): same suite, other bus.
- & $Clang -std=c11 -O1 -Wall -Wextra -Werror -D_CRT_SECURE_NO_WARNINGS -DGU_DIAGNOSTIC_ONLY -DGU_DIAGNOSTIC_PROBE -DGU_PROBE_GENERIC -DGU_PROBE_BUS=0x2bU -I ../../deps/edk2/MdePkg/Include -I ../../deps/edk2/MdePkg/Include/X64 test_probe_generic.c probe.c ../unlock/sha256.c -o build/diagnostic/test-probe-generic-bus2b.exe
+ & $Clang -std=c11 -O1 -Wall -Wextra -Werror -D_CRT_SECURE_NO_WARNINGS -DGU_DIAGNOSTIC_ONLY -DGU_DIAGNOSTIC_PROBE -DGU_PROBE_GENERIC -DGU_PROBE_BUS=0x2bU -I ../../deps/edk2/MdePkg/Include -I ../../deps/edk2/MdePkg/Include/X64 test_probe_generic.c probe.c ../unlock/sha256.c ../unlock/ga10x-family-policies.c -o build/diagnostic/test-probe-generic-bus2b.exe
  if($LASTEXITCODE -ne 0){throw 'Generic probe (bus 0x2b) tests compile failed'}
  & ./build/diagnostic/test-probe-generic-bus2b.exe
   if($LASTEXITCODE -ne 0){throw 'Generic probe (bus 0x2b) tests failed'}
   foreach($bus in @(1,43,255)) {
    $dest="build/diagnostic/test-probe-auto-$bus.exe"
-   & $Clang -std=c11 -O1 -Wall -Wextra -Werror -D_CRT_SECURE_NO_WARNINGS -DGU_DIAGNOSTIC_ONLY -DGU_DIAGNOSTIC_PROBE -DGU_PROBE_GENERIC -DGU_PROBE_AUTO_BUS "-DGU_TEST_PROBE_BUS=$bus" -I ../../deps/edk2/MdePkg/Include -I ../../deps/edk2/MdePkg/Include/X64 test_probe_generic.c probe.c ../unlock/sha256.c -o $dest
+    & $Clang -std=c11 -O1 -Wall -Wextra -Werror -D_CRT_SECURE_NO_WARNINGS -DGU_DIAGNOSTIC_ONLY -DGU_DIAGNOSTIC_PROBE -DGU_PROBE_GENERIC -DGU_PROBE_AUTO_BUS "-DGU_TEST_PROBE_BUS=$bus" -I ../../deps/edk2/MdePkg/Include -I ../../deps/edk2/MdePkg/Include/X64 test_probe_generic.c probe.c ../unlock/sha256.c ../unlock/ga10x-family-policies.c -o $dest
    if($LASTEXITCODE -ne 0){throw "Auto-bus probe compile failed: $bus"}
    & "./$dest"
    if($LASTEXITCODE -ne 0){throw "Auto-bus probe failed: $bus"}

@@ -30,9 +30,9 @@ Push-Location -LiteralPath $boot
 try {
  $out='build/probe-generic'
  New-Item -ItemType Directory -Path $out -Force | Out-Null
- $sources=@('handoff.c','diagnostic.c','../efi_runtime.c','probe.c','probe-parent.c','../unlock/sha256.c',
+ $sources=@('handoff.c','diagnostic.c','../efi_runtime.c','probe.c','probe-parent.c','../unlock/sha256.c','../unlock/ga10x-family-policies.c',
    '../../research/pci-decode/efi-capture.c','../../research/pci-decode/snapshot.c')
- $defines=@('-DGU_DIAGNOSTIC_ONLY','-DGU_DIAGNOSTIC_PROBE','-DGU_PROBE_GENERIC','-DGU_USB_PROBE','-DGU_PROBE_PARENT_BASELINE')
+ $defines=@('-DGU_DIAGNOSTIC_ONLY','-DGU_DIAGNOSTIC_PROBE','-DGU_PROBE_GENERIC','-DGU_USB_PROBE','-DGU_PROBE_PARENT_BASELINE','-DGU_DS_GENERIC_PARENT_CAPTURE')
  $busMode='auto'
  if($PSBoundParameters.ContainsKey('TargetBus')){
   $defines+=('-DGU_PROBE_BUS=0x{0:x}U' -f $TargetBus);$busMode='explicit'

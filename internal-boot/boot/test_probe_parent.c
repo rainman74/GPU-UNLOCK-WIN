@@ -141,7 +141,7 @@ int main(int argc,char **argv) {
   Check(GuCaptureGraphOnVolume(&Table,&LogFile,&RootFile)==EFI_SUCCESS && Logged("available=0 parents=0x00"),"legacy command3 capture remains usable without this research subset");
   Export(prefix,"command3");
   ParentSetup(0);TestId=0x24c910de;
-  Check(GuCaptureGraphOnVolume(&Table,&LogFile,&RootFile)==EFI_SUCCESS && Logged("available=0 parents=0x00"),"production24c9 admission does not widen the research collector");
+  Check(GuCaptureGraphOnVolume(&Table,&LogFile,&RootFile)==EFI_SUCCESS && Logged("parent-baseline status=0x0000000000000000 available=1 parents=0x01"),"generic 24c9 identity captures parent baseline");
   Export(prefix,"24c9");
   for(unsigned fault=10;fault<=12;fault++) {
     ParentSetup(fault);LogFile.Write=ParentLogWrite;

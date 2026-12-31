@@ -1,10 +1,21 @@
 # GPL-2.0-only. Local build provenance; no disk or firmware mutation.
+. (Join-Path $PSScriptRoot '../unlock/promoted-profiles.ps1')
+$script:HeadlessPackageDefaultRepo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
+
 function Get-HeadlessInputInventory([string]$Repo,[switch]$WithContract,[switch]$WithSplashContract){
  $base=[IO.Path]::GetFullPath($Repo).TrimEnd([IO.Path]::DirectorySeparatorChar,[IO.Path]::AltDirectorySeparatorChar)
  $runtime=Join-Path $base 'internal-boot'
- $paths=@(Get-ChildItem -LiteralPath $runtime -Recurse -File | Where-Object {$_.Extension -in '.c','.h','.ps1' -and $_.FullName.Substring($runtime.Length+1) -notmatch '(^|[\\/])build([\\/]|$)'})
+ # The transient LOCAL header belongs to the USB-only flow and is never a
+ # compile input of an internal fixed package. A promoted profile must remain
+ # independent of that raw local file.
+ $localProfile=Join-Path $runtime 'unlock\profile-local.h'
+ $paths=@(Get-ChildItem -LiteralPath $runtime -Recurse -File | Where-Object {$_.Extension -in '.c','.h','.ps1' -and $_.FullName.Substring($runtime.Length+1) -notmatch '(^|[\\/])build([\\/]|$)' -and $_.FullName -ine $localProfile})
  $paths+=Get-ChildItem -LiteralPath (Join-Path $base 'deps/edk2/MdePkg/Include') -Recurse -File -Filter '*.h'
  $paths+=Get-Item -LiteralPath (Join-Path $base 'internal-boot/local-config.json'),(Join-Path $base 'internal-boot/unlock/assets.json'),(Join-Path $base 'research/headless/build-unlock.ps1')
+ $registry=Join-Path $base 'internal-boot/unlock/promoted-profiles.json'
+ if(Test-Path -LiteralPath $registry -PathType Leaf){$paths+=Get-Item -LiteralPath $registry}
+ $promotedDir=Join-Path $base 'internal-boot/unlock/promoted-profiles'
+ if(Test-Path -LiteralPath $promotedDir -PathType Container){$paths+=Get-ChildItem -LiteralPath $promotedDir -File -Filter '*.json'}
  if($WithContract){$paths+=Get-Item -LiteralPath (Join-Path $base 'internal-boot/boot/build/headless/child-contract.h')}
  if($WithSplashContract){$paths+=Get-Item -LiteralPath (Join-Path $base 'internal-boot/boot/build/headless/splash-contract.h')}
  return @($paths | Sort-Object FullName -Unique | ForEach-Object {[ordered]@{Path=$_.FullName.Substring($base.Length+1).Replace([char]92,[char]47);Sha256=(Get-FileHash -LiteralPath $_.FullName).Hash.ToLowerInvariant()}})
@@ -21,7 +32,7 @@ function Assert-HeadlessLocalConfig([string]$Repo){
  if($text -notcontains ('#define GU_INTERNAL_PARTITION_INITIALIZER '+(Get-HeadlessGuidInitializer ([guid]$cfg.UnlockPartitionGuid))) -or $text -notcontains ('#define GU_WINDOWS_PARTITION_INITIALIZER '+(Get-HeadlessGuidInitializer ([guid]$cfg.WindowsPartitionGuid)))){throw 'Generated partition header differs from local configuration'}
  return $cfg
 }
-function Get-HeadlessProfileIdentity([string]$Profile){
+function Get-HeadlessProfileIdentity([string]$Profile,[string]$Repo=$script:HeadlessPackageDefaultRepo){
  switch($Profile){
   'ASUS-TUF-B650M-PLUS-WIFI-3057-RTX3090-FE'{return @{Board='TUF GAMING B650M-PLUS WIFI';Bios='3057'}}
   'ASUS-TUF-GAMING-B660M-E-D4-4003-RTX3070TI'{return @{Board='TUF GAMING B660M-E D4';Bios='4003'}}
@@ -29,12 +40,21 @@ function Get-HeadlessProfileIdentity([string]$Profile){
   'MAXSUN-MS-TERMINATOR-B760M-D4-H7.8G-RTX3080LHR'{return @{Board='MS-Terminator B760M D4';Bios='H7.8G'}}
   'GIGABYTE-Z590-UD-AC-F11B-RTX3080LHR-1458-403F'{return @{Board='Z590 UD AC';Bios='F11b'}}
  }
+ if($Repo){
+  $promoted=Get-GuPromotedProfileByName -Repo $Repo -Name $Profile
+  if($promoted){return @{Board=$promoted.Board;Bios=$promoted.Bios}}
+ }
  throw ('Unknown hardware profile: '+$Profile)
+}
+function Test-HeadlessReviewedProfileName([string]$Profile,[string]$Repo){
+ $reviewed=@('ASUS-TUF-B650M-PLUS-WIFI-3057-RTX3090-FE','ASUS-TUF-GAMING-B660M-E-D4-4003-RTX3070TI','ASUS-TUF-GAMING-B660M-E-D4-4003-RTX3090TI','MAXSUN-MS-TERMINATOR-B760M-D4-H7.8G-RTX3080LHR','GIGABYTE-Z590-UD-AC-F11B-RTX3080LHR-1458-403F')
+ if($Profile -is [string] -and $reviewed -contains $Profile){return $true}
+ return $null -ne (Get-GuPromotedProfileByName -Repo $Repo -Name $Profile)
 }
 function Assert-HeadlessPackage([string]$Repo){
  $null=Assert-HeadlessLocalConfig $Repo
  $m=Get-Content -LiteralPath (Join-Path $Repo 'internal-boot/boot/build/headless/manifest.json') -Raw | ConvertFrom-Json
- if($m.Format -ne 2 -or $m.Mode -ne 'single-rtx-headless-unlock-then-windows' -or $m.CanUnlock -ne $true -or $m.RequiresHumanKey -ne $false -or $m.HardwareProfile -notin @('ASUS-TUF-B650M-PLUS-WIFI-3057-RTX3090-FE','ASUS-TUF-GAMING-B660M-E-D4-4003-RTX3070TI','ASUS-TUF-GAMING-B660M-E-D4-4003-RTX3090TI','MAXSUN-MS-TERMINATOR-B760M-D4-H7.8G-RTX3080LHR','GIGABYTE-Z590-UD-AC-F11B-RTX3080LHR-1458-403F')){throw 'Unexpected headless package profile'}
+ if($m.Format -ne 2 -or $m.Mode -ne 'single-rtx-headless-unlock-then-windows' -or $m.CanUnlock -ne $true -or $m.RequiresHumanKey -ne $false -or !(Test-HeadlessReviewedProfileName -Profile $m.HardwareProfile -Repo $Repo)){throw 'Unexpected headless package profile'}
  $withSplash=$null -ne $m.PSObject.Properties['SplashSha256'] -or $null -ne $m.PSObject.Properties['SplashBytes']
  if($withSplash){
   if($m.SplashSha256 -isnot [string] -or $m.SplashSha256 -cnotmatch '^[0-9a-f]{64}$' -or

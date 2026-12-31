@@ -29,3 +29,8 @@ BOOLEAN GuDecodeSnapshotValid(const GU_DS_SNAPSHOT *Snapshot);
  * widen correction eligibility or grant ownership/Stop/restore permission. */
 BOOLEAN GuDsReleaseSnapshotValid(const GU_DS_SNAPSHOT *Snapshot);
 BOOLEAN GuDecodeSnapshotMatches(const GU_DS_SNAPSHOT *Observed,const GU_DS_SNAPSHOT *Expected,BOOLEAN IoCleared);
+#ifdef GU_DS_GENERIC_PARENT_CAPTURE
+/* Generic read-only probe parent baseline. This uses the shared desktop RTX 30
+ * capture allowlist and never authorizes decode correction or a write. */
+BOOLEAN GuDsReadOnlySnapshotValid(const GU_DS_SNAPSHOT *Snapshot);
+#endif
