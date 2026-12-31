@@ -64,7 +64,7 @@ The source tree contains:
 
 ### Family layer in v0.4.2
 
-v0.4.2 integrates this family work into `main`:
+v0.4.2 provides this family layer:
 
 - shared GPU policies, card records and platform records are separated from
   explicit bindings under `internal-boot/unlock/ga10x-family*`;
@@ -422,9 +422,9 @@ git-ignored. Do not copy another PC's local state or partition-specific EFI.
 ## Releases and machine assets
 
 [v0.4.2](https://github.com/rainman74/GPU-UNLOCK-WIN/releases/tag/v0.4.2) is the
-current family source release. It merges the GA10x family layer, the read-only
+current family source release. It adds the GA10x family layer, the read-only
 family probe, route preflight, `2216` LOCAL admission and LOCAL-to-fixed
-promotion into `main`. It is source-only; no new hardware-specific binary bundle
+promotion. It is source-only; no new hardware-specific binary bundle
 or compiled universal EFI is attached. Write admission remains limited to the
 reviewed fixed profiles and the admitted LOCAL envelope; see
 [release notes](RELEASE-NOTES.md).

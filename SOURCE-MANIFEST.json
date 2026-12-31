@@ -50,13 +50,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 25492,
-      "sha256": "7363ded9e904bbbfc01f4786f7a1f681430fb27945b6a9a21e015f3a810a512d"
+      "bytes": 25465,
+      "sha256": "0894989f2d97e6b8bdcdf10e4a11353f50ef9b934effcf216ebfac9ad4588a0a"
     },
     {
       "path": "RELEASE-NOTES.md",
-      "bytes": 7118,
-      "sha256": "58e81e1d654dc33c7cceb4c99ee1f2f46bd59ae9fa43ebe151ae1e2587889dda"
+      "bytes": 7044,
+      "sha256": "d6d20f1125597d31da610a0bc2f0d3c9566d4f3df535528d9168fdd123b79650"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -3535,8 +3535,8 @@
     },
     {
       "path": "docs/COMPATIBILITY.md",
-      "bytes": 22936,
-      "sha256": "84ff8c724225897e29b8ad9e4cdc7f68e0a9d3a5c4c78388fbeadd2d5b48e357"
+      "bytes": 22929,
+      "sha256": "5f8d90e01abc7113722f21e4a08b3d3143f0f4d7c24c402bbab0710641f9bbec"
     },
     {
       "path": "docs/CONFIRMED-SETUPS.md",

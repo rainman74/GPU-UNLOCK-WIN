@@ -38,7 +38,7 @@ equivalent of this workflow.
 | `z590-ud-ac-3080lhr` | Gigabyte Z590 UD AC BIOS F11b / i9-11900K (no iGPU GOP in capture) / Gigabyte RTX 3080 10 GB LHR (1458:403f) | Internal headless; owner-confirmed manual and automatic hardware validation |
 
 The current release is v0.4.2; it includes the USB route, the X870 profile, the
-validated Z590 / RTX 3080 target and the merged GA10x family layer (generic
+validated Z590 / RTX 3080 target and the GA10x family layer (generic
 read-only capture, route preflight, `2216` LOCAL admission and LOCAL-to-fixed
 promotion). Hardware reports describe their recorded builds. Current
 cold-precheck hardening has host/build validation but no new physical

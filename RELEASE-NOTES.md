@@ -2,8 +2,7 @@
 
 ## v0.4.2 — Universal GA10x-Family-Unlock (2026-12-31)
 
-This release merges the `GA10x-Family-Unlock` development line into `main`. It
-is a source release: no new machine-specific binary bundle, universal EFI,
+This is a source release: no new machine-specific binary bundle, universal EFI,
 firmware, driver or LLVM archive is attached. The
 [README](README.md#start-here-choose-fixed-or-local) now starts with the
 read-only route check and documents the FIXED and LOCAL paths step by step.
