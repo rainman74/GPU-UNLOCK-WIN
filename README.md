@@ -55,6 +55,9 @@ This branch develops the family layer:
 - the probe records SMBIOS Baseboard Product and System BIOS Version, links the
   profile-independent GPU-policy catalog and writes a diagnostic `gpu-policy`
   line for known catalog entries;
+- the read-only route preflight (`tools/route-check.ps1`) distinguishes an
+  exact fixed-profile identity, a LOCAL candidate and refused/incomplete
+  hardware before the LOCAL assistant does any work;
 - the LOCAL envelope also admits the RTX 3080 10 GB LHR `2216` tuple with
   `0x2800` MiB and nvgop `6000a` (this LOCAL admission is branch work, not part
   of v0.4.1).
@@ -104,6 +107,17 @@ unlock; do not infer write support from it.
 Use this route for a PC that does not match one of the fixed machine profiles
 but has a GPU ID admitted by [proven.json](research/profile/proven.json).
 
+The USB assistant first runs the read-only route check. You can run it directly:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\route-check.ps1
+```
+
+It reports `FIXED` (use the matching fixed-profile route; no new LOCAL
+measurement), `LOCAL` (continue below), or `READ_ONLY`/`INCOMPLETE` (do not
+stage an unlock). The assistant stops automatically for `FIXED` and
+`READ_ONLY`/`INCOMPLETE` results.
+
 1. **Check the exact GPU identity.** Look for `DEV_2484` for RTX 3070 8 GB, for
    example. Other RTX 3070 IDs are not automatically admitted.
 2. **Prepare the machine and stick.**
@@ -133,8 +147,11 @@ but has a GPU ID admitted by [proven.json](research/profile/proven.json).
    Only a complete pass writes the test result and allows staging of the unlock.
 6. **Supervised hardware validation.** Boot the stick manually, confirm Windows
    and display recovery, inspect the logs and measure stock versus unlocked in
-   the same driver/workload. The unlock is per-boot. There is no permanent
-   installation and no automatic firmware boot entry for LOCAL profiles.
+   the same driver/workload. The stick and the LOCAL profile persist and can be
+   booted again without repeating the two captures. Only the unlocked GPU state
+   is per-boot. LOCAL is intentionally **USB-only** in the supported tooling:
+   internal ESP staging and automatic firmware boot are reserved for reviewed
+   fixed profiles; the LOCAL generator does not install there.
 
 Refusals such as `outside_scope`, `driver_scope`, `topology_scope` or a failed
 host test are final for that workflow. Do not force or bypass them. The
@@ -163,6 +180,11 @@ Exact board, BIOS, GPU, PROM, display and firmware evidence is in
 [Headless USB](docs/HEADLESS-USB.md) for the matching installation route. The
 [Z590 / RTX 3080 machine record](docs/Z590-UD-AC-3080LHR.md) is one example of a
 fixed-profile installation; it is not a generic image.
+
+`tools/route-check.ps1` matches the exact board product, BIOS version, GPU device
+and subsystem against this table. A match stops the LOCAL assistant and points
+to the matching fixed-profile route; it does not require a new LOCAL capture or
+measurement.
 
 ## Read-only family capture
 
@@ -218,6 +240,7 @@ exact-profile or LOCAL hardware evidence.
 
 | Entry point | Purpose |
 |---|---|
+| `tools/route-check.ps1` | Read-only route classifier: fixed-profile candidate, LOCAL candidate or read-only/incomplete |
 | `tools/usb-stick/make-stick.ps1` | Recommended LOCAL USB assistant: read-only probe, captures, profile + host checks, USB package |
 | `research/profile/new-machine.ps1` | Explicit resumable LOCAL pipeline underneath the assistant |
 | `tools/pinned-probe/` | Manual read-only probe, pinned LLVM fetch, capture listing |

@@ -4,6 +4,8 @@
 #          -> boot the stick twice after full shutdowns and pick menu item 2 (GPU dump)
 #   run 2: LOCAL profile + 22 host tests + USB package (research/profile/new-machine.ps1, unchanged)
 #          and, with -StageUnlock, the unlock on the stick behind the normal menu.
+# Before any work it runs the read-only machine-route check: fixed-profile and
+# non-admitted machines stop here instead of being sent down the LOCAL path.
 # Use the same command line both times. It never changes BIOS or Windows settings, never
 # partitions or formats, and never touches the GPU. Only booting the stick does that, and the
 # unlock is only written with -StageUnlock.
@@ -31,6 +33,24 @@ function Sha([string]$p){(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.T
 function Step([string]$t){Write-Host "`n== $t" -ForegroundColor Cyan}
 function Note([string]$t){Write-Host "   $t"}
 function Warn([string]$t){Write-Host "   ! $t" -ForegroundColor Yellow}
+
+if(!$MenuOnly){
+ Step 'Read-only machine-route check'
+ $routeScript=Join-Path $repo 'tools\route-check.ps1'
+ if(!(Test-Path -LiteralPath $routeScript)){throw 'Missing read-only route check: tools\route-check.ps1'}
+ $routeOutput=@(& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $routeScript 2>&1)
+ $routeCode=$LASTEXITCODE
+ $routeOutput | ForEach-Object { Write-Host $_ }
+ if($routeCode -eq 2){
+  Write-Host 'Fixed-profile route required. This LOCAL USB assistant stops here; use the matching fixed-profile build/install route.' -ForegroundColor Yellow
+  exit 2
+ }
+ if($routeCode -ne 0){
+  Write-Host 'No LOCAL route. Only read-only capture is available; no unlock will be staged.' -ForegroundColor Yellow
+  exit $routeCode
+ }
+ Write-Host 'LOCAL candidate confirmed by identity check; exact tuple and all tests are still required.'
+}
 
 # ---------------------------------------------------------------- stick
 Step "USB stick $($Drive.ToUpperInvariant()):"

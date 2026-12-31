@@ -22,13 +22,16 @@ two runs of one command. It drives the project's
 
 Keep the stick first in the BIOS boot order and every power-on goes through this menu. Item 3,
 or simply removing the stick, boots Windows exactly as before. Nothing is installed on your
-internal disk, and the unlock only lives in the GPU until the next power-off.
+internal disk. The stick and its LOCAL profile persist and can be reused; only the unlocked
+GPU state is per boot.
 
-What it is not: it does not add hardware support, widen `research/profile/proven.json`,
-or skip any project check. The profile gates, the 22 host jobs, the evidence binding and every
-runtime check in the wrapper and child run unchanged. If your PC is outside the proven envelope,
-the script stops exactly where the project stops. A stick built on one PC does not work on
-another: the checks refuse it and Windows just boots without the unlock.
+What it is not: it does not add hardware support, bypass the reviewed envelope in
+`research/profile/proven.json`, or skip any project check. The profile gates, the 22 host
+jobs, the evidence binding and every runtime check in the wrapper and child run unchanged.
+If your PC is outside the proven envelope, the script stops exactly where the project stops.
+A stick built on one PC does not work on another: the checks refuse it and Windows just boots
+without the unlock. LOCAL profiles are USB-only in the supported tooling; internal-ESP and
+automatic firmware boot remain fixed-profile routes.
 
 ## Contents
 
@@ -47,6 +50,9 @@ another: the checks refuse it and Windows just boots without the unlock.
 
 You need **all** of these:
 
+- A **LOCAL route result** from the read-only `tools/route-check.ps1` check. The assistant runs
+  it before doing any work. A `FIXED` result stops the LOCAL assistant and points to the
+  matching fixed-profile route; `READ_ONLY` or `INCOMPLETE` stops without staging an unlock.
 - One NVIDIA card from the [proven envelope](../../docs/NEW-MACHINE.md#what-it-accepts): RTX 3090 / 3090 Ti,
   RTX 3080 10GB LHR (`2216`), RTX 3080 12GB (`220a`), RTX 3070 8GB (`2484`), RTX 3060 Ti 8GB (`24c9`), RTX 3060 12GB (`2487` / `2504`).
   Exact chip, VRAM and firmware-driver versions are checked later from the dumps. The board

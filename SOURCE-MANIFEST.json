@@ -50,8 +50,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 15091,
-      "sha256": "f93a2e4dc9e53758ac9dd0bfcf93f3f8fd4b558a03301b51a51ed7c24eb6d3e3"
+      "bytes": 16328,
+      "sha256": "73cc2d74271c15eb21b6a1a619e42d0dd56a848c912bff2a033bc371ab0b4b1b"
     },
     {
       "path": "RELEASE-NOTES.md",
@@ -5799,6 +5799,11 @@
       "sha256": "789848a52efe4375185f756ffeeb53304260ca75c207ef02ca60b4219f5529b0"
     },
     {
+      "path": "tools/route-check.ps1",
+      "bytes": 4666,
+      "sha256": "5d3eac8bbb1e63595eaa1c83d4e6af53fbc14919a0bc138d6bbeb98d26e931a2"
+    },
+    {
       "path": "tools/test-collector.ps1",
       "bytes": 4124,
       "sha256": "780ceba097d540b86a05ee88e65132d6df12b4dcb226bf6f23758473a165dd32"
@@ -5820,8 +5825,8 @@
     },
     {
       "path": "tools/usb-stick/README.md",
-      "bytes": 16702,
-      "sha256": "6403704c559a63b374d34bc382b8981a9583bb85c5106de93ebdbdf6f9384699"
+      "bytes": 17167,
+      "sha256": "9bbfe2ccece41cb94cf21c5f6d8eef6752fdafb4ddd796add4ffb8956dbf952d"
     },
     {
       "path": "tools/usb-stick/build-menu.ps1",
@@ -5830,8 +5835,8 @@
     },
     {
       "path": "tools/usb-stick/make-stick.ps1",
-      "bytes": 14231,
-      "sha256": "a96d67a3ba1663cd983d2722708a4b8a49218f37837ce1e7bce57b3e31485484"
+      "bytes": 15232,
+      "sha256": "db0d9d7ff1d588fb0025a7a06b0e7801a20c7cec22e24e69483eaaab27b29443"
     },
     {
       "path": "tools/usb-stick/menu.c",
