@@ -5,6 +5,7 @@ family-oriented: shared GPU policies, separate card and platform records, and
 closed-world matching describe what is known. Write admission remains tied to
 reviewed evidence for exact hardware.
 
+[Start here](#start-here-choose-fixed-or-local) ·
 [Compatibility and fixed profiles](docs/COMPATIBILITY.md) ·
 [New-machine pipeline](docs/NEW-MACHINE.md) ·
 [USB stick assistant](tools/usb-stick/README.md) ·
@@ -25,6 +26,26 @@ reviewed evidence for exact hardware.
 > replace the Windows NVIDIA driver. A small UEFI program runs before Windows,
 > changes the GPU firmware state in memory for that boot and starts Windows Boot
 > Manager. The unlock is gone after the next boot that does not run the loader.
+
+## Start here: choose Fixed or LOCAL
+
+The exact board, BIOS, GPU and subsystem identity determines the route. You do
+not choose it freely. Run the read-only check from the repository root in
+Windows PowerShell:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\route-check.ps1
+```
+
+| Result | Meaning | Next step |
+|---|---|---|
+| `ROUTE=FIXED` (exit 2) | The exact identity matches a fixed profile, including a promoted profile. | Note `PROFILE=...`. Use the fixed route in [Fixed machine profiles](#fixed-machine-profiles). No new LOCAL capture or host-test round is needed; configuration, build, install and the normal supervised verification still follow. The LOCAL USB assistant stops here by design. |
+| `ROUTE=LOCAL` (exit 0) | No fixed match, but the GPU ID is admitted to LOCAL by [proven.json](research/profile/proven.json). | Follow [Own PC: LOCAL USB profile](#own-pc-local-usb-profile-experimental). |
+| `ROUTE=READ_ONLY` (exit 3) | There is no fixed profile and no LOCAL write admission. | Use [read-only capture](#read-only-family-capture) only. Never stage an unlock. |
+| `ROUTE=INCOMPLETE` (exit 1) | Board/BIOS/GPU identity is missing, ambiguous or unreadable. | Read `REASON=...`, fix the identity problem and rerun. Do not choose a write route. |
+
+For a FIXED result, the profile table marks each profile as internal, internal
+and USB, or USB-only. Promoted `promoted-...` profiles use the internal route.
 
 ## Current status
 
@@ -115,19 +136,15 @@ unlock; do not infer write support from it.
 Use this route for a PC that does not match one of the fixed machine profiles
 but has a GPU ID admitted by [proven.json](research/profile/proven.json).
 
-The USB assistant first runs the read-only route check. You can run it directly:
+The route check in [Start here](#start-here-choose-fixed-or-local) must report
+`ROUTE=LOCAL`. The USB assistant repeats that read-only check before doing any
+work and stops for `FIXED`, `READ_ONLY` or `INCOMPLETE`.
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\route-check.ps1
-```
-
-It reports `FIXED` (use the matching fixed-profile route; no new LOCAL
-measurement), `LOCAL` (continue below), or `READ_ONLY`/`INCOMPLETE` (do not
-stage an unlock). The assistant stops automatically for `FIXED` and
-`READ_ONLY`/`INCOMPLETE` results.
-
-1. **Check the exact GPU identity.** Look for `DEV_2484` for RTX 3070 8 GB, for
-   example. Other RTX 3070 IDs are not automatically admitted.
+1. **Confirm the GPU identity.** The route check's `GPU=10de:xxxx` and
+   `SUBSYSTEM=...` identify the card. The generator later requires the captured
+   chip, VRAM, PROM, firmware/driver version and display topology to match the
+   proven envelope. Do not infer write support from a marketing name, another
+   RTX model or a successful read-only capture.
 2. **Prepare the machine and stick.**
    - Windows 11 x64 UEFI installation;
    - Secure Boot disabled for the unsigned experimental EFI;
@@ -175,9 +192,10 @@ stage an unlock). The assistant stops automatically for `FIXED` and
    and a registry entry. The already validated Z590/RTX 3080 profile is the
    manual reference for this path and needs no promotion. See
    [Promotion](docs/NEW-MACHINE.md#promote-a-validated-local-profile-to-a-fixed-profile).
-   The first fixed build remains `HardwareTested=false`; use the internal fixed
-   route and the normal supervised run before enabling automatic boot. The LOCAL
-   USB stick remains as evidence and rollback.
+   The first fixed build remains `HardwareTested=false`. Continue with the
+   [fixed internal route](#fixed-route-internal-fixed-profile) using the new
+   `promoted-...` id; the normal supervised run is still required before enabling
+   automatic boot. The LOCAL USB stick remains as evidence and rollback.
 
 Refusals such as `outside_scope`, `driver_scope`, `topology_scope` or a failed
 host test are final for that workflow. Do not force or bypass them. The
@@ -187,18 +205,19 @@ that same pipeline.
 
 ## Fixed machine profiles
 
-The source contains eight exact-machine profiles:
+The source contains eight exact-machine profiles. The fixed-route column tells
+you which installation path to use after a fixed match:
 
-| Profile | Machine |
-|---|---|
-| `b650m-3090fe` | ASUS TUF B650M-PLUS WIFI / RTX 3090 FE |
-| `b660m-3070ti` | ASUS TUF B660M-E D4 / RTX 3070 Ti |
-| `b660m-3090ti` | ASUS TUF B660M-E D4 / RTX 3090 Ti |
-| `b760m-3080lhr` | Maxsun MS-Terminator B760M D4 / RTX 3080 10 GB LHR |
-| `z590-ud-ac-3080lhr` | Gigabyte Z590 UD AC / RTX 3080 10 GB LHR |
-| `x870-3090ti` | Gigabyte X870 AORUS ELITE WIFI7 / RTX 3090 Ti |
-| `b660plus-3060` | ASUS PRIME B660-PLUS D4 / RTX 3060 12 GB (GA104) |
-| `h610m-3060` | Gigabyte H610M H / RTX 3060 12 GB (GA106) |
+| Profile | Machine | Fixed route |
+|---|---|---|
+| `b650m-3090fe` | ASUS TUF B650M-PLUS WIFI / RTX 3090 FE | [Internal](#fixed-route-internal-fixed-profile) or [USB](docs/HEADLESS-USB.md) |
+| `b660m-3070ti` | ASUS TUF B660M-E D4 / RTX 3070 Ti | [Internal](#fixed-route-internal-fixed-profile) or [USB](docs/HEADLESS-USB.md) |
+| `b660m-3090ti` | ASUS TUF B660M-E D4 / RTX 3090 Ti | [Internal](#fixed-route-internal-fixed-profile) |
+| `b760m-3080lhr` | Maxsun MS-Terminator B760M D4 / RTX 3080 10 GB LHR | [Internal](#fixed-route-internal-fixed-profile) |
+| `z590-ud-ac-3080lhr` | Gigabyte Z590 UD AC / RTX 3080 10 GB LHR | [Internal](#fixed-route-internal-fixed-profile) |
+| `x870-3090ti` | Gigabyte X870 AORUS ELITE WIFI7 / RTX 3090 Ti | [USB only](docs/HEADLESS-USB.md) |
+| `b660plus-3060` | ASUS PRIME B660-PLUS D4 / RTX 3060 12 GB (GA104) | [USB only](docs/HEADLESS-USB.md) |
+| `h610m-3060` | Gigabyte H610M H / RTX 3060 12 GB (GA106) | [USB only](docs/HEADLESS-USB.md) |
 
 Validated LOCAL profiles promoted with the command above appear as generated
 entries in `internal-boot/unlock/promoted-profiles.json`. The build, installer
@@ -207,10 +226,123 @@ build/install route, but they are not additional published hardware-verified
 profiles. The Z590 row was added manually before the promotion command existed
 and remains the reference process.
 
+### Fixed route: internal fixed profile
+
+This is the route for the B650M, B660M 3070 Ti, B660M 3090 Ti, B760M and Z590
+profiles, and for every promoted `promoted-...` profile. Use an elevated
+PowerShell at the repository root. You need a separate existing GPT FAT32 ESP
+of at least 1 GiB (never C: or the Windows ESP), the Windows ESP GUID, the five
+firmware assets, Python, MSVC Build Tools and LLVM 20.1.8. Secure Boot must be
+off, BitLocker protection off or suspended with the recovery key at hand, and
+the monitors must be connected to the RTX. The complete storage, BIOS, log and
+recovery rules are in [Internal headless](docs/HEADLESS.md).
+
+1. Copy the exact `PROFILE=` value from the route check and set your own ESP
+   letter and Windows ESP GUID:
+
+   ```powershell
+   $profileId = 'z590-ud-ac-3080lhr'   # replace with PROFILE=...
+   $dedicatedEspLetter = 'Z'           # separate prepared ESP; never C:
+   $windowsEspGuid = 'YOUR-WINDOWS-ESP-GUID'
+   ```
+
+2. Configure the dedicated ESP:
+
+   ```powershell
+   .\internal-boot\Configure.ps1 `
+     -UnlockDriveLetter $dedicatedEspLetter `
+     -WindowsEspGuid $windowsEspGuid `
+     -HardwareProfile $profileId
+   ```
+
+3. Build the fixed package:
+
+   ```powershell
+   .\research\headless\build-unlock.ps1 `
+     -HardwareProfile $profileId `
+     -Clang 'C:\TOOLS\LLVM20\bin\clang.exe' `
+     -LldLink 'C:\TOOLS\LLVM20\bin\lld-link.exe' `
+     -Python python
+   ```
+
+   Configure and build write local configuration and build files only; they do
+   not change boot settings.
+
+4. Stage the package on the dedicated ESP and register the test entry:
+
+   ```powershell
+   .\internal-boot\Headless.ps1 -Assets 'C:\LOCAL-FIRMWARE\assets' -Register
+   ```
+
+5. Save work, fully shut down and power on. Open the firmware boot menu and
+   select **GPU Headless UNLOCK**. The menu key depends on the board (for example
+   F8 on ASUS and F12 on Gigabyte). Do not reset between unlock and Windows;
+   there is no Esc or timeout window.
+
+6. Verify that Windows and the display return, inspect the logs and measure
+   stock versus unlocked in the same driver/workload. A black screen alone is
+   not success. If Windows does not return, fully power off and choose
+   **Windows Boot Manager** on the next power-on; do not retry the unlock in the
+   same boot.
+
+7. Only after a successful supervised run, enable the automatic order:
+
+   ```powershell
+   .\internal-boot\Headless.ps1 -EnableAutomatic -ConfirmedSuccess
+   ```
+
+8. Recovery from Windows:
+
+   ```powershell
+   .\internal-boot\Headless.ps1 -RestoreWindowsFirst
+   ```
+
+Promoted profiles follow the same steps. Their first fixed build remains
+`HardwareTested=false` until the supervised internal run above is confirmed.
+For the exact Z590 logs, benchmarks and limits, see the
+[Z590 / RTX 3080 machine record](docs/Z590-UD-AC-3080LHR.md).
+
+### Fixed route: headless USB package
+
+The X870 AORUS ELITE WIFI7, PRIME B660-PLUS D4 and H610M H profiles have no
+internal-install path; their table entries say USB only. B650M and B660M
+3070 Ti can alternatively use this route, but internal is the default above.
+Use a dedicated FAT32 USB data stick and follow the complete
+[Headless USB guide](docs/HEADLESS-USB.md) for BitLocker, staging refusals,
+boot and recovery.
+
+1. Build the fixed USB package:
+
+   ```powershell
+   .\research\headless\build-usb.ps1 `
+     -WindowsEspGuid 'YOUR-WINDOWS-ESP-GUID' `
+     -HardwareProfile 'x870-3090ti' `
+     -Clang 'C:\TOOLS\LLVM20\bin\clang.exe' `
+     -LldLink 'C:\TOOLS\LLVM20\bin\lld-link.exe'
+   ```
+
+   Replace the profile id with `x870-3090ti`, `b660plus-3060`, `h610m-3060`,
+   `b650m-3090fe` or `b660m-3070ti` as appropriate.
+
+2. Stage the package on the USB stick:
+
+   ```powershell
+   .\research\headless\stage-usb.ps1 -Drive E -Assets 'C:\LOCAL-FIRMWARE\assets'
+   ```
+
+3. Fully shut down, power on and boot from the stick. Let the wrapper run
+   automatically; do not press keys. Verify that Windows and the display return
+   and inspect the logs.
+
+4. If it stops after the display went black, fully power off and boot
+   **Windows Boot Manager**; never retry in the same boot.
+
+5. Only after one supervised success, set the USB stick first in the firmware
+   boot order if you want it used by default. Otherwise keep Windows Boot
+   Manager first and select the stick manually.
+
 Exact board, BIOS, GPU, PROM, display and firmware evidence is in
-[Compatibility](docs/COMPATIBILITY.md). Use
-[Internal headless](docs/HEADLESS.md) or
-[Headless USB](docs/HEADLESS-USB.md) for the matching installation route. The
+[Compatibility](docs/COMPATIBILITY.md). The
 [Z590 / RTX 3080 machine record](docs/Z590-UD-AC-3080LHR.md) is one example of a
 fixed-profile installation; it is not a generic image.
 
