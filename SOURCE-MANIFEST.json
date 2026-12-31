@@ -50,13 +50,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 27112,
-      "sha256": "59a903e87832e5e3d2786aa5ca7837472f2475052b91c46f302ea889249e436c"
+      "bytes": 26893,
+      "sha256": "927eb3121e93f5ed280d2772097d502809bb820ef7657ff5e8bc5e3f2559120a"
     },
     {
       "path": "RELEASE-NOTES.md",
-      "bytes": 7884,
-      "sha256": "a145782089881a5030a3cf1dbd594b7538275db3bc31c24d43a1552d99066bb6"
+      "bytes": 8116,
+      "sha256": "e26f9a3ed8d4ef7bc4bf5af205383337728c363bcafa446f9e4e4f0530c3fbef"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -3695,8 +3695,8 @@
     },
     {
       "path": "docs/SETUP-CHECK.md",
-      "bytes": 4973,
-      "sha256": "8af43cb1c28346e02cc7a347fe7e8b3c7e8ca92404247a484a293323012472cc"
+      "bytes": 4826,
+      "sha256": "700323b7a611dfc348238066e328d3f3e6e9d539172facc16e74ee163892749e"
     },
     {
       "path": "docs/STAGE3-HANDOFF-REVIEW.md",
@@ -5739,16 +5739,6 @@
       "sha256": "df6814ace3733fc4f7da6e283b826ebfa6793afad6ba029e2eb40ba8dbe1ebda"
     },
     {
-      "path": "tools/Launch-Utility.cmd",
-      "bytes": 1210,
-      "sha256": "54ff2ad3aee5a9564a004c3c0364034050166a2803accdbda97363b337490fff"
-    },
-    {
-      "path": "tools/Launch-Utility.ps1",
-      "bytes": 773,
-      "sha256": "ac03d8d78dd7b9cfea4479f5073fd6ce77f52a7257eef2a76afbb1a9f4b296f4"
-    },
-    {
       "path": "tools/check-setup.ps1",
       "bytes": 32508,
       "sha256": "08163e54db3763f18c01dba86f6df6be6dad6cba2359a1b649025e6d252d2712"
@@ -5757,46 +5747,6 @@
       "path": "tools/collect_compatibility.py",
       "bytes": 6816,
       "sha256": "1c25e3195222a586108ce8f2b60fa42750f56e927a6c3f4c58839eb8df212a2e"
-    },
-    {
-      "path": "tools/gpu_unlock_utility/Check-Assets.ps1",
-      "bytes": 4903,
-      "sha256": "f4e54d5b6c688fc79656034cd095a24435556fd1df3163202a7cacef83129ba7"
-    },
-    {
-      "path": "tools/gpu_unlock_utility/DATA-PRESERVATION-REVIEW.md",
-      "bytes": 3604,
-      "sha256": "cbe07c4cb1128ed176dca99884785013841891bf3b7c080a6f1469aa64697b8c"
-    },
-    {
-      "path": "tools/gpu_unlock_utility/GpuUnlockUtility.ps1",
-      "bytes": 178642,
-      "sha256": "fac0a10124fa0a7d8199ba7b2bbe4ed4f9184802e8afa6b0412d4454591abc2d"
-    },
-    {
-      "path": "tools/gpu_unlock_utility/README.md",
-      "bytes": 36805,
-      "sha256": "28f12c8c63e467f12be86eab488be754772fbcadf01f285a8402ea3badf47053"
-    },
-    {
-      "path": "tools/gpu_unlock_utility/download_assets.py",
-      "bytes": 16546,
-      "sha256": "1823267ceacdf24fd36fea41e37f833fe7b0694b31905bfa2a6d2d94341ae6b2"
-    },
-    {
-      "path": "tools/gpu_unlock_utility/generate_captures.py",
-      "bytes": 5341,
-      "sha256": "d5be87785e16bd443fcdaec67d3e7ff2212485a2c3a87a3e0ff1f6ccbb729fb7"
-    },
-    {
-      "path": "tools/gpu_unlock_utility/test_data_preservation.py",
-      "bytes": 18954,
-      "sha256": "09dd78c31806355f8ff88d7ec81dd087c24696ae2a2a2f5d9ef26b13e2d108a9"
-    },
-    {
-      "path": "tools/gpu_unlock_utility/test_usb_staging.ps1",
-      "bytes": 7687,
-      "sha256": "497d4a1bbc759726a57c12ccb6ca8d5503ae4ad4688fcc55bdb916156a52bc38"
     },
     {
       "path": "tools/llvm-toolchain.ps1",

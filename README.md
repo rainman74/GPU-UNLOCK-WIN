@@ -487,10 +487,6 @@ hashes and provenance.
 - [Repository entry-point inventory](docs/ENTRYPOINT-PLAN.md)
 - [Release notes](RELEASE-NOTES.md)
 
-The Windows management utility under `tools/` is optional tooling for hardware
-audit, preflight checks, asset download, USB preparation and emergency boot
-recovery; see its [guide](tools/gpu_unlock_utility/README.md).
-
 ## Community and contributing
 
 Join the [Discord community](https://discord.gg/WjKsjEqxF) for work-in-progress

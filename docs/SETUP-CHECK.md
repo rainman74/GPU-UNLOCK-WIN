@@ -105,6 +105,3 @@ script.
 The check only reads configuration, partitions, BCD entries, file hashes,
 tool versions and existing state files. It does not call `Configure.ps1`,
 `Headless.ps1`, a build script or a staging script. It installs nothing.
-
-The optional `GpuUnlockUtility.ps1 -Action Preflight` is a smaller general
-preflight and is not a substitute for this complete local setup check.

@@ -29,6 +29,10 @@ step.
   [`unlock/assets.json`](unlock/assets.json). Build, probe and USB tools now
   discover LLVM 20.1.8 repo-relatively in `.cache\llvm\...` or on `PATH`
   instead of using host-specific tool paths.
+- Removes the optional Windows GUI/CLI management wrapper
+  (`tools\gpu_unlock_utility`) and its launchers. It was not part of the EFI
+  unlock path; the unlocked runtime, setup check and build/install/USB tools
+  remain unchanged.
 - Admits the RTX 3080 10 GB LHR `2216` tuple (`0x2800` MiB, nvgop `6000a`) to
   the LOCAL envelope; it was already present in the exact B760M and Z590 fixed
   profiles.
