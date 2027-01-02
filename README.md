@@ -427,6 +427,7 @@ exact-profile or LOCAL hardware evidence.
 | Entry point | Purpose |
 |---|---|
 | `tools/check-setup.ps1` | Complete read-only local setup check: route, platform/security, toolchain, firmware assets and route-specific ESP/BCD/install or USB/LOCAL state |
+| `tools/check-unlock.cmd` | Read-only current-boot check of the active Windows unlock via the volatile UEFI state |
 | `tools/route-check.ps1` | Read-only route classifier: fixed-profile candidate, LOCAL candidate or read-only/incomplete |
 | `tools/usb-stick/make-stick.ps1` | Recommended LOCAL USB assistant: read-only probe, captures, profile + host checks, USB package |
 | `research/profile/promote-local.ps1` | Promote the current validated LOCAL profile to a named fixed profile using its 22 host results and confirmed physical evidence |
@@ -441,6 +442,31 @@ exact-profile or LOCAL hardware evidence.
 
 Local configuration, captures, generated local headers and build outputs are
 git-ignored. Do not copy another PC's local state or partition-specific EFI.
+
+### Check the active unlock from Windows
+
+After Windows has returned from a headless unlock, run the check from an
+elevated command prompt at the repository root:
+
+```cmd
+tools\check-unlock.cmd
+```
+
+The script reads the volatile UEFI variable `GpuUnlockState` written by the
+headless wrapper. It reports `UNLOCK ACTIVE` only when the state contains
+`SS0=0x88888888`, `SS1=0x00000008`, `Status=0`, `Clean=1` and the successful
+`bootmgfw.efi` chainload handoff. Otherwise it prints an error identifying
+the absent or invalid state.
+
+The variable exists only in the boot that performed the handoff; a normal
+reboot clears it, so a later stock Windows boot cannot report a stale unlock.
+The check requires an elevated prompt because reading UEFI variables uses the
+system environment privilege. It is a status check, not cryptographic
+attestation. Older pre-boot images that do not export the variable cannot be
+verified with this check.
+
+Exit codes: `0` active, `1` not active (including missing or invalid state),
+`2` state could not be read, for example without elevation.
 
 ## Releases and machine assets
 
