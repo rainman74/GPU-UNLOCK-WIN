@@ -50,13 +50,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 26705,
-      "sha256": "d8eab4726ade5eea919683606f81040d54694e2065b0e3615162163682adb4bf"
+      "bytes": 27895,
+      "sha256": "a3e843b156efb642489cdda2ad6c8077639378998af82b1d9f8cd905ff037669"
     },
     {
       "path": "RELEASE-NOTES.md",
-      "bytes": 8116,
-      "sha256": "e26f9a3ed8d4ef7bc4bf5af205383337728c363bcafa446f9e4e4f0530c3fbef"
+      "bytes": 8389,
+      "sha256": "15ffc50910de320c210eaa4443a31438f4c7e2af9a7b199430fa674623fdaf2d"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -5069,6 +5069,11 @@
       "sha256": "693e70b9eb3db1848403ceca7ec0b8752cde61a398ea2910f45fbee8b685f5d9"
     },
     {
+      "path": "research/nvdriver-reference/README.md",
+      "bytes": 5794,
+      "sha256": "7290661f6211d50c1f24888366187ee7a775e89fb3ed9fd4c9f0dce1ba5f3725"
+    },
+    {
       "path": "research/pci-decode/README.md",
       "bytes": 56123,
       "sha256": "5a7aed20a4f47196635fa0805ed96025dd95d332c6cb5d37f24f24bac47194ee"
@@ -5737,6 +5742,11 @@
       "path": "tools/check-setup.ps1",
       "bytes": 32508,
       "sha256": "08163e54db3763f18c01dba86f6df6be6dad6cba2359a1b649025e6d252d2712"
+    },
+    {
+      "path": "tools/check-unlock.cmd",
+      "bytes": 6733,
+      "sha256": "f5000cea0e062964d09d6918c06179a7fac54b4c4ccde3fab49b7855faf61ece"
     },
     {
       "path": "tools/collect_compatibility.py",

@@ -1,7 +1,7 @@
 # nvdriver as a reference for SM Speed-Select
 
 **Status:** reference review only. No code, build, runtime or write-admission
-change. This note is not part of tag `v0.4.2`.
+change.
 
 ## Snapshot
 
@@ -71,5 +71,5 @@ GPL-2.0-only.
 ## Decision
 
 No functional change. Keep this note as a reference for a possible future
-readout check or a broader architecture scope. The target `v0.4.2` remains at
-its existing commit; this research note is documentation only.
+readout check or a broader architecture scope. This research note is
+documentation only.

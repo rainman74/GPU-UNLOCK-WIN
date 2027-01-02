@@ -25,6 +25,10 @@ step.
   firmware assets and route-specific internal ESP/BCD/install or USB/LOCAL
   setup, and ends with `READY`, `ATTENTION`, `BLOCKED` or `READ_ONLY`. It
   changes no files, boot settings or firmware.
+- Adds the read-only Windows check [`tools\check-unlock.cmd`](tools/check-unlock.cmd).
+  It reads the current-boot volatile UEFI state and reports `UNLOCK ACTIVE` only
+  for a successful headless handoff; see the
+  [README](README.md#check-the-active-unlock-from-windows).
 - Tracks the five reviewed firmware inputs in `assets/`, verified against
   [`unlock/assets.json`](unlock/assets.json). Build, probe and USB tools now
   discover LLVM 20.1.8 repo-relatively in `.cache\llvm\...` or on `PATH`
